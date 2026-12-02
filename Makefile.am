@@ -27,20 +27,8 @@ EXTRA_DIST = \
 	COPYING.LGPL2.1 \
 	COPYRIGHT \
 	HACKING \
-	.version \
-	build-aux/git-version-gen \
 	build-aux/gitlog-to-changelog \
 	$(NULL)
-
-BUILT_SOURCES = \
-	$(top_srcdir)/.version \
-	$(NULL)
-
-$(top_srcdir)/.version:
-	echo $(VERSION) > $@-t && mv $@-t $@
-
-dist-hook:
-	echo $(VERSION) > $(distdir)/.tarball-version
 
 distclean-local:
 	if test "x$(srcdir)" = "x."; then :; else \

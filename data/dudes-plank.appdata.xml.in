@@ -33,25 +33,7 @@
     <binary>dudes-plank</binary>
   </provides>
   <releases>
-    <release version="0.11.89" timestamp="1566230400"/>
-    <release version="0.11.4" timestamp="1490644800"/>
-    <release version="0.11.3" timestamp="1481047200"/>
-    <release version="0.11.2" timestamp="1465190929"/>
-    <release version="0.11.1" timestamp="1459324800"/>
-    <release version="0.11.0" timestamp="1457816400"/>
-    <release version="0.10.1" timestamp="1444388400"/>
-    <release version="0.10.0" timestamp="1441623600"/>
-    <release version="0.9.1" timestamp="1430564400"/>
-    <release version="0.9.0" timestamp="1428836400"/>
-    <release version="0.8.1" timestamp="1422187200"/>
-    <release version="0.8.0" timestamp="1420200000"/>
-    <release version="0.7.1" timestamp="1411470000"/>
-    <release version="0.7.0" timestamp="1410778800"/>
-    <release version="0.6.1" timestamp="1400583600"/>
-    <release version="0.6.0" timestamp="1397473200"/>
-    <release version="0.5.0" timestamp="1384689600"/>
-    <release version="0.4.0" timestamp="1382094000"/>
-    <release version="0.3.0" timestamp="1372158000"/>
+    <release version="1.0.0" date="2026-12-02"/>
   </releases>
   <project_license>GPL-3.0</project_license>
   <developer_name>Dudemeister</developer_name>

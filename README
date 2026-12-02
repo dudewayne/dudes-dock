@@ -1,8 +1,8 @@
 Dudes Plank
 ===========
 
-Dudes Plank is a fork of Plank (https://launchpad.net/plank), based on
-upstream master (0.11.89). It is renamed so it can be installed side by side
+Dudes Plank is a fork of Plank (https://launchpad.net/plank) with its
+own version numbers, starting at 1.0.0. It is renamed so it can be installed side by side
 with the original Plank:
 
   binary ............ dudes-plank
@@ -27,9 +27,6 @@ What Is Plank?
 Plank is meant to be the simplest dock on the planet. The goal is to provide
 just what a dock needs and absolutely nothing more. It is, however, a library
 which can be extended to create other dock programs with more advanced features.
-
-(Codenames for releases are currently based on characters of "Ed, Edd n Eddy".)
-
 
 Developer
 

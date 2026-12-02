@@ -1,9 +1,12 @@
-# If not 1, append revision to the version number and enable other development stuff
-m4_define([plank_released], [0])
+# Version of Dudes Plank (independent of the version of the original Plank).
+# This is the only place to change it, see also NEWS and data/dudes-plank.appdata.xml.in
+#
+# If not 1, mark this as development version and enable debug code
+m4_define([plank_released], [1])
 
-m4_define([plank_major_version], [0])
-m4_define([plank_minor_version], [11])
-m4_define([plank_micro_version], [89])
+m4_define([plank_major_version], [1])
+m4_define([plank_minor_version], [0])
+m4_define([plank_micro_version], [0])
 m4_define([plank_nano_version], [0])
 
 # If library source has changed since last release, increment revision
@@ -22,16 +25,14 @@ m4_define([plank_full_version],
           [m4_if(plank_nano_version, [0],
                  plank_base_version, plank_base_version.plank_nano_version)])
 
-# Extend version with bzr revision for non-release builds
-m4_define([plank_version], m4_if(plank_released, [1],
-          [plank_full_version], [m4_esyscmd([build-aux/git-version-gen --prefix "" --fallback plank_full_version .tarball-version])]))
+m4_define([plank_version], [plank_full_version])
 m4_define([plank_major_minor_version], plank_major_version.plank_minor_version)
 m4_define([plank_module_version], plank_lt_current)
 
 AC_INIT([dudes-plank], plank_version,
         [https://github.com/dudewayne/dudes-plank/issues], [dudes-plank],
         [https://github.com/dudewayne/dudes-plank])
-AC_DEFINE(RELEASE_NAME, "Stupidly simple.", Codename of this release)
+AC_DEFINE(RELEASE_NAME, "", Codename of this release)
 AC_DEFINE(VERSION_INFO, m4_if(plank_released, [1], "Release", "Development"), Version info for package)
 AC_DEFINE(VERSION_MAJOR, [plank_major_version], Major version of this package)
 AC_DEFINE(VERSION_MINOR, [plank_minor_version], Minor version of this package)
@@ -96,7 +97,7 @@ AC_SUBST([PLANK_MICRO_VERSION])
 PLANK_NANO_VERSION=plank_nano_version
 AC_SUBST([PLANK_NANO_VERSION])
 
-API_VERSION=0.11
+API_VERSION=plank_major_minor_version
 AC_SUBST([API_VERSION])
 
 

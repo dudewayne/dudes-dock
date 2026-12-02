@@ -400,11 +400,10 @@ namespace Plank
 			about_dlg.gravity = Gdk.Gravity.CENTER;
 			about_dlg.set_transient_for (primary_dock.window);
 			
-			about_dlg.set_program_name (exec_name);
-			about_dlg.set_version ("%s\n%s".printf (build_version, build_version_info));
+			about_dlg.set_program_name (program_name);
+			about_dlg.set_version (build_version);
 			about_dlg.set_logo_icon_name (app_icon);
 			
-			about_dlg.set_comments ("%s. %s".printf (program_name, build_release_name));
 			about_dlg.set_copyright ("Copyright © %s".printf (app_copyright));
 			about_dlg.set_website (main_url);
 			about_dlg.set_website_label ("Website");
