@@ -540,6 +540,34 @@ namespace Plank
 		}
 		
 		/**
+		 * Places the window again, even if it is supposedly at the right position already.
+		 * Needed after display changes, where the window-manager may have moved the window
+		 * or a new scale-factor gives the same coordinates a different meaning.
+		 */
+		internal void force_size_and_position ()
+		{
+			window_position_retry = 0;
+			update_size_and_position ();
+			
+			if (!get_realized ())
+				return;
+			
+			var win_rect = controller.position_manager.get_dock_window_region ();
+			get_window ().move_resize (win_rect.x, win_rect.y, win_rect.width, win_rect.height);
+			
+			update_icon_regions ();
+			set_struts ();
+		}
+		
+		/**
+		 * Updates the space reserved for the dock on the screen.
+		 */
+		internal void update_struts ()
+		{
+			set_struts ();
+		}
+		
+		/**
 		 * Updates the icon regions for all items on the dock.
 		 */
 		public void update_icon_regions ()
@@ -784,7 +812,7 @@ namespace Plank
 			
 			var struts = new ulong [Struts.N_VALUES];
 			
-			if (controller.prefs.HideMode == HideType.NONE)
+			if (controller.prefs.HideMode == HideType.NONE && !controller.position_manager.screen_is_settling)
 				controller.position_manager.get_struts (ref struts);
 			
 			var first_struts = new ulong [Struts.BOTTOM + 1];

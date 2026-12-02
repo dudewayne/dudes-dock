@@ -36,6 +36,22 @@ namespace Plank
 		int window_scale_factor = 1;
 		
 		/**
+		 * How long (in ms) the workarea must stay unchanged after a display change
+		 * until it is considered final.
+		 */
+		const uint SCREEN_SETTLE_TIME = 1000U;
+		
+		uint screen_settle_timer_id = 0U;
+		X.Atom net_workarea_atom = X.None;
+		
+		/**
+		 * Whether the display configuration is currently changing. The dock must not
+		 * reserve any space meanwhile, otherwise it would see its own struts as part
+		 * of the workarea it is supposed to be placed in.
+		 */
+		internal bool screen_is_settling { get; private set; default = false; }
+		
+		/**
 		 * Creates a new position manager.
 		 *
 		 * @param controller the dock controller to manage positions for
@@ -63,13 +79,19 @@ namespace Plank
 			screen.monitors_changed.connect (screen_changed);
 			screen.size_changed.connect (screen_changed);
 			screen.composited_changed.connect (screen_composited_changed);
+			controller.window.notify["scale-factor"].connect (scale_factor_changed);
+			
+			// The window-manager updates the workarea some time after the monitors changed
+			unowned Gdk.X11.Display? gdk_display = (screen.get_display () as Gdk.X11.Display);
+			if (gdk_display != null) {
+				net_workarea_atom = gdk_display.get_xdisplay ().intern_atom ("_NET_WORKAREA", false);
+				unowned Gdk.Window root = screen.get_root_window ();
+				root.set_events (root.get_events () | Gdk.EventMask.PROPERTY_CHANGE_MASK);
+				gdk_window_add_filter (null, (Gdk.FilterFunc) workarea_event_filter);
+			}
 			
 			// NOTE don't call update_monitor_geo to avoid a double-call of dockwindow.set_size on startup
-			if (environment_is_session_desktop (XdgSessionDesktop.GNOME | XdgSessionDesktop.UBUNTU)) {
-				screen.get_monitor_geometry (find_monitor_number (screen, controller.prefs.Monitor), out monitor_geo);
-			} else {
-				monitor_geo = screen.get_monitor_workarea (find_monitor_number (screen, controller.prefs.Monitor));
-			}
+			monitor_geo = get_current_monitor_geo (screen);
 			
 			screen_is_composited = screen.is_composited ();
 		}
@@ -81,6 +103,14 @@ namespace Plank
 			screen.monitors_changed.disconnect (screen_changed);
 			screen.size_changed.disconnect (screen_changed);
 			screen.composited_changed.disconnect (screen_composited_changed);
+			controller.window.notify["scale-factor"].disconnect (scale_factor_changed);
+			gdk_window_remove_filter (null, (Gdk.FilterFunc) workarea_event_filter);
+			
+			if (screen_settle_timer_id > 0U) {
+				GLib.Source.remove (screen_settle_timer_id);
+				screen_settle_timer_id = 0U;
+			}
+			
 			controller.prefs.notify.disconnect (prefs_changed);
 			
 			draw_values.clear ();
@@ -134,18 +164,80 @@ namespace Plank
 			screen_changed (controller.window.get_screen ());
 		}
 
+		Gdk.Rectangle get_current_monitor_geo (Gdk.Screen screen)
+		{
+			Gdk.Rectangle geo;
+			var monitor = find_monitor_number (screen, controller.prefs.Monitor);
+			
+			if (environment_is_session_desktop (XdgSessionDesktop.GNOME | XdgSessionDesktop.UBUNTU))
+				screen.get_monitor_geometry (monitor, out geo);
+			else
+				geo = screen.get_monitor_workarea (monitor);
+			
+			return geo;
+		}
+		
 		void screen_changed (Gdk.Screen screen)
 		{
-			var old_monitor_geo = monitor_geo;
+			begin_screen_settling ();
 			
-			if (environment_is_session_desktop (XdgSessionDesktop.GNOME | XdgSessionDesktop.UBUNTU)) {
-				screen.get_monitor_geometry (find_monitor_number (screen, controller.prefs.Monitor), out monitor_geo);
-			} else {
-				monitor_geo = screen.get_monitor_workarea (find_monitor_number (screen, controller.prefs.Monitor));
+			// If the dock reserves space the workarea still includes our own struts,
+			// wait for the window-manager to process their removal
+			if (controller.prefs.HideMode != HideType.NONE)
+				update_monitor_geo (false);
+		}
+		
+		void scale_factor_changed ()
+		{
+			Logger.verbose ("PositionManager.scale_factor_changed (%i)", controller.window.get_scale_factor ());
+			
+			begin_screen_settling ();
+			
+			// The logical geometry may be the same as before, while all the
+			// buffers and the actual position on the screen are not
+			controller.renderer.reset_buffers ();
+			controller.window.force_size_and_position ();
+		}
+		
+		void workarea_changed ()
+		{
+			// While our own struts are in place the workarea isn't usable for us
+			if (!screen_is_settling && controller.prefs.HideMode == HideType.NONE)
+				return;
+			
+			if (screen_is_settling)
+				begin_screen_settling ();
+			
+			update_monitor_geo (false);
+		}
+		
+		void begin_screen_settling ()
+		{
+			if (screen_settle_timer_id > 0U)
+				GLib.Source.remove (screen_settle_timer_id);
+			
+			screen_settle_timer_id = Gdk.threads_add_timeout (SCREEN_SETTLE_TIME, () => {
+				screen_settle_timer_id = 0U;
+				update_monitor_geo (true);
+				screen_is_settling = false;
+				controller.window.update_struts ();
+				return GLib.Source.REMOVE;
+			});
+			
+			if (!screen_is_settling) {
+				screen_is_settling = true;
+				controller.window.update_struts ();
 			}
+		}
+		
+		void update_monitor_geo (bool force)
+		{
+			var old_monitor_geo = monitor_geo;
+			monitor_geo = get_current_monitor_geo (controller.window.get_screen ());
 			
 			// No need to do anything if nothing has actually changed
-			if (old_monitor_geo.x == monitor_geo.x
+			if (!force
+				&& old_monitor_geo.x == monitor_geo.x
 				&& old_monitor_geo.y == monitor_geo.y
 				&& old_monitor_geo.width == monitor_geo.width
 				&& old_monitor_geo.height == monitor_geo.height)
@@ -154,12 +246,29 @@ namespace Plank
 			Logger.verbose ("PositionManager.monitor_geo_changed (%i,%i-%ix%i)",
 				monitor_geo.x, monitor_geo.y, monitor_geo.width, monitor_geo.height);
 			
-			freeze_notify ();
+			// This includes the icon-size, which depends on the available space
+			update (controller.renderer.theme);
 			
-			update_dimensions ();
-			update_regions ();
+			// update_regions () only touches the window if the dock-region inside of it
+			// changed, which isn't the case if e.g. only the height of the monitor did
+			controller.window.force_size_and_position ();
+#if HAVE_BARRIERS
+			controller.hide_manager.update_barrier ();
+#endif
+		}
+		
+		/**
+		 * Event filter to get notified about changes of the workarea
+		 */
+		[CCode (instance_pos = -1)]
+		Gdk.FilterReturn workarea_event_filter (Gdk.XEvent gdk_xevent, Gdk.Event gdk_event)
+		{
+			X.Event* xevent = (X.Event*) gdk_xevent;
 			
-			thaw_notify ();
+			if (xevent.type == X.EventType.PropertyNotify && xevent.xproperty.atom == net_workarea_atom)
+				workarea_changed ();
+			
+			return Gdk.FilterReturn.CONTINUE;
 		}
 		
 		void screen_composited_changed (Gdk.Screen screen)
