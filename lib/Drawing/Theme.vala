@@ -26,6 +26,10 @@ namespace Plank
 	{
 		public const string DEFAULT_NAME = "Default";
 		public const string GTK_THEME_NAME = "Gtk+";
+		/**
+		 * The theme Dudes Plank uses unless the user picks another one.
+		 */
+		public const string PREFERRED_NAME = "DudesStyle";
 		
 		public static Gtk.StyleContext create_style_context (GLib.Type widget_type, Gtk.StyleContext? parent_style,
 			Gtk.CssProvider provider, string? object_name, string first_class, ...)

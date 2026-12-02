@@ -147,7 +147,7 @@ namespace Plank
 			
 			case "Theme":
 				if (Theme == "")
-					Theme = Plank.Theme.DEFAULT_NAME;
+					Theme = Plank.Theme.PREFERRED_NAME;
 				else if (Theme.contains ("/"))
 					Theme = Theme.replace ("/", "");
 				break;

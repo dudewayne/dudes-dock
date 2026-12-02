@@ -14,3 +14,8 @@ transparentthemedir = $(pkgdatadir)/themes/Transparent
 dist_transparenttheme_DATA = \
 	Transparent/dock.theme \
 	$(NULL)
+
+dudesstylethemedir = $(pkgdatadir)/themes/DudesStyle
+dist_dudesstyletheme_DATA = \
+	DudesStyle/dock.theme \
+	$(NULL)
