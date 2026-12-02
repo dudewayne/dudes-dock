@@ -30,6 +30,8 @@ case "$1" in
 		;;
 	install)
 		sudo make install
+		sudo gtk-update-icon-cache -q -t /usr/local/share/icons/hicolor || true
+		sudo update-desktop-database -q /usr/local/share/applications || true
 		sudo glib-compile-schemas /usr/local/share/glib-2.0/schemas
 		sudo ldconfig
 		;;
