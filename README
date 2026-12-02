@@ -1,3 +1,27 @@
+Dudes Plank
+===========
+
+Dudes Plank is a fork of Plank (https://launchpad.net/plank), based on
+upstream master (0.11.89). It is renamed so it can be installed side by side
+with the original Plank:
+
+  binary ............ dudes-plank
+  app / D-Bus ID .... io.github.dudewayne.dudesplank
+  GSettings schema .. io.github.dudewayne.dudesplank
+  library ........... libdudesplank (pkg-config / vapi: dudesplank)
+  config ............ ~/.config/dudes-plank
+  themes ............ ~/.local/share/dudes-plank/themes
+  docklets .......... $prefix/lib/dudes-plank/docklets
+
+The Vala namespace is still "Plank" so upstream changes merge cleanly.
+Pull upstream changes with:  git fetch upstream && git merge upstream/master
+
+Building: use ./build.sh (libtool breaks on the space in the folder name, so
+the script builds through a symlink). "./build.sh run" runs it without
+installing, "./build.sh install" installs to /usr/local.
+
+------------------------------------------------------------------------------
+
 What Is Plank?
 
 Plank is meant to be the simplest dock on the planet. The goal is to provide

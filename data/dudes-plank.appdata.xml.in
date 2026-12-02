@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2016 Rico Tzschichholz <ricotz@ubuntu.com> -->
 <component type="desktop">
-  <id>plank.desktop</id>
+  <id>dudes-plank.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <name>Plank</name>
   <summary>Stupidly simple.</summary>
@@ -27,8 +27,8 @@
   <url type="faq">https://answers.launchpad.net/plank</url>
   <url type="translate">https://translations.launchpad.net/plank</url>
   <provides>
-    <library>libplank.so.1</library>
-    <binary>plank</binary>
+    <library>libdudesplank.so.1</library>
+    <binary>dudes-plank</binary>
   </provides>
   <releases>
     <release version="0.11.89" timestamp="1566230400"/>

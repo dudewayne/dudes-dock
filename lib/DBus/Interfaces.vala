@@ -21,13 +21,13 @@ namespace Plank
 {
 	const string DBUS_PING_NAME = "Ping";
 	
-	const string DBUS_DOCK_INTERFACE_NAME = "net.launchpad.plank";
-	const string DBUS_CLIENT_INTERFACE_NAME = "net.launchpad.plank.Client";
+	const string DBUS_DOCK_INTERFACE_NAME = "io.github.dudewayne.dudesplank";
+	const string DBUS_CLIENT_INTERFACE_NAME = "io.github.dudewayne.dudesplank.Client";
 
 	/**
 	 * Provide an interface to manage items of the dock
 	 */
-	[DBus (name = "net.launchpad.plank.Items")]
+	[DBus (name = "io.github.dudewayne.dudesplank.Items")]
 	interface DBusItemsIface : GLib.Object
 	{
 		/**

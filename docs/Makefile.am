@@ -1,21 +1,21 @@
 include $(top_srcdir)/Makefile.common
 
 dist_man_MANS = \
-	plank.1 \
+	dudes-plank.1 \
 	$(NULL)
 
 EXTRA_DIST = \
-	plank.h2m \
+	dudes-plank.h2m \
 	$(NULL)
 
 if HAVE_HELP2MAN
-manpages: plank.1
+manpages: dudes-plank.1
 	@rm $^
 	$(MAKE) $(AM_MAKEFLAGS) $^
 
-plank.1:
-	$(HELP2MAN) $(top_builddir)/src/plank \
-		--include $(srcdir)/plank.h2m \
+dudes-plank.1:
+	$(HELP2MAN) $(top_builddir)/src/dudes-plank \
+		--include $(srcdir)/dudes-plank.h2m \
 		--libtool --no-info \
 		--output=$@
 endif
@@ -102,8 +102,8 @@ valadoc_flags_plank = \
 cdocs: plank_c_doc.stamp
 plank_c_doc.stamp: $(plank_doc_files) $(top_builddir)/lib/plank-internal.vapi Makefile
 	$(AM_V_GEN)$(VALADOC) \
-		-X -l -X $(top_builddir)/lib/.libs/libplank.so \
-		-X $(top_builddir)/lib/plank.h \
+		-X -l -X $(top_builddir)/lib/.libs/libdudesplank.so \
+		-X $(top_builddir)/lib/dudesplank.h \
 		-o c-doc/ \
 		--doclet=gtkdoc \
 		$(valadoc_flags_plank) \

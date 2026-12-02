@@ -19,26 +19,26 @@ AM_VALAFLAGS = \
 	$(NULL)
 
 BUILT_SOURCES = \
-	plank.h \
+	dudesplank.h \
 	plank-resources.c \
 	$(NULL)
 
-libplankincludedir = $(includedir)/plank
-nodist_libplankinclude_HEADERS = plank.h
+libdudesplankincludedir = $(includedir)/dudesplank
+nodist_libdudesplankinclude_HEADERS = dudesplank.h
 
 vapidir = $(datadir)/vala/vapi
 nodist_vapi_DATA = \
-	plank.vapi \
-	plank.deps \
+	dudesplank.vapi \
+	dudesplank.deps \
 	$(NULL)
 
 pkgconfigdir = $(libdir)/pkgconfig
-nodist_pkgconfig_DATA = plank.pc
+nodist_pkgconfig_DATA = dudesplank.pc
 
 
-lib_LTLIBRARIES = libplank.la
+lib_LTLIBRARIES = libdudesplank.la
 
-libplank_la_LDFLAGS = \
+libdudesplank_la_LDFLAGS = \
 	$(AM_LDLAGS) \
 	-no-undefined \
 	-version-info "$(LT_CURRENT)":"$(LT_REVISION)":"$(LT_AGE)" \
@@ -46,18 +46,18 @@ libplank_la_LDFLAGS = \
 	-export-symbols-regex '^plank_.*' \
 	$(NULL)
 
-libplank_la_VALAFLAGS = \
+libdudesplank_la_VALAFLAGS = \
 	$(builddir)/plank-internal.vapi \
 	$(NULL)
 
-libplank_la_LIBADD = \
+libdudesplank_la_LIBADD = \
 	$(PLANK_CORE_LIBS) \
 	$(COVERAGE_LDFLAGS) \
 	$(LIBM) \
 	$(builddir)/libplank-internal.la \
 	$(NULL)
 
-libplank_la_VALASOURCES = \
+libdudesplank_la_VALASOURCES = \
 	DBusManager.vala \
 	DockController.vala \
 	DockPreferences.vala \
@@ -112,29 +112,29 @@ libplank_la_VALASOURCES = \
 	Widgets/TitledSeparatorMenuItem.vala \
 	$(NULL)
 
-libplank_la_BUILT_VALASOURCES = \
+libdudesplank_la_BUILT_VALASOURCES = \
 	Version.vala \
 	$(NULL)
 
-nodist_libplank_la_SOURCES = \
+nodist_libdudesplank_la_SOURCES = \
 	$(BUILT_SOURCES) \
-	$(libplank_la_BUILT_VALASOURCES:.vala=.c) \
-	$(libplank_la_VALASOURCES:.vala=.c) \
+	$(libdudesplank_la_BUILT_VALASOURCES:.vala=.c) \
+	$(libdudesplank_la_VALASOURCES:.vala=.c) \
 	$(NULL)
 
 plank-resources.c: $(top_srcdir)/data/plank.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(top_srcdir)/data $(top_srcdir)/data/plank.gresource.xml)
 	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(top_srcdir)/data --generate --c-name plank $<
 
-plank.h plank.vapi: libplank_la_vala.stamp
-$(libplank_la_VALASOURCES:.vala=.c): libplank_la_vala.stamp
+dudesplank.h dudesplank.vapi: libdudesplank_la_vala.stamp
+$(libdudesplank_la_VALASOURCES:.vala=.c): libdudesplank_la_vala.stamp
 
-libplank_la_vala.stamp build-abi: libplank_internal_la_vala.stamp $(libplank_la_VALASOURCES) $(libplank_la_BUILT_VALASOURCES) Makefile
+libdudesplank_la_vala.stamp build-abi: libplank_internal_la_vala.stamp $(libdudesplank_la_VALASOURCES) $(libdudesplank_la_BUILT_VALASOURCES) Makefile
 	$(AM_V_VALA)$(VALAC) \
-		$(AM_VALAFLAGS) $(libplank_la_VALAFLAGS) \
-		-H plank.h \
-		--library plank \
+		$(AM_VALAFLAGS) $(libdudesplank_la_VALAFLAGS) \
+		-H dudesplank.h \
+		--library dudesplank \
 		--symbols build-abi \
-		--vapi plank.vapi \
+		--vapi dudesplank.vapi \
 		--gresources $(top_srcdir)/data/plank.gresource.xml \
 		$(filter %.vala %.c,$^)
 	$(AM_V_at)touch $@
@@ -195,26 +195,26 @@ libplank_internal_la_vala.stamp: $(libplank_internal_la_VALASOURCES) Makefile
 TESTS = abicheck.sh
 
 CLEANFILES = \
-	libplank_la_vala.stamp \
+	libdudesplank_la_vala.stamp \
 	libplank_internal_la_vala.stamp \
-	$(nodist_libplank_la_SOURCES) \
+	$(nodist_libdudesplank_la_SOURCES) \
 	$(nodist_libplank_internal_la_SOURCES) \
 	build-abi \
-	plank.pc \
-	plank.vapi \
-	plank.h \
+	dudesplank.pc \
+	dudesplank.vapi \
+	dudesplank.h \
 	plank-internal.vapi \
 	plank-internal.h \
 	Version.vala \
 	$(NULL)
 
 EXTRA_DIST = \
-	$(libplank_la_VALASOURCES) \
+	$(libdudesplank_la_VALASOURCES) \
 	$(libplank_internal_la_VALASOURCES) \
 	abicheck.sh \
 	libplank.symbols \
-	plank.deps \
-	plank.pc.in \
+	dudesplank.deps \
+	dudesplank.pc.in \
 	Version.vala.in \
 	$(NULL)
 

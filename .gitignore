@@ -63,7 +63,7 @@ lib/Services/*.c
 lib/Items/*.c
 lib/Widgets/*.c
 lib/Version.vala
-src/plank
+src/dudes-plank
 src/*.c
 src/*.stamp
 tests/*.c
@@ -72,9 +72,10 @@ tests/home
 tests/dock
 tests/gmock-tests
 tests/tests
-data/plank.appdata.xml
+data/dudes-plank.appdata.xml
 data/gschemas.compiled
-data/net.launchpad.plank.gschema.valid
-data/net.launchpad.plank.gschema.xml
-data/net.launchpad.plank.gschema.xml.in
-data/plank.desktop
+data/io.github.dudewayne.dudesplank.gschema.valid
+data/io.github.dudewayne.dudesplank.gschema.xml
+data/dudes-plank.desktop
+po/dudes-plank.pot
+*~

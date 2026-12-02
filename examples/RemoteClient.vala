@@ -25,7 +25,7 @@ namespace PlankExamples
 	{
 		construct
 		{
-			application_id = "net.launchpad.plank.remote-client";
+			application_id = "io.github.dudewayne.dudesplank.remote-client";
 			flags = ApplicationFlags.FLAGS_NONE;
 			
 			Logger.initialize ("remote-client");

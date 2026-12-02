@@ -56,7 +56,7 @@ namespace PlankTests
 				exec_name : "test",
 				
 				app_copyright : "2015",
-				app_dbus : "net.launchpad.planktest",
+				app_dbus : "io.github.dudewayne.dudesplank.test",
 				app_icon : "test",
 				app_launcher : "test.desktop",
 				

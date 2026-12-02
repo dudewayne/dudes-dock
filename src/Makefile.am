@@ -1,57 +1,57 @@
 include $(top_srcdir)/Makefile.common
 
-plank_VALAFLAGS = \
+dudes_plank_VALAFLAGS = \
 	$(COVERAGE_VALAFLAGS) \
 	$(PLANK_CORE_VALAFLAGS) \
-	$(top_builddir)/lib/plank.vapi \
+	$(top_builddir)/lib/dudesplank.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	$(top_srcdir)/vapi/config.vapi \
 	-C \
 	$(NULL)
 
-BUILT_SOURCES = plank_vala.stamp
+BUILT_SOURCES = dudes_plank_vala.stamp
 
-bin_PROGRAMS = plank
+bin_PROGRAMS = dudes-plank
 
-plank_CFLAGS = \
+dudes_plank_CFLAGS = \
 	$(COVERAGE_CFLAGS) \
 	$(PLANK_CORE_CFLAGS) \
 	-include config.h \
 	-I$(top_builddir)/lib \
 	$(NULL)
 
-plank_LDADD = \
+dudes_plank_LDADD = \
 	$(COVERAGE_LDFLAGS) \
 	$(PLANK_CORE_LIBS) \
-	$(top_builddir)/lib/libplank.la \
+	$(top_builddir)/lib/libdudesplank.la \
 	$(NULL)
 
-plank_LDFLAGS = \
+dudes_plank_LDFLAGS = \
 	-L$(pkglibdir) \
 	$(NULL)
 
-plank_VALASOURCES = \
+dudes_plank_VALASOURCES = \
 	Main.vala \
 	$(NULL)
 
-nodist_plank_SOURCES = \
-	$(plank_VALASOURCES:.vala=.c) \
+nodist_dudes_plank_SOURCES = \
+	$(dudes_plank_VALASOURCES:.vala=.c) \
 	$(NULL)
 
-$(plank_VALASOURCES:.vala=.c): plank_vala.stamp
+$(dudes_plank_VALASOURCES:.vala=.c): dudes_plank_vala.stamp
 
-plank_vala.stamp: $(plank_VALASOURCES) $(top_builddir)/lib/plank.vapi Makefile
+dudes_plank_vala.stamp: $(dudes_plank_VALASOURCES) $(top_builddir)/lib/dudesplank.vapi Makefile
 	$(AM_V_VALA)$(VALAC) \
-		$(plank_VALAFLAGS) \
+		$(dudes_plank_VALAFLAGS) \
 		$(filter %.vala %.c,$^)
 	$(AM_V_at)touch $@
 
 CLEANFILES = \
-	plank_vala.stamp \
-	$(nodist_plank_SOURCES) \
+	dudes_plank_vala.stamp \
+	$(nodist_dudes_plank_SOURCES) \
 	$(NULL)
 
 EXTRA_DIST = \
-	$(plank_VALASOURCES) \
+	$(dudes_plank_VALASOURCES) \
 	$(NULL)
 

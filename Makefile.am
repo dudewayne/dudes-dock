@@ -49,11 +49,11 @@ distclean-local:
 
 run: all
 	GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data PLANK_DOCKLET_DIRS=$(abs_top_builddir)/docklets \
-		$(top_builddir)/src/plank -v
+		$(top_builddir)/src/dudes-plank -v
 
 run-debug: all
 	GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data PLANK_DOCKLET_DIRS=$(abs_top_builddir)/docklets \
-		libtool --mode=execute gdb --args $(top_builddir)/src/plank -v
+		libtool --mode=execute gdb --args $(top_builddir)/src/dudes-plank -v
 
 ChangeLog:
 	@echo Creating $@

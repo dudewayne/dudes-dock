@@ -57,16 +57,16 @@ namespace Plank
 				build_version : Build.VERSION,
 				build_version_info : Build.VERSION_INFO,
 			
-				program_name : "Plank",
-				exec_name : "plank",
+				program_name : "Dudes Plank",
+				exec_name : "dudes-plank",
 			
 				app_copyright : "2011-2023",
-				app_dbus : "net.launchpad.plank",
-				app_icon : "plank",
-				app_launcher : "plank.desktop",
+				app_dbus : "io.github.dudewayne.dudesplank",
+				app_icon : "dudes-plank",
+				app_launcher : "dudes-plank.desktop",
 			
-				main_url : "https://launchpad.net/plank",
-				help_url : "https://answers.launchpad.net/plank",
+				main_url : "https://github.com/dudewayne/dudes-plank",
+				help_url : "https://github.com/dudewayne/dudes-plank/issues",
 				translate_url : "https://translations.launchpad.net/plank",
 			
 				about_authors : authors,

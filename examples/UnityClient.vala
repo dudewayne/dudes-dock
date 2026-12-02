@@ -80,7 +80,7 @@ namespace PlankExamples
 	{
 		construct
 		{
-			application_id = "net.launchpad.plank.unity-client";
+			application_id = "io.github.dudewayne.dudesplank.unity-client";
 			flags = ApplicationFlags.FLAGS_NONE;
 
 			Logger.initialize ("unity-client");
