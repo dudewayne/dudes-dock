@@ -2,6 +2,7 @@
 //  Copyright (C) 2015 Rico Tzschichholz
 //
 //  This file is part of Plank.
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -34,15 +35,15 @@ namespace PlankTests
 		public Dock ()
 		{
 			var authors = new string[] {
-					"Rico Tzschichholz <ricotz@ubuntu.com>",
+					"Dudemeister",
 				};
 			
 			var documenters = new string[] {
-					"Rico Tzschichholz <ricotz@ubuntu.com>",
+					"Dudemeister",
 				};
 			
 			var artists = new string[] {
-					"Daniel Foré <bunny@go-docky.com>"
+					"Daniel Foré (Plank)"
 				};
 			
 			Object (
@@ -60,9 +61,9 @@ namespace PlankTests
 				app_icon : "test",
 				app_launcher : "test.desktop",
 				
-				main_url : "https://launchpad.net/plank",
-				help_url : "https://answers.launchpad.net/plank",
-				translate_url : "https://translations.launchpad.net/plank",
+				main_url : "https://github.com/dudewayne/dudes-plank",
+				help_url : "https://github.com/dudewayne/dudes-plank",
+				translate_url : "https://github.com/dudewayne/dudes-plank",
 				
 				about_authors : authors,
 				about_documenters : documenters,

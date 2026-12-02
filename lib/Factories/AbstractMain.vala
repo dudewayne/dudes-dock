@@ -2,6 +2,7 @@
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -404,7 +405,7 @@ namespace Plank
 			about_dlg.set_logo_icon_name (app_icon);
 			
 			about_dlg.set_comments ("%s. %s".printf (program_name, build_release_name));
-			about_dlg.set_copyright ("Copyright © %s %s Developers".printf (app_copyright, program_name));
+			about_dlg.set_copyright ("Copyright © %s".printf (app_copyright));
 			about_dlg.set_website (main_url);
 			about_dlg.set_website_label ("Website");
 			

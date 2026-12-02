@@ -2,6 +2,7 @@
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -36,18 +37,16 @@ namespace Plank
 		public Main ()
 		{
 			var authors = new string[] {
-					"Robert Dyer <psybers@gmail.com>",
-					"Rico Tzschichholz <ricotz@ubuntu.com>",
-					"Michal Hruby <michal.mhr@gmail.com>"
-				};
-			
-			var documenters = new string[] {
-					"Robert Dyer <psybers@gmail.com>",
-					"Rico Tzschichholz <ricotz@ubuntu.com>"
+					"Dudemeister",
+					"",
+					"Based on Plank https://launchpad.net/plank by",
+					"Robert Dyer",
+					"Rico Tzschichholz",
+					"Michal Hruby"
 				};
 			
 			var artists = new string[] {
-					"Daniel Foré <daniel@elementaryos.org>"
+					"Daniel Foré (Plank)"
 				};
 			
 			Object (
@@ -60,17 +59,16 @@ namespace Plank
 				program_name : "Dudes Plank",
 				exec_name : "dudes-plank",
 			
-				app_copyright : "2011-2023",
+				app_copyright : "2026 Dudemeister\nBased on Plank, Copyright © 2011-2023 Plank Developers",
 				app_dbus : "io.github.dudewayne.dudesplank",
 				app_icon : "dudes-plank",
 				app_launcher : "dudes-plank.desktop",
 			
 				main_url : "https://github.com/dudewayne/dudes-plank",
 				help_url : "https://github.com/dudewayne/dudes-plank/issues",
-				translate_url : "https://translations.launchpad.net/plank",
+				translate_url : "https://github.com/dudewayne/dudes-plank",
 			
 				about_authors : authors,
-				about_documenters : documenters,
 				about_artists : artists,
 				about_translators : _("translator-credits"),
 				about_license_type : Gtk.License.GPL_3_0

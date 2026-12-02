@@ -1,38 +1,8 @@
 ====== Plank - Contribute ======
 
-====== Testing the latest build ======
-
-Get daily builds on Launchpad for Ubuntu 12.04 and later.
-    https://launchpad.net/~ricotz/+archive/ubuntu/docky
-
-Get release builds on Launchpad for Ubuntu 12.04 and later.
-    https://launchpad.net/~docky-core/+archive/ubuntu/stable
-
-
-====== Join IRC chat rooms ======
-
-Join #plank on Freenode (irc.freenode.net).
-
-
-====== Contribute without touching code ======
-
-Go through problem reports and check unconfirmed bugs or those lacking
-information and mark any duplicates you spot.
-    http://bugs.launchpad.net/plank
-
-Help getting Plank translated in your language!
-    https://translations.launchpad.net/plank
-
-Answer questions.
-    https://answers.launchpad.net/plank
-
-
-====== Check out the sources ======
-
-    bzr branch lp:plank
-
-The development trunk (master, tip) is the latest iteration of the next release.
-Browse it online and look for other branches at http://code.launchpad.net/plank
+This is the guide of the original Plank project (https://launchpad.net/plank),
+which also applies to Dudes Plank. Report problems of Dudes Plank here:
+    https://github.com/dudewayne/dudes-plank/issues
 
 
 ====== Build the code ======
@@ -42,7 +12,7 @@ Prepare the source and compile:
     make -j2
 
 Run Plank:
-    ./src/plank
+    ./src/dudes-plank
 
 
 ====== Debugging issues ======
@@ -51,7 +21,7 @@ Testing an installed release may reveal crashers or memory corruption issues
 which require investigating from a local build to obtain a stacktrace
 (backtrace, crash log).
 
-    libtool --mode=execute gdb --args src/plank -d
+    libtool --mode=execute gdb --args src/dudes-plank -d
 
 
 ====== Important: Keep fixes for different bugs in different branches ======

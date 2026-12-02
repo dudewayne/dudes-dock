@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2016 Rico Tzschichholz <ricotz@ubuntu.com> -->
+<!-- Copyright 2016 Rico Tzschichholz -->
+<!-- Copyright 2026 Dudemeister -->
 <component type="desktop">
   <id>dudes-plank.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <name>Plank</name>
+  <name>Dudes Plank</name>
   <summary>Stupidly simple.</summary>
   <description>
     <p>
@@ -15,6 +16,9 @@
       Thus, Plank is the underlying technology for Docky (starting in version 3.0.0) and aims to provide all the
       core features while Docky extends it to add fancier things like Docklets, painters, settings dialogs, etc.
     </p>
+    <p>
+      Dudes Plank is a fork of Plank by Robert Dyer, Rico Tzschichholz and others.
+    </p>
   </description>
   <keywords>
     <keyword>dock</keyword>
@@ -22,10 +26,8 @@
     <keyword>panel</keyword>
     <keyword>start</keyword>
   </keywords>
-  <url type="homepage">https://launchpad.net/plank</url>
-  <url type="bugtracker">https://bugs.launchpad.net/plank</url>
-  <url type="faq">https://answers.launchpad.net/plank</url>
-  <url type="translate">https://translations.launchpad.net/plank</url>
+  <url type="homepage">https://github.com/dudewayne/dudes-plank</url>
+  <url type="bugtracker">https://github.com/dudewayne/dudes-plank/issues</url>
   <provides>
     <library>libdudesplank.so.1</library>
     <binary>dudes-plank</binary>
@@ -51,18 +53,6 @@
     <release version="0.4.0" timestamp="1382094000"/>
     <release version="0.3.0" timestamp="1372158000"/>
   </releases>
-  <screenshots>
-    <screenshot type="default">
-      <image>http://people.ubuntu.com/~ricotz/appdata/plank_dock.png</image>
-    </screenshot>
-    <screenshot>
-      <image>http://people.ubuntu.com/~ricotz/appdata/plank_preferences_appearance.png</image>
-    </screenshot>
-    <screenshot>
-      <image>http://people.ubuntu.com/~ricotz/appdata/plank_preferences_behaviour.png</image>
-    </screenshot>
-  </screenshots>
   <project_license>GPL-3.0</project_license>
-  <developer_name>The Plank Developers</developer_name>
-  <update_contact>ricotz_at_ubuntu.com</update_contact>
+  <developer_name>Dudemeister</developer_name>
 </component>

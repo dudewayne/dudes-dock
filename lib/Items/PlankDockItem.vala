@@ -2,6 +2,7 @@
 //  Copyright (C) 2011 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by

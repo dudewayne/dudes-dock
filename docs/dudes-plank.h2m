@@ -1,5 +1,5 @@
 [NAME]
-Plank - Stupidly simple.
+dudes-plank - Stupidly simple.
 
 [DESCRIPTION]
 Plank is meant to be the simplest dock on the planet. The goal is to provide
@@ -16,4 +16,5 @@ Report bugs at https://github.com/dudewayne/dudes-plank/issues
 For more information, please visit https://github.com/dudewayne/dudes-plank
 
 [AUTHORS]
+Developed by Dudemeister. Based on Plank (https://launchpad.net/plank) by
 Rico Tzschichholz, Robert Dyer, Daniel Fore
