@@ -79,3 +79,4 @@ data/io.github.dudewayne.dudesplank.gschema.xml
 data/dudes-plank.desktop
 po/dudes-plank.pot
 *~
+/dist/

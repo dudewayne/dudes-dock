@@ -19,6 +19,7 @@ Pull upstream changes with:  git fetch upstream && git merge upstream/master
 Building: use ./build.sh (libtool breaks on the space in the folder name, so
 the script builds through a symlink). "./build.sh run" runs it without
 installing, "./build.sh install" installs to /usr/local.
+"./package-deb.sh v1.0.0" builds an installable .deb of a tagged version in dist/.
 
 ------------------------------------------------------------------------------
 
