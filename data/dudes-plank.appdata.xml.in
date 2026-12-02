@@ -5,7 +5,7 @@
   <id>dudes-plank.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <name>Dudes Plank</name>
-  <summary>Stupidly simple.</summary>
+  <summary>A simple dock for your desktop</summary>
   <description>
     <p>
       Plank is meant to be the simplest dock on the planet. The goal is to provide just what a dock needs and
@@ -33,6 +33,7 @@
     <binary>dudes-plank</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2026-12-02"/>
     <release version="1.0.0" date="2026-12-02"/>
   </releases>
   <project_license>GPL-3.0</project_license>

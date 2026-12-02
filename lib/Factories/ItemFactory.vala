@@ -1,5 +1,6 @@
 //
 //  Copyright (C) 2011 Robert Dyer
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  This file is part of Plank.
 //
@@ -269,12 +270,62 @@ namespace Plank
 			}
 		}
 
+		/**
+		 * Finds the launcher of the user's terminal: the one configured for the desktop,
+		 * the system default, the handler for ssh-links or any other installed terminal.
+		 */
+		static AppInfo? get_default_terminal ()
+		{
+			var terminals = new Gee.ArrayList<DesktopAppInfo> ();
+			foreach (var info in AppInfo.get_all ()) {
+				unowned DesktopAppInfo? app = (info as DesktopAppInfo);
+				// Not should_show(), launchers like gnome-terminal's are limited to other desktops
+				if (app != null && !app.get_nodisplay ()
+					&& "TerminalEmulator" in (app.get_categories () ?? "").split (";"))
+					terminals.add (app);
+			}
+			
+			string[] commands = {};
+			var settings = try_create_settings (environment_is_session_desktop (XdgSessionDesktop.CINNAMON)
+				? "org.cinnamon.desktop.default-applications.terminal"
+				: "org.gnome.desktop.default-applications.terminal");
+			if (settings != null)
+				commands += settings.get_string ("exec");
+			commands += "x-terminal-emulator";
+			
+			foreach (unowned string command in commands) {
+				var name = get_program_name (command);
+				foreach (var app in terminals)
+					if (name != "" && get_program_name (app.get_executable ()) == name)
+						return app;
+			}
+			
+			var handler = AppInfo.get_default_for_uri_scheme ("ssh");
+			if (handler != null)
+				return handler;
+			
+			return (terminals.size > 0 ? terminals[0] : null);
+		}
+		
+		/**
+		 * The file name of the program behind a command, with symbolic links like
+		 * Debian's x-terminal-emulator resolved.
+		 */
+		static string get_program_name (string command)
+		{
+			var path = Environment.find_program_in_path (command);
+			if (path == null)
+				return "";
+			
+			var name = Path.get_basename (Posix.realpath (path) ?? path);
+			return (name.has_suffix (".wrapper") ? name.substring (0, name.length - 8) : name);
+		}
+		
 		bool make_default_gnome_items ()
 		{
 			var browser = AppInfo.get_default_for_type ("x-scheme-handler/http", false);
 			var mail = AppInfo.get_default_for_type ("x-scheme-handler/mailto", false);
-			// FIXME dont know how to get terminal...
-			var terminal = AppInfo.get_default_for_uri_scheme ("ssh");
+			var terminal = get_default_terminal ();
 			var calendar = AppInfo.get_default_for_type ("text/calendar", false);
 			var audio = AppInfo.get_default_for_type ("audio/x-vorbis+ogg", false);
 			var video = AppInfo.get_default_for_type ("video/x-ogm+ogg", false);

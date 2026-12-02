@@ -1,5 +1,6 @@
 //
 //  Copyright (C) 2011 Robert Dyer
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  This file is part of Plank.
 //
@@ -41,7 +42,6 @@ namespace Docky
 		
 		FileMonitor trash_monitor;
 		File owned_file;
-		bool confirm_trash_delete = true;
 		
 		/**
 		 * {@inheritDoc}
@@ -62,11 +62,6 @@ namespace Docky
 			} catch (Error e) {
 				warning ("Could not start file monitor for trash.");
 			}
-			
-			//FIXME Add support for more environments besides GNOME
-			var nautilus_settings = create_settings ("org.gnome.nautilus.preferences", "/org/gnome/nautilus/preferences/");
-			if (nautilus_settings != null && ("confirm-trash" in nautilus_settings.list_keys ()))
-				confirm_trash_delete = nautilus_settings.get_boolean ("confirm-trash");
 		}
 		
 		~TrashDockItem ()
@@ -258,9 +253,24 @@ namespace Docky
 			}
 		}
 		
+		/**
+		 * Whether the file manager of this desktop asks before emptying the trash.
+		 */
+		static bool get_confirm_trash_delete ()
+		{
+			var settings = environment_is_session_desktop (XdgSessionDesktop.CINNAMON)
+				? create_settings ("org.nemo.preferences")
+				: create_settings ("org.gnome.nautilus.preferences");
+			
+			if (settings == null || !("confirm-trash" in settings.settings_schema.list_keys ()))
+				return true;
+			
+			return settings.get_boolean ("confirm-trash");
+		}
+		
 		void empty_trash_internal ()
 		{
-			if (!confirm_trash_delete) {
+			if (!get_confirm_trash_delete ()) {
 				perform_empty_trash ();
 				return;
 			}
@@ -276,7 +286,8 @@ namespace Docky
 			md.set_transient_for (((Gtk.Application) Application.get_default ()).get_active_window ());
 			
 			md.response.connect ((response_id) => {
-				if (response_id != Gtk.ResponseType.CANCEL)
+				// Closing the dialog, e.g. with Escape, must not empty the trash
+				if (response_id == Gtk.ResponseType.OK)
 					perform_empty_trash ();
 				md.destroy ();
 			});

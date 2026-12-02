@@ -1,5 +1,6 @@
 //
 //  Copyright (C) 2014 Rico Tzschichholz
+//  Modified by Dudemeister in 2026 for Dudes Plank.
 //
 //  This file is part of Plank.
 //
@@ -76,6 +77,12 @@ namespace Plank
 		unowned Gtk.Switch sw_pressure_reveal;
 		[GtkChild]
 		unowned Gtk.Switch sw_zoom_enabled;
+		[GtkChild]
+		unowned Gtk.Switch sw_auto_pinning;
+		[GtkChild]
+		unowned Gtk.Switch sw_tooltips;
+		[GtkChild]
+		unowned Gtk.Switch sw_autostart;
 		
 		[GtkChild]
 		unowned Gtk.IconView view_docklets;
@@ -96,6 +103,8 @@ namespace Plank
 			connect_signals ();
 			
 			notify["controller"].connect (controller_changed);
+			// The autostart entry can be changed by other programs while this window is closed
+			show.connect (update_autostart);
 		}
 		
 		void controller_changed ()
@@ -121,6 +130,9 @@ namespace Plank
 			switch (prop.name) {
 			case "Alignment":
 				cb_alignment.active_id = ((int) prefs.Alignment).to_string ();
+				break;
+			case "AutoPinning":
+				sw_auto_pinning.set_active (prefs.AutoPinning);
 				break;
 			case "CurrentWorkspaceOnly":
 				sw_workspace_only.set_active (prefs.CurrentWorkspaceOnly);
@@ -167,6 +179,9 @@ namespace Plank
 						cb_theme.set_active (pos);
 					pos++;
 				}
+				break;
+			case "TooltipsEnabled":
+				sw_tooltips.set_active (prefs.TooltipsEnabled);
 				break;
 			case "HideDelay":
 				adj_hide_delay.value = prefs.HideDelay;
@@ -260,6 +275,38 @@ namespace Plank
 			prefs.LockItems = ((Gtk.Switch) widget).get_active ();
 		}
 		
+		void auto_pinning_toggled (GLib.Object widget, ParamSpec param)
+		{
+			prefs.AutoPinning = ((Gtk.Switch) widget).get_active ();
+		}
+		
+		void tooltips_toggled (GLib.Object widget, ParamSpec param)
+		{
+			prefs.TooltipsEnabled = ((Gtk.Switch) widget).get_active ();
+		}
+		
+		void update_autostart ()
+		{
+			unowned AbstractMain? app = (Application.get_default () as AbstractMain);
+			sw_autostart.sensitive = (app != null);
+			sw_autostart.set_active (app != null && Autostart.is_enabled (app.exec_name));
+		}
+		
+		void autostart_toggled (GLib.Object widget, ParamSpec param)
+		{
+			unowned AbstractMain? app = (Application.get_default () as AbstractMain);
+			var enabled = sw_autostart.get_active ();
+			if (app == null || enabled == Autostart.is_enabled (app.exec_name))
+				return;
+			
+			try {
+				Autostart.set_enabled (app.exec_name, app.program_name, app.app_icon, enabled);
+			} catch (Error e) {
+				warning ("Could not change the autostart entry (%s)", e.message);
+				update_autostart ();
+			}
+		}
+		
 		void pressure_reveal_toggled (GLib.Object widget, ParamSpec param)
 		{
 			prefs.PressureReveal = ((Gtk.Switch) widget).get_active ();
@@ -326,6 +373,9 @@ namespace Plank
 			sw_lock_items.notify["active"].connect (lock_items_toggled);
 			sw_pressure_reveal.notify["active"].connect (pressure_reveal_toggled);
 			sw_zoom_enabled.notify["active"].connect (zoom_enabled_toggled);
+			sw_auto_pinning.notify["active"].connect (auto_pinning_toggled);
+			sw_tooltips.notify["active"].connect (tooltips_toggled);
+			sw_autostart.notify["active"].connect (autostart_toggled);
 			cb_alignment.changed.connect (alignment_changed);
 			cb_items_alignment.changed.connect (items_alignment_changed);
 		}
@@ -350,6 +400,9 @@ namespace Plank
 			sw_lock_items.notify["active"].disconnect (lock_items_toggled);
 			sw_pressure_reveal.notify["active"].disconnect (pressure_reveal_toggled);
 			sw_zoom_enabled.notify["active"].disconnect (zoom_enabled_toggled);
+			sw_auto_pinning.notify["active"].disconnect (auto_pinning_toggled);
+			sw_tooltips.notify["active"].disconnect (tooltips_toggled);
+			sw_autostart.notify["active"].disconnect (autostart_toggled);
 			cb_alignment.changed.disconnect (alignment_changed);
 			cb_items_alignment.changed.disconnect (items_alignment_changed);
 		}
@@ -398,6 +451,9 @@ namespace Plank
 			sw_lock_items.set_active (prefs.LockItems);
 			sw_pressure_reveal.set_active (prefs.PressureReveal);
 			sw_zoom_enabled.set_active (prefs.ZoomEnabled);
+			sw_auto_pinning.set_active (prefs.AutoPinning);
+			sw_tooltips.set_active (prefs.TooltipsEnabled);
+			update_autostart ();
 			cb_alignment.active_id = ((int) prefs.Alignment).to_string ();
 			cb_items_alignment.active_id = ((int) prefs.ItemsAlignment).to_string ();
 			cb_items_alignment.sensitive = (prefs.Alignment == Gtk.Align.FILL);

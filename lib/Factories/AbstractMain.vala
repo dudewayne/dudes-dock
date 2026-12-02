@@ -26,6 +26,10 @@ namespace Plank
 	 */
 	public abstract class AbstractMain : Gtk.Application
 	{
+		// Slow enough to stay below systemd's default limit of 5 starts in 10 seconds
+		const uint BAMF_RETRY_INTERVAL = 3;
+		const uint BAMF_MAX_RETRIES = 6;
+		
 		/**
 		 * The default command-line options for the dock.
 		 */
@@ -262,9 +266,55 @@ namespace Plank
 			WindowControl.initialize ();
 			DockletManager.get_default ().load_docklets ();
 			
+			if (start_bamf ()) {
+				finish_startup ();
+				return;
+			}
+			
+			// Keep running without any window until the docks are created
+			hold ();
+			
+			var retries = 0U;
+			Timeout.add_seconds (BAMF_RETRY_INTERVAL, () => {
+				if (!start_bamf () && ++retries < BAMF_MAX_RETRIES)
+					return Source.CONTINUE;
+				
+				finish_startup ();
+				release ();
+				return Source.REMOVE;
+			});
+		}
+		
+		void finish_startup ()
+		{
 			initialize ();
 			create_docks ();
 			create_actions ();
+		}
+		
+		/**
+		 * Makes sure bamfdaemon is running before anything connects to it.
+		 *
+		 * On login systemd may refuse to start it for some seconds, if it crashed repeatedly
+		 * while the previous session was shutting down. libbamf does not recover from such a
+		 * failure, and the dock would not show any running applications.
+		 *
+		 * @return false if it is worth to try again later
+		 */
+		static bool start_bamf ()
+		{
+			try {
+				Bus.get_sync (BusType.SESSION).call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus",
+					"org.freedesktop.DBus", "StartServiceByName", new Variant ("(su)", "org.ayatana.bamf", 0U),
+					null, DBusCallFlags.NONE, -1);
+			} catch (DBusError.SERVICE_UNKNOWN e) {
+				warning ("bamfdaemon is not installed (%s)", e.message);
+			} catch (Error e) {
+				warning ("bamfdaemon could not be started (%s)", e.message);
+				return false;
+			}
+			
+			return true;
 		}
 		
 		/**

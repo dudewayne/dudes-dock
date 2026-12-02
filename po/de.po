@@ -22,8 +22,8 @@ msgid "Plank"
 msgstr "Plank"
 
 #: data/plank.appdata.xml.in:7 data/plank.desktop.in:5
-msgid "Stupidly simple."
-msgstr "Lächerlich einfach."
+msgid "A simple dock for your desktop"
+msgstr "Ein einfaches Dock für den Desktop"
 
 #: data/plank.appdata.xml.in:9
 msgid ""
@@ -174,6 +174,34 @@ msgstr "Objektverwaltung"
 #: data/ui/preferences.ui:488
 msgid "Show Unpinned:"
 msgstr "Gelöste anzeigen:"
+
+#: data/ui/preferences.ui
+msgid "Automatic Pinning:"
+msgstr "Automatisch anheften:"
+
+#: data/ui/preferences.ui
+msgid "Pin an application when its icon is moved on the dock"
+msgstr "Eine Anwendung anheften, wenn ihr Symbol im Dock verschoben wird"
+
+#: data/ui/preferences.ui
+msgid "Show Tooltips:"
+msgstr "Minihilfen anzeigen:"
+
+#: data/ui/preferences.ui
+msgid "Show the name of an item when the pointer is over it"
+msgstr "Den Namen eines Elements anzeigen, wenn der Mauszeiger darauf zeigt"
+
+#: data/ui/preferences.ui
+msgid "Startup"
+msgstr "Systemstart"
+
+#: data/ui/preferences.ui
+msgid "Start at Login:"
+msgstr "Bei Anmeldung starten:"
+
+#: data/ui/preferences.ui
+msgid "Start the dock automatically when you log in"
+msgstr "Das Dock bei der Anmeldung automatisch starten"
 
 #: data/ui/preferences.ui:512
 msgid "Restrict to Workspace:"

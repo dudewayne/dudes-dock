@@ -1,5 +1,14 @@
 Dudes Plank
 
+1.1.0 (2026-12-02)
+===============================================================================
+ * Preferences: start the dock at login, tooltips and automatic pinning
+ * Show running applications even if bamfdaemon was not available on login
+ * Trash: follow the "ask before emptying" setting of Nemo on Cinnamon
+ * Trash: closing the confirmation with Escape no longer empties the trash
+ * Find the user's terminal when creating the default icons
+ * New short description instead of "Stupidly simple."
+
 1.0.0 (2026-12-02)
 ===============================================================================
  * First release of Dudes Plank, based on the development version of Plank

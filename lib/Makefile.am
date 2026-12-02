@@ -95,6 +95,7 @@ libdudesplank_la_VALASOURCES = \
 	Items/PlaceholderDockItem.vala \
 	Items/PlankDockItem.vala \
 	Items/TransientDockItem.vala \
+	Services/Autostart.vala \
 	Services/Environment.vala \
 	Services/EnvironmentSettings.vala \
 	Services/Logger.vala \

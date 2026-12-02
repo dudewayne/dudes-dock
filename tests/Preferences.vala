@@ -31,6 +31,35 @@ namespace PlankTests
 		Test.add_func ("/Services/Preferences/signals4", preferences_signals4);
 		Test.add_func ("/Services/Preferences/signals5", preferences_signals5);
 		Test.add_func ("/Services/Preferences/subclass", preferences_subclass);
+		Test.add_func ("/Services/Autostart/basics", autostart_basics);
+	}
+	
+	void autostart_basics ()
+	{
+		var dir = Path.build_filename (Environment.get_user_config_dir (), "autostart");
+		var filename = Path.build_filename (dir, "plank-test.desktop");
+		
+		try {
+			Autostart.set_enabled ("plank-test", "Plank Test", "plank", false);
+			assert (!Autostart.is_enabled ("plank-test"));
+			
+			Autostart.set_enabled ("plank-test", "Plank Test", "plank", true);
+			assert (Autostart.is_enabled ("plank-test"));
+			assert (FileUtils.test (filename, FileTest.EXISTS));
+			
+			// Switched off by the desktop's own startup settings
+			FileUtils.set_contents (filename, "[Desktop Entry]\nX-GNOME-Autostart-enabled=false\n");
+			assert (!Autostart.is_enabled ("plank-test"));
+			FileUtils.set_contents (filename, "[Desktop Entry]\nHidden=true\n");
+			assert (!Autostart.is_enabled ("plank-test"));
+			FileUtils.set_contents (filename, "[Desktop Entry]\nExec=plank-test\n");
+			assert (Autostart.is_enabled ("plank-test"));
+			
+			Autostart.set_enabled ("plank-test", "Plank Test", "plank", false);
+			assert (!FileUtils.test (filename, FileTest.EXISTS));
+		} catch (Error e) {
+			assert_not_reached ();
+		}
 	}
 	
 	class TestPreferences : Preferences
