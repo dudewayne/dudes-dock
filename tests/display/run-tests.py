@@ -85,7 +85,10 @@ class Session:
         if not number:
             raise RuntimeError("Xephyr did not start:\n" + self.log("xephyr"))
         self.env["DISPLAY"] = ":" + number
-        self.display = display.Display(":" + number)
+        try:
+            self.display = display.Display(":" + number)
+        except (error.DisplayError, error.ConnectionClosedError, OSError) as e:
+            raise RuntimeError("cannot connect to Xephyr (%s):\n%s" % (e, self.log("xephyr")))
         self.root = self.display.screen().root
         self.xsettings = XSettings(self.display)
 
@@ -323,6 +326,18 @@ SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h))
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
 
 
+def start_session(attempts=3):
+    """Starts a session, retrying since the nested X server occasionally fails to start on CI."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return Session()
+        except RuntimeError as e:
+            if attempt == attempts:
+                raise
+            print("  note: the test session did not start, trying again (%s)" % str(e).strip(), flush=True)
+            time.sleep(2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-k", metavar="TEXT", default="", help="only run scenarios containing TEXT")
@@ -341,7 +356,7 @@ def main():
         sys.exit("no scenario contains '%s'" % args.k)
     for name, function, arguments in selected:
         print(name, flush=True)
-        session = Session()
+        session = start_session()
         session.failures = 0
         try:
             function(session, *arguments)
