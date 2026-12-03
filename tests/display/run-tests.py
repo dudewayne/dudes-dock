@@ -14,6 +14,7 @@
 Everything is isolated: own X display, D-Bus session and home folder.
 
     tests/display/run-tests.py [-k TEXT]     only run scenarios containing TEXT
+    tests/display/run-tests.py -j 1          one scenario at a time (default: up to 3 at once)
     DUDES_DOCK=/usr/bin/dudes-dock tests/display/run-tests.py     test another binary
 
 Needs Xephyr, muffin, xrandr, dbus-daemon, bamfdaemon, python3-gi and python3-xlib.
@@ -21,7 +22,8 @@ Without a display run it with xvfb-run. The monitor scenarios run Xorg with the 
 driver (xserver-xorg-video-dummy) instead of Xephyr, and are skipped without it unless
 DUDES_DOCK_REQUIRE_MONITORS=1 is set.
 """
-import argparse, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
+import argparse, contextlib, io, multiprocessing, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
+import traceback
 
 from Xlib import X, Xatom, display, error
 from Xlib.ext import composite, xtest
@@ -82,8 +84,9 @@ BUS_CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Config
 class Session:
     """A nested desktop session with nothing but a window manager in it."""
 
-    def __init__(self, server="xephyr"):
+    def __init__(self, server="xephyr", first_display=10):
         self.server = server
+        self.first_display = first_display
         self.procs = []
         self.home = tempfile.mkdtemp(prefix="dudes-dock-test-")
         self.bamf_flag = os.path.join(self.home, "bamf-allowed")
@@ -118,7 +121,8 @@ class Session:
             self.env.update(GSETTINGS_SCHEMA_DIR=TOP + "/data", PLANK_DOCKLET_DIRS=TOP + "/docklets")
 
         # Not -displayfd: it picks :0, which isn't usable on GitHub's machines
-        number = next(str(n) for n in range(10, 100) if not os.path.exists("/tmp/.X%i-lock" % n)
+        # Scenarios running at the same time each search from their own first number
+        number = next(str(n) for n in range(self.first_display, 1000) if not os.path.exists("/tmp/.X%i-lock" % n)
                       and not os.path.exists("/tmp/.X11-unix/X%i" % n))
         if self.server == "xorg":
             xorg_config = os.path.join(self.home, "xorg.conf")
@@ -553,11 +557,11 @@ SCENARIOS += [("monitors bottom/primary/intelligent, size per monitor", monitors
                ("bottom", "primary", "intelligent", True), "xorg")]
 
 
-def start_session(server, attempts=3):
+def start_session(server, first_display=10, attempts=3):
     """Starts a session, retrying since the nested X server occasionally fails to start on CI."""
     for attempt in range(1, attempts + 1):
         try:
-            return Session(server)
+            return Session(server, first_display)
         except RuntimeError as e:
             if attempt == attempts:
                 raise
@@ -565,9 +569,46 @@ def start_session(server, attempts=3):
             time.sleep(2)
 
 
+def run_group(job):
+    """Runs scenarios one after another in this process, returns their output and which failed.
+    The bamf scenarios share one group since the later ones compare with the first one."""
+    index, group, can_run_xorg, require_xorg = job
+    output, failed, skipped = io.StringIO(), [], 0
+    with contextlib.redirect_stdout(output):
+        for name, function, arguments, server in group:
+            print(name, flush=True)
+            if server == "xorg" and not can_run_xorg:
+                if require_xorg:
+                    print("  FAIL %s and %s are needed" % (XORG, DUMMY_DRIVER))
+                    failed.append(name)
+                else:
+                    print("  skipped, xserver-xorg-video-dummy is not installed")
+                    skipped += 1
+                continue
+            session = None
+            try:
+                session = start_session(server, first_display=10 + 10 * index)
+                session.failures = 0
+                function(session, *arguments)
+                if session.dock.poll() is not None:
+                    print("  FAIL the dock exited with %i" % session.dock.returncode)
+                    session.failures += 1
+                if session.failures:
+                    failed.append(name)
+                    print("--- the dock's log about its position\n" + session.log("dock", r"monitor_geo|DockWindow\.(move|set_size)|WARN|CRIT"))
+            except Exception:
+                print("  FAIL the scenario stopped with an error:\n" + traceback.format_exc())
+                failed.append(name)
+            finally:
+                if session:
+                    session.close()
+    return output.getvalue(), failed, skipped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-k", metavar="TEXT", default="", help="only run scenarios containing TEXT")
+    parser.add_argument("-j", metavar="N", type=int, default=3, help="run up to N scenarios at the same time")
     args = parser.parse_args()
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
@@ -577,35 +618,23 @@ def main():
     if not BAMF:
         sys.exit("bamfdaemon is not installed")
 
-    failed = []
     selected = [s for s in SCENARIOS if args.k in s[0]]
     if not selected:
         sys.exit("no scenario contains '%s'" % args.k)
     can_run_xorg = os.path.exists(DUMMY_DRIVER) and os.access(XORG, os.X_OK)
     require_xorg = os.environ.get("DUDES_DOCK_REQUIRE_MONITORS") == "1"
-    skipped = 0
-    for name, function, arguments, server in selected:
-        print(name, flush=True)
-        if server == "xorg" and not can_run_xorg:
-            if require_xorg:
-                print("  FAIL %s and %s are needed" % (XORG, DUMMY_DRIVER))
-                failed.append(name)
-            else:
-                print("  skipped, xserver-xorg-video-dummy is not installed")
-                skipped += 1
-            continue
-        session = start_session(server)
-        session.failures = 0
-        try:
-            function(session, *arguments)
-            if session.dock.poll() is not None:
-                print("  FAIL the dock exited with %i" % session.dock.returncode)
-                session.failures += 1
-            if session.failures:
-                failed.append(name)
-                print("--- the dock's log about its position\n" + session.log("dock", r"monitor_geo|DockWindow\.(move|set_size)|WARN|CRIT"))
-        finally:
-            session.close()
+
+    groups = [[s for s in selected if s[1] is running_app]]
+    groups = [g for g in groups if g] + [[s] for s in selected if s[1] is not running_app]
+    jobs = [(i, g, can_run_xorg, require_xorg) for i, g in enumerate(groups)]
+
+    failed, skipped = [], 0
+    with multiprocessing.get_context("fork").Pool(max(1, args.j)) as pool:
+        # in the order of the scenarios, as soon as each is done
+        for output, group_failed, group_skipped in pool.imap(run_group, jobs):
+            print(output, end="", flush=True)
+            failed += group_failed
+            skipped += group_skipped
 
     print("%i of %i scenarios passed%s" % (len(selected) - len(failed) - skipped, len(selected) - skipped,
                                           ", %i skipped" % skipped if skipped else ""))
