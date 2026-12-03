@@ -8,6 +8,7 @@
 """Runs the freshly built dock in a nested X server and checks that
 
  * it stays in place when the resolution or the scale factor changes
+ * it moves to the remaining monitor when one is unplugged, and back when it returns
  * it shows running applications, even if bamfdaemon isn't available at first
 
 Everything is isolated: own X display, D-Bus session and home folder.
@@ -16,7 +17,9 @@ Everything is isolated: own X display, D-Bus session and home folder.
     DUDES_PLANK=/usr/bin/dudes-plank tests/display/run-tests.py     test another binary
 
 Needs Xephyr, muffin, xrandr, dbus-daemon, bamfdaemon, python3-gi and python3-xlib.
-Without a display run it with xvfb-run.
+Without a display run it with xvfb-run. The monitor scenarios run Xorg with the dummy
+driver (xserver-xorg-video-dummy) instead of Xephyr, and are skipped without it unless
+DUDES_PLANK_REQUIRE_MONITORS=1 is set.
 """
 import argparse, os, shutil, signal, struct, subprocess, sys, tempfile, time
 
@@ -28,9 +31,46 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.dirname(os.path.dirname(HERE))
 BAMF = next((p for p in ("/usr/lib/%s-linux-gnu/bamf/bamfdaemon" % os.uname().machine,
                          "/usr/libexec/bamf/bamfdaemon", "/usr/lib/bamf/bamfdaemon") if os.path.exists(p)), None)
+XORG = "/usr/lib/xorg/Xorg"
+DUMMY_DRIVER = "/usr/lib/xorg/modules/drivers/dummy_drv.so"
 SETTINGS = "io.github.dudewayne.dudesplank.dock.settings:/io/github/dudewayne/dudesplank/docks/dock1/"
 PANEL = 40
 TIMEOUT = 20
+
+# Modes as calculated by "cvt", named the way xrandr shows them
+MODES = {
+    "1920x1080": "173.00 1920 2048 2248 2576 1080 1083 1088 1120 -hsync +vsync",
+    "3840x2160": "712.75 3840 4160 4576 5312 2160 2163 2168 2237 -hsync +vsync",
+}
+
+XORG_CONFIG = """Section "ServerFlags"
+    Option "AutoAddDevices" "false"
+    Option "AutoEnableDevices" "false"
+    Option "DontVTSwitch" "true"
+EndSection
+Section "Device"
+    Identifier "dummy"
+    Driver "dummy"
+    VideoRam 256000
+EndSection
+Section "Monitor"
+    Identifier "monitor"
+    HorizSync 5.0 - 1000.0
+    VertRefresh 5.0 - 200.0
+%s
+EndSection
+Section "Screen"
+    Identifier "screen"
+    Device "dummy"
+    Monitor "monitor"
+    DefaultDepth 24
+    SubSection "Display"
+        Depth 24
+        Virtual 5760 2160
+        Modes "1920x1080"
+    EndSubSection
+EndSection
+""" % "\n".join('    Modeline "%s" %s' % mode for mode in MODES.items())
 
 BUS_CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
@@ -42,7 +82,8 @@ BUS_CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Config
 class Session:
     """A nested desktop session with nothing but a window manager in it."""
 
-    def __init__(self):
+    def __init__(self, server="xephyr"):
+        self.server = server
         self.procs = []
         self.home = tempfile.mkdtemp(prefix="dudes-plank-test-")
         self.bamf_flag = os.path.join(self.home, "bamf-allowed")
@@ -79,8 +120,16 @@ class Session:
         # Not -displayfd: it picks :0, which isn't usable on GitHub's machines
         number = next(str(n) for n in range(10, 100) if not os.path.exists("/tmp/.X%i-lock" % n)
                       and not os.path.exists("/tmp/.X11-unix/X%i" % n))
-        xephyr = self.spawn(["Xephyr", ":" + number, "-screen", "3840x2160", "-ac", "-noreset", "-nolisten", "tcp"],
-                            "xephyr", env=outer)
+        if self.server == "xorg":
+            xorg_config = os.path.join(self.home, "xorg.conf")
+            with open(xorg_config, "w") as f:
+                f.write(XORG_CONFIG)
+            xephyr = self.spawn([XORG, ":" + number, "-config", xorg_config, "-configdir", self.home,
+                                 "-logfile", os.path.join(self.home, "xorg.log"), "-ac", "-noreset", "-nolisten",
+                                 "tcp", "-novtswitch", "-sharevts", "-keeptty"], "xephyr", env=outer)
+        else:
+            xephyr = self.spawn(["Xephyr", ":" + number, "-screen", "3840x2160", "-ac", "-noreset",
+                                 "-nolisten", "tcp"], "xephyr", env=outer)
         self.env["DISPLAY"] = ":" + number
         end = time.monotonic() + 15
         while True:
@@ -89,7 +138,8 @@ class Session:
                 break
             except (error.DisplayError, error.ConnectionClosedError, OSError) as e:
                 if time.monotonic() > end or xephyr.poll() is not None:
-                    raise RuntimeError("cannot connect to Xephyr (%s):\n%s" % (e, self.log("xephyr")))
+                    raise RuntimeError("cannot connect to %s (%s):\n%s%s" % (self.server, e, self.log("xephyr"),
+                                       self.log("xorg")))
                 time.sleep(0.2)
         self.root = self.display.screen().root
         self.xsettings = XSettings(self.display)
@@ -297,6 +347,60 @@ def resolution(session, position, hide_mode):
     check_mode("800x600")
 
 
+def outputs(session):
+    """The outputs of the X server with the modes they offer."""
+    result, current = {}, None
+    text = subprocess.run(["xrandr", "--query"], env=session.env, capture_output=True, text=True).stdout
+    for line in text.splitlines():
+        if line and not line[0].isspace() and not line.startswith("Screen"):
+            current = line.split()[0]
+            result[current] = []
+        elif current and line.startswith("   "):
+            result[current].append(line.split()[0])
+    return result, text
+
+
+def monitors(session, position, preferred, hide_mode):
+    """Unplug an external monitor and plug it in again, the laptop's monitor stays."""
+    found, text = outputs(session)
+    if len(found) < 2:
+        raise RuntimeError("the dummy driver offers fewer than two outputs:\n" + text)
+    external, internal = list(found)[:2]
+    for name, line in MODES.items():
+        if not any(name in modes for modes in found.values()):
+            session.xrandr("--newmode", name, *line.split())
+        for output in (external, internal):
+            if name not in found[output]:
+                session.xrandr("--addmode", output, name)
+
+    def plug():
+        session.xrandr("--output", external, "--mode", "1920x1080", "--pos", "0x0", "--primary",
+                       "--output", internal, "--mode", "3840x2160", "--pos", "1920x0")
+
+    def unplug():
+        session.xrandr("--output", external, "--off",
+                       "--output", internal, "--mode", "3840x2160", "--pos", "0x0", "--primary")
+
+    preferred = {"external": external, "internal": internal}.get(preferred, "")
+    session.allow_bamf()
+    session.set("position", position)
+    session.set("hide-mode", hide_mode)
+    session.set("monitor", preferred)
+    plug()
+    session.start_dock()
+    both = (1920, 0, 3840, 2160) if preferred == internal else (0, 0, 1920, 1080)
+    alone = (0, 0, 3840, 2160)
+    struts = hide_mode == "none"
+    check_position(session, "two monitors", position, both, struts)
+    for i in range(2):
+        unplug()
+        check_position(session, "external monitor unplugged", position, alone, struts)
+        plug()
+        check_position(session, "external monitor plugged in", position, both, struts)
+    if session.failures:
+        print("--- outputs\n" + outputs(session)[1])
+
+
 app_width = None
 
 
@@ -323,16 +427,20 @@ def running_app(session, bamf):
               lambda: "dock is %ipx wide, with application %s" % (session.drawn_width(), app_width))
 
 
-SCENARIOS = [("bamf " + b, running_app, (b,)) for b in ("available", "late", "missing")]
-SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h))
+SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "late", "missing")]
+SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
+SCENARIOS += [("monitors %s/%s/%s" % (p, m, h), monitors, (p, m, h), "xorg")
+              for p, m, h in (("bottom", "primary", "intelligent"), ("right", "primary", "intelligent"),
+                              ("left", "primary", "intelligent"), ("bottom", "external", "intelligent"),
+                              ("bottom", "internal", "intelligent"), ("bottom", "primary", "none"))]
 
 
-def start_session(attempts=3):
+def start_session(server, attempts=3):
     """Starts a session, retrying since the nested X server occasionally fails to start on CI."""
     for attempt in range(1, attempts + 1):
         try:
-            return Session()
+            return Session(server)
         except RuntimeError as e:
             if attempt == attempts:
                 raise
@@ -356,9 +464,20 @@ def main():
     selected = [s for s in SCENARIOS if args.k in s[0]]
     if not selected:
         sys.exit("no scenario contains '%s'" % args.k)
-    for name, function, arguments in selected:
+    can_run_xorg = os.path.exists(DUMMY_DRIVER) and os.access(XORG, os.X_OK)
+    require_xorg = os.environ.get("DUDES_PLANK_REQUIRE_MONITORS") == "1"
+    skipped = 0
+    for name, function, arguments, server in selected:
         print(name, flush=True)
-        session = start_session()
+        if server == "xorg" and not can_run_xorg:
+            if require_xorg:
+                print("  FAIL %s and %s are needed" % (XORG, DUMMY_DRIVER))
+                failed.append(name)
+            else:
+                print("  skipped, xserver-xorg-video-dummy is not installed")
+                skipped += 1
+            continue
+        session = start_session(server)
         session.failures = 0
         try:
             function(session, *arguments)
@@ -371,7 +490,8 @@ def main():
         finally:
             session.close()
 
-    print("%i of %i scenarios passed" % (len(selected) - len(failed), len(selected)))
+    print("%i of %i scenarios passed%s" % (len(selected) - len(failed) - skipped, len(selected) - skipped,
+                                          ", %i skipped" % skipped if skipped else ""))
     return 1 if failed else 0
 
 
