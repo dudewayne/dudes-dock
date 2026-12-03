@@ -76,24 +76,19 @@ class Session:
         if "DUDES_PLANK" not in os.environ:
             self.env.update(GSETTINGS_SCHEMA_DIR=TOP + "/data", PLANK_DOCKLET_DIRS=TOP + "/docklets")
 
-        r, w = os.pipe()
-        self.spawn(["Xephyr", "-displayfd", str(w), "-screen", "3840x2160", "-ac", "-noreset"],
-                   "xephyr", env=outer, pass_fds=(w,))
-        os.close(w)
-        number = os.read(r, 16).decode().strip()
-        os.close(r)
-        if not number:
-            raise RuntimeError("Xephyr did not start:\n" + self.log("xephyr"))
+        # Not -displayfd: it picks :0, which isn't usable on GitHub's machines
+        number = next(str(n) for n in range(10, 100) if not os.path.exists("/tmp/.X%i-lock" % n)
+                      and not os.path.exists("/tmp/.X11-unix/X%i" % n))
+        xephyr = self.spawn(["Xephyr", ":" + number, "-screen", "3840x2160", "-ac", "-noreset", "-nolisten", "tcp"],
+                            "xephyr", env=outer)
         self.env["DISPLAY"] = ":" + number
-        # Xephyr reports its display number before it is done starting, a connection
-        # that comes too early gets closed again
         end = time.monotonic() + 15
         while True:
             try:
                 self.display = display.Display(":" + number)
                 break
             except (error.DisplayError, error.ConnectionClosedError, OSError) as e:
-                if time.monotonic() > end:
+                if time.monotonic() > end or xephyr.poll() is not None:
                     raise RuntimeError("cannot connect to Xephyr (%s):\n%s" % (e, self.log("xephyr")))
                 time.sleep(0.2)
         self.root = self.display.screen().root
