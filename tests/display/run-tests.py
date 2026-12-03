@@ -124,7 +124,10 @@ class Session:
             xorg_config = os.path.join(self.home, "xorg.conf")
             with open(xorg_config, "w") as f:
                 f.write(XORG_CONFIG)
-            xephyr = self.spawn([XORG, ":" + number, "-config", xorg_config, "-configdir", self.home,
+            # An empty folder, Xorg reads every *.conf file in it
+            config_dir = os.path.join(self.home, "xorg.conf.d")
+            os.mkdir(config_dir)
+            xephyr = self.spawn([XORG, ":" + number, "-config", xorg_config, "-configdir", config_dir,
                                  "-logfile", os.path.join(self.home, "xorg.log"), "-ac", "-noreset", "-nolisten",
                                  "tcp", "-novtswitch", "-sharevts", "-keeptty"], "xephyr", env=outer)
         else:
