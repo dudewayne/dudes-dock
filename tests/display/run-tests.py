@@ -21,7 +21,7 @@ Without a display run it with xvfb-run. The monitor scenarios run Xorg with the 
 driver (xserver-xorg-video-dummy) instead of Xephyr, and are skipped without it unless
 DUDES_PLANK_REQUIRE_MONITORS=1 is set.
 """
-import argparse, os, shutil, signal, struct, subprocess, sys, tempfile, time
+import argparse, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
 
 from Xlib import X, Xatom, display, error
 from Xlib.ext import composite
@@ -164,10 +164,11 @@ class Session:
         self.procs.append(proc)
         return proc
 
-    def log(self, name):
+    def log(self, name, pattern=None):
         try:
             with open(os.path.join(self.home, name + ".log"), errors="replace") as f:
-                return "".join(f.readlines()[-25:])
+                lines = [re.sub(r"\x1b\[[0-9;]*m", "", l) for l in f]
+                return "".join([l for l in lines if not pattern or re.search(pattern, l)][-30:])
         except OSError:
             return ""
 
@@ -191,7 +192,7 @@ class Session:
         subprocess.run(["xrandr", *args], env=self.env, check=True, stderr=subprocess.DEVNULL)
 
     def start_dock(self):
-        self.dock = self.spawn([os.environ.get("DUDES_PLANK", TOP + "/src/dudes-plank"), "-d"], "dock")
+        self.dock = self.spawn([os.environ.get("DUDES_PLANK", TOP + "/src/dudes-plank"), "-v"], "dock")
 
     def start_panel(self):
         self.spawn([sys.executable, HERE + "/panel.py", str(PANEL)], "panel")
@@ -376,13 +377,26 @@ def monitors(session, position, preferred, hide_mode):
             if name not in found[output]:
                 session.xrandr("--addmode", output, name)
 
+    def active_monitors():
+        text = subprocess.run(["xrandr", "--listmonitors"], env=session.env, capture_output=True, text=True).stdout
+        return {m.group(5): (int(m.group(3)), int(m.group(4)), int(m.group(1)), int(m.group(2))) for m in
+                (re.search(r"(\d+)/\d+x(\d+)/\d+\+(\d+)\+(\d+)\s+(\S+)$", line) for line in text.splitlines()) if m}
+
+    def apply(*args, layout):
+        session.xrandr(*args)
+        # The window manager could still change it, then the dock isn't to blame
+        if not wait_for(lambda: active_monitors() == layout, stable=2):
+            print("  FAIL test setup: the monitors are %s instead of %s" % (active_monitors(), layout))
+            session.failures += 1
+
     def plug():
-        session.xrandr("--output", external, "--mode", "1920x1080", "--pos", "0x0", "--primary",
-                       "--output", internal, "--mode", "3840x2160", "--pos", "1920x0")
+        apply("--output", external, "--mode", "1920x1080", "--pos", "0x0", "--primary",
+              "--output", internal, "--mode", "3840x2160", "--pos", "1920x0",
+              layout={external: (0, 0, 1920, 1080), internal: (1920, 0, 3840, 2160)})
 
     def unplug():
-        session.xrandr("--output", external, "--off",
-                       "--output", internal, "--mode", "3840x2160", "--pos", "0x0", "--primary")
+        apply("--output", external, "--off", "--output", internal, "--mode", "3840x2160", "--pos", "0x0", "--primary",
+              layout={internal: (0, 0, 3840, 2160)})
 
     preferred = {"external": external, "internal": internal}.get(preferred, "")
     session.allow_bamf()
@@ -401,7 +415,8 @@ def monitors(session, position, preferred, hide_mode):
         plug()
         check_position(session, "external monitor plugged in", position, both, struts)
     if session.failures:
-        print("--- outputs\n" + outputs(session)[1])
+        print("--- monitors\n" + subprocess.run(["xrandr", "--listmonitors"], env=session.env,
+                                                 capture_output=True, text=True).stdout.rstrip())
 
 
 app_width = None
@@ -489,7 +504,7 @@ def main():
                 session.failures += 1
             if session.failures:
                 failed.append(name)
-                print("--- end of the dock's log\n" + session.log("dock"))
+                print("--- the dock's log about its position\n" + session.log("dock", r"monitor_geo|DockWindow\.(move|set_size)|WARN|CRIT"))
         finally:
             session.close()
 
