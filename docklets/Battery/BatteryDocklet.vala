@@ -43,7 +43,7 @@ namespace Docky
 
 		public unowned string get_icon ()
 		{
-			return "battery";
+			return "resource:///net/launchpad/plank/img/docklets/battery.svg";
 		}
 
 		public bool is_supported ()

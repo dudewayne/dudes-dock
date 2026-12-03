@@ -23,12 +23,10 @@ namespace Docky
 {
 	public class ClockDockItem : DockletItem
 	{
-		const string THEME_BASE_URI = "resource://" + Docky.G_RESOURCE_PATH + "/themes/";
 		
 		Pango.Layout layout;
 		uint timer_id = 0U;
 		int minute;
-		string current_theme;
 		
 		/**
 		 * {@inheritDoc}
@@ -47,7 +45,7 @@ namespace Docky
 			layout.set_font_description (font_description);
 			layout.set_ellipsize (Pango.EllipsizeMode.NONE);
 			
-			Icon = "clock";
+			Icon = Plank.DockletIcon.get_uri ("clock");
 			Text = "time";
 			
 			unowned ClockPreferences prefs = (ClockPreferences) Prefs;
@@ -56,7 +54,6 @@ namespace Docky
 			prefs.notify["ShowDigital"].connect (handle_prefs_changed);
 			
 			timer_id = Gdk.threads_add_timeout (1000, (SourceFunc) update_timer);
-			current_theme = (prefs.ShowMilitary ? THEME_BASE_URI + "Default24" : THEME_BASE_URI + "Default");
 		}
 		
 		~ClockDockItem ()
@@ -83,9 +80,6 @@ namespace Docky
 		
 		void handle_prefs_changed ()
 		{
-			unowned ClockPreferences prefs = (ClockPreferences) Prefs;
-			current_theme = (prefs.ShowMilitary ? THEME_BASE_URI + "Default24" : THEME_BASE_URI + "Default");
-			
 			reset_icon_buffer ();
 		}
 		
@@ -100,17 +94,11 @@ namespace Docky
 				Text = now.format ("%a, %b %d %I:%M %p");
 			
 			var size = int.max (surface.Width, surface.Height);
+			Plank.DockletIcon.paint_tile (surface, "tile-coral");
 			if (prefs.ShowDigital)
 				render_digital_clock (surface, now, size);
 			else
-				render_analog_clock (surface.Context, now, size);
-		}
-		
-		void render_file_onto_context (Cairo.Context cr, string uri, int size)
-		{
-			var pbuf = DrawingService.load_icon (uri, size, size);
-			Gdk.cairo_set_source_pixbuf (cr, pbuf, 0, 0);
-			cr.paint ();
+				render_analog_clock (surface, now, prefs.ShowMilitary);
 		}
 		
 		void render_digital_clock (Surface surface, DateTime now, int size)
@@ -209,41 +197,52 @@ namespace Docky
 			}
 		}
 		
-		void render_analog_clock (Cairo.Context cr, DateTime now, int size)
+		/**
+		 * A white face on the tile, see data/docklets/make-icons.py for the static icon.
+		 */
+		void render_analog_clock (Surface surface, DateTime now, bool twenty_four_hours)
 		{
-			int center = size / 2;
-			var radius = center;
+			unowned Cairo.Context cr = surface.Context;
+			Plank.DockletIcon.begin (surface);
 			
-			render_file_onto_context (cr, current_theme + "/clock-drop-shadow.svg", radius * 2);
-			render_file_onto_context (cr, current_theme + "/clock-face-shadow.svg", radius * 2);
-			render_file_onto_context (cr, current_theme + "/clock-face.svg", radius * 2);
-			render_file_onto_context (cr, current_theme + "/clock-marks.svg", radius * 2);
+			cr.arc (64, 61, 40, 0, 2 * Math.PI);
+			Plank.DockletIcon.fill_symbol (cr, "#4f0b07");
 			
-			cr.translate (center, center);
-			cr.set_source_rgba (0.15, 0.15, 0.15, 1);
+			// marks, the longer ones every quarter of the face
+			var marks = (twenty_four_hours ? 24 : 12);
+			Plank.DockletIcon.set_source_hex (cr, "#7d1610");
+			for (var i = 0; i < marks; i++) {
+				var major = (i % (marks / 4) == 0);
+				cr.save ();
+				cr.translate (64, 61);
+				cr.rotate (2 * Math.PI * i / marks);
+				var width = (major || marks == 12 ? 4.0 : 3.0);
+				Plank.DockletIcon.rounded_rectangle (cr, -width / 2, -37, width, (major ? 10 : (marks == 12 ? 7 : 5)), width / 2);
+				cr.fill ();
+				cr.restore ();
+			}
 			
-			cr.set_line_width (double.max (1.0, size / 48.0));
+			var minutes = now.get_minute () + now.get_second () / 60.0;
+			var hours = (now.get_hour () % marks) + minutes / 60.0;
 			cr.set_line_cap (Cairo.LineCap.ROUND);
-			var minuteRotation = Math.PI * (now.get_minute () / 30.0 + 1.0);
-			cr.rotate (minuteRotation);
-			cr.move_to (0, radius - radius * 0.35);
-			cr.line_to (0, 0 - radius * 0.15);
+			Plank.DockletIcon.set_source_hex (cr, "#2a0704");
+			cr.set_line_width (6);
+			draw_hand (cr, 2 * Math.PI * hours / marks, 19);
+			cr.set_line_width (5);
+			draw_hand (cr, 2 * Math.PI * minutes / 60.0, 29);
+			
+			cr.arc (64, 61, 5, 0, 2 * Math.PI);
+			Plank.DockletIcon.set_source_hex (cr, "#e5483b");
+			cr.fill ();
+			
+			cr.restore ();
+		}
+		
+		static void draw_hand (Cairo.Context cr, double angle, double length)
+		{
+			cr.move_to (64, 61);
+			cr.line_to (64 + length * Math.sin (angle), 61 - length * Math.cos (angle));
 			cr.stroke ();
-			cr.rotate (0 - minuteRotation);
-			
-			cr.set_source_rgba (0, 0, 0, 1);
-			var total_hours = (current_theme.has_suffix ("24") ? 24 : 12);
-			var hourRotation = Math.PI * ((now.get_hour () % total_hours) / (total_hours / 2.0) + now.get_minute () / (30.0 * total_hours) + 1.0);
-			cr.rotate (hourRotation);
-			cr.move_to (0, radius - radius * 0.5);
-			cr.line_to (0, 0 - radius * 0.15);
-			cr.stroke ();
-			cr.rotate (0 - hourRotation);
-			
-			cr.translate (0 - center, 0 - center);
-			
-			render_file_onto_context (cr, current_theme + "/clock-glass.svg", radius * 2);
-			render_file_onto_context (cr, current_theme + "/clock-frame.svg", radius * 2);
 		}
 		
 		public override Gee.ArrayList<Gtk.MenuItem> get_menu_items ()

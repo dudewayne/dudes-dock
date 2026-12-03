@@ -43,7 +43,7 @@ namespace Docky
 		
 		public unowned string get_icon ()
 		{
-			return "user-trash-full";
+			return "resource:///net/launchpad/plank/img/docklets/trash-full.svg";
 		}
 		
 		public bool is_supported ()

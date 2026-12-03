@@ -24,8 +24,6 @@ public static void docklet_init (Plank.DockletManager manager)
 
 namespace Docky
 {
-	public const string G_RESOURCE_PATH = "/net/launchpad/plank/docklets/clock";
-	
 	public class ClockDocklet : Object, Plank.Docklet
 	{
 		public unowned string get_id ()
@@ -45,7 +43,7 @@ namespace Docky
 		
 		public unowned string get_icon ()
 		{
-			return "application-x-addon";
+			return "resource:///net/launchpad/plank/img/docklets/clock.svg";
 		}
 		
 		public bool is_supported ()

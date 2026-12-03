@@ -43,7 +43,7 @@ namespace Docky
 		
 		public unowned string get_icon ()
 		{
-			return "edit-cut";
+			return "resource:///net/launchpad/plank/img/docklets/clippy.svg";
 		}
 		
 		public bool is_supported ()

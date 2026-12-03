@@ -24,8 +24,6 @@ public static void docklet_init (Plank.DockletManager manager)
 
 namespace Docky
 {
-	public const string G_RESOURCE_PATH = "/net/launchpad/plank/docklets/desktop";
-	
 	public class DesktopDocklet : Object, Plank.Docklet
 	{
 		public unowned string get_id ()
@@ -45,7 +43,7 @@ namespace Docky
 		
 		public unowned string get_icon ()
 		{
-			return "show-desktop;;resource://" + Docky.G_RESOURCE_PATH + "/icons/show-desktop.svg";
+			return "resource:///net/launchpad/plank/img/docklets/desktop.svg";
 		}
 		
 		public bool is_supported ()

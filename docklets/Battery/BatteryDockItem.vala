@@ -32,6 +32,12 @@ namespace Docky
 
 		string current_battery = "BAT0";
 		uint timer_id = 0U;
+		
+		// what the icon shows
+		bool present = false;
+		bool charging = false;
+		int capacity = 0;
+		string capacity_level = "";
 
 		/**
 		 * {@inheritDoc}
@@ -43,7 +49,7 @@ namespace Docky
 
 		construct
 		{
-			Icon = "battery-missing";
+			Icon = Plank.DockletIcon.get_uri ("battery");
 			Text = _("No battery");
 			update ();
 
@@ -80,53 +86,89 @@ namespace Docky
 
 		bool update ()
 		{
+			bool new_present = true, new_charging = false;
+			int new_capacity = 0;
+			string new_level = "";
+			
 			try {
-				string new_icon;
 				var status = get_status ().down ();
-				var capacity = get_capacity ();
-				var capacity_level = get_capacity_level ().down ();
-				switch (capacity_level) {
-					case "full":
-						new_icon = "battery-full";
-						break;
-					case "high":
-					case "normal":
-						new_icon = "battery-good";
-						break;
-					case "low":
-						new_icon = "battery-low";
-						break;
-					case "critical":
-						new_icon = "battery-caution";
-						break;
-					case "unknown":
-						new_icon = "battery-empty";
-						break;
-					default:
-						new_icon = "battery-missing";
-						break;
-				}
-
-				switch (status) {
-					case "charging":
-					case "full":
-						new_icon += "-charging";
-						break;
-					case "discharging":
-					case "notcharging":
-					case "unknown":
-					default:
-						break;
-				}
-
-				Icon = new_icon;
-				Text = "%i%%".printf (capacity);
+				new_capacity = get_capacity ().clamp (0, 100);
+				new_level = get_capacity_level ().down ();
+				new_charging = (status == "charging" || status == "full");
+				Text = "%i%%".printf (new_capacity);
 			} catch {
-				Icon = "battery-missing";
+				new_present = false;
 				Text = _("No battery");
 			}
-
+			
+			if (new_present != present || new_charging != charging
+				|| new_capacity != capacity || new_level != capacity_level) {
+				present = new_present;
+				charging = new_charging;
+				capacity = new_capacity;
+				capacity_level = new_level;
+				reset_icon_buffer ();
+			}
+			
 			return true;
+		}
+		
+		/**
+		 * A battery on the tile, filled to the current charge, see
+		 * data/docklets/make-icons.py for the static icon.
+		 */
+		protected override void draw_icon (Surface surface)
+		{
+			unowned Cairo.Context cr = surface.Context;
+			
+			Plank.DockletIcon.paint_tile (surface, "tile-teal");
+			Plank.DockletIcon.begin (surface);
+			
+			Plank.DockletIcon.rounded_rectangle (cr, 54, 19, 20, 10, 3);
+			Plank.DockletIcon.rounded_rectangle (cr, 39, 27, 50, 74, 11);
+			Plank.DockletIcon.fill_symbol (cr, "#033530");
+			
+			Plank.DockletIcon.rounded_rectangle (cr, 46, 34, 36, 60, 6);
+			Plank.DockletIcon.set_source_hex (cr, "#054d45", 0.85);
+			cr.fill ();
+			
+			if (!present) {
+				// a line across the empty battery
+				cr.set_line_cap (Cairo.LineCap.ROUND);
+				cr.set_line_width (7);
+				cr.move_to (50, 88);
+				cr.line_to (78, 40);
+				Plank.DockletIcon.set_source_hex (cr, "#ff7a6b");
+				cr.stroke ();
+				cr.restore ();
+				return;
+			}
+			
+			string color;
+			if (capacity_level == "critical" || capacity < 10)
+				color = "#ff7a6b";
+			else if (capacity_level == "low" || capacity < 25)
+				color = "#ffcf7a";
+			else
+				color = "#7ff0dc";
+			
+			var height = double.max (6.0, 60.0 * capacity / 100.0);
+			Plank.DockletIcon.rounded_rectangle (cr, 46, 94 - height, 36, height, 6);
+			Plank.DockletIcon.set_source_hex (cr, color);
+			cr.fill ();
+			
+			if (charging) {
+				cr.move_to (69, 40);
+				cr.line_to (53, 66);
+				cr.line_to (63, 66);
+				cr.line_to (59, 88);
+				cr.line_to (75, 60);
+				cr.line_to (65, 60);
+				cr.close_path ();
+				Plank.DockletIcon.fill_symbol (cr, "#033530");
+			}
+			
+			cr.restore ();
 		}
 	}
 }

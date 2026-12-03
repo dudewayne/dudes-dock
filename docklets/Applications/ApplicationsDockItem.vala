@@ -35,7 +35,7 @@ namespace Docky
 
 		construct
 		{
-			Icon = "gnome-applications;;gnome-main-menu";
+			Icon = Plank.DockletIcon.get_uri ("applications");
 			Text = _("Applications");
 
 			apps_menu = new GMenu.Tree ("applications.menu", GMenu.TreeFlags.SORT_DISPLAY_NAME);

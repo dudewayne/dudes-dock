@@ -40,7 +40,7 @@ namespace Docky
 		{
 			unowned ClippyPreferences prefs = (ClippyPreferences) Prefs;
 			
-			Icon = "edit-cut";
+			Icon = Plank.DockletIcon.get_uri ("clippy");
 			
 			if (prefs.TrackMouseSelections)
 				clipboard = Gtk.Clipboard.get (Gdk.Atom.intern ("PRIMARY", true));

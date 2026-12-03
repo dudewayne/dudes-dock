@@ -33,7 +33,7 @@ namespace Docky
 		
 		construct
 		{
-			Icon = "show-desktop;;resource://" + Docky.G_RESOURCE_PATH + "/icons/show-desktop.svg";
+			Icon = Plank.DockletIcon.get_uri ("desktop");
 			Text = _("Show Desktop");
 		}
 		

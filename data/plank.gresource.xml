@@ -22,5 +22,16 @@
 		<file alias="img/application-default-icon.svg" compressed="true" preprocess="xml-stripblanks">application-default-icon.svg</file>
 		<file alias="img/poof.svg" compressed="true" preprocess="xml-stripblanks">poof.svg</file>
 		<file compressed="true" preprocess="xml-stripblanks">ui/preferences.ui</file>
+		<file alias="img/docklets/applications.svg" compressed="true" preprocess="xml-stripblanks">docklets/applications.svg</file>
+		<file alias="img/docklets/desktop.svg" compressed="true" preprocess="xml-stripblanks">docklets/desktop.svg</file>
+		<file alias="img/docklets/clippy.svg" compressed="true" preprocess="xml-stripblanks">docklets/clippy.svg</file>
+		<file alias="img/docklets/trash-empty.svg" compressed="true" preprocess="xml-stripblanks">docklets/trash-empty.svg</file>
+		<file alias="img/docklets/trash-full.svg" compressed="true" preprocess="xml-stripblanks">docklets/trash-full.svg</file>
+		<file alias="img/docklets/clock.svg" compressed="true" preprocess="xml-stripblanks">docklets/clock.svg</file>
+		<file alias="img/docklets/cpumonitor.svg" compressed="true" preprocess="xml-stripblanks">docklets/cpumonitor.svg</file>
+		<file alias="img/docklets/battery.svg" compressed="true" preprocess="xml-stripblanks">docklets/battery.svg</file>
+		<file alias="img/docklets/tile-coral.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-coral.svg</file>
+		<file alias="img/docklets/tile-charcoal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-charcoal.svg</file>
+		<file alias="img/docklets/tile-teal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-teal.svg</file>
 	</gresource>
 </gresources>

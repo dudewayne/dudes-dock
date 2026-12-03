@@ -24,7 +24,6 @@ namespace Docky
 	public class CPUMonitorDockItem : DockletItem
 	{
 		const ulong UPDATE_DELAY = 1000000UL;
-		const double RADIUS_PERCENT = 0.9;
 		const double CPU_THRESHOLD = 0.03;
 		const double MEM_THRESHOLD = 0.01;
 		
@@ -121,61 +120,40 @@ namespace Docky
 			}
 		}
 		
+		/**
+		 * Rings on the tile: the outer one shows the processor usage, coloured
+		 * from green to red, the inner one the memory usage.
+		 */
 		protected override void draw_icon (Surface surface)
 		{
-			var size = int.max (surface.Width, surface.Height);
 			unowned Cairo.Context cr = surface.Context;
-			Cairo.Pattern pattern;
 			
-			double center = size / 2.0;
-			Plank.Color base_color = { 1.0, 0.3, 0.3, 0.5 };
-			base_color.set_hue (120.0 * (1.0 - cpu_utilization));
+			Plank.DockletIcon.paint_tile (surface, "tile-charcoal");
+			Plank.DockletIcon.begin (surface);
+			cr.set_line_cap (Cairo.LineCap.ROUND);
 			
-			double radius = double.max (double.min (cpu_utilization * 1.3, 1.0), 0.001);
+			Plank.Color cpu_color = { 0.48, 0.93, 0.44, 1.0 };
+			cpu_color.set_hue (120.0 * (1.0 - cpu_utilization.clamp (0.0, 1.0)));
+			draw_ring (cr, 36, 12, cpu_utilization, cpu_color);
 			
-			// draw underlay
-			cr.arc (center, center, center * RADIUS_PERCENT, 0.0, 2.0 * Math.PI);
-			cr.set_source_rgba (0.0, 0.0, 0.0, 0.5);
-			cr.fill_preserve ();
+			Plank.Color memory_color = { 0.49, 0.77, 1.0, 1.0 };
+			draw_ring (cr, 21, 7, memory_utilization, memory_color);
 			
-			pattern = new Cairo.Pattern.radial (center, center, 0.0, center, center, center * RADIUS_PERCENT);
-			pattern.add_color_stop_rgba (0.0, base_color.red, base_color.green, base_color.blue, base_color.alpha);
-			pattern.add_color_stop_rgba (0.2, base_color.red, base_color.green, base_color.blue, base_color.alpha);
-			pattern.add_color_stop_rgba (1.0, base_color.red, base_color.green, base_color.blue, 0.15);
-			cr.set_source (pattern);
-			cr.fill_preserve ();
-			
-			// draw cpu indicator
-			pattern = new Cairo.Pattern.radial (center, center, 0, center, center, center * RADIUS_PERCENT * radius);
-			pattern.add_color_stop_rgba (0.0, base_color.red, base_color.green, base_color.blue, 1.0);
-			pattern.add_color_stop_rgba (0.2, base_color.red, base_color.green, base_color.blue, 1.0);
-			pattern.add_color_stop_rgba (1.0, base_color.red, base_color.green, base_color.blue, double.max (0.0, cpu_utilization * 1.3 - 1.0));
-			cr.set_source (pattern);
-			cr.fill ();
-			
-			// draw highlight
-			cr.arc (center, center * 0.8, center * 0.6, 0.0, 2.0 * Math.PI);
-			pattern = new Cairo.Pattern.linear (0.0, 0.0, 0.0, center);
-			pattern.add_color_stop_rgba (0.0, 1.0, 1.0, 1.0, 0.35);
-			pattern.add_color_stop_rgba (1.0, 1.0, 1.0, 1.0, 0.0);
-			cr.set_source (pattern);
-			cr.fill ();
-			
-			// draw outer circles
-			cr.set_line_width (1.0);
-			cr.arc (center, center, center * RADIUS_PERCENT, 0.0, 2.0 * Math.PI);
-			cr.set_source_rgba (1.0, 1.0, 1.0, 0.75);
+			cr.restore ();
+		}
+		
+		static void draw_ring (Cairo.Context cr, double radius, double width, double value, Plank.Color color)
+		{
+			cr.set_line_width (width);
+			cr.arc (64, 61, radius, 0, 2 * Math.PI);
+			cr.set_source_rgba (1, 1, 1, 0.18);
 			cr.stroke ();
 			
-			cr.set_line_width (1.0);
-			cr.arc (center, center, center * RADIUS_PERCENT - 1.0, 0.0, 2.0 * Math.PI);
-			cr.set_source_rgba (0.8, 0.8, 0.8, 0.75);
-			cr.stroke ();
-			
-			// draw memory indicator
-			cr.set_line_width (size / 32.0);
-			cr.arc_negative (center, center, center * RADIUS_PERCENT - 1.0, Math.PI, Math.PI - Math.PI * (2.0 * memory_utilization));
-			cr.set_source_rgba (1.0, 1.0, 1.0, 0.85);
+			value = value.clamp (0.0, 1.0);
+			if (value < 0.005)
+				return;
+			cr.arc (64, 61, radius, -Math.PI_2, -Math.PI_2 + 2 * Math.PI * value);
+			cr.set_source_rgba (color.red, color.green, color.blue, color.alpha);
 			cr.stroke ();
 		}
 	}

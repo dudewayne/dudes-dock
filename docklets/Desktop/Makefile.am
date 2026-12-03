@@ -2,10 +2,6 @@ include $(top_srcdir)/Makefile.common
 
 VAPIDIR = $(top_srcdir)/vapi
 
-BUILT_SOURCES = \
-	docky-desktop-resources.c \
-	$(NULL)
-
 libdocklet_desktop_la_LTLIBRARIES = libdocklet-desktop.la
 
 libdocklet_desktop_ladir = $(pkglibdir)/docklets
@@ -16,7 +12,6 @@ libdocklet_desktop_la_VALASOURCES = \
 	$(NULL)
 
 nodist_libdocklet_desktop_la_SOURCES = \
-	$(BUILT_SOURCES) \
 	$(libdocklet_desktop_la_VALASOURCES:.vala=.c) \
 	$(NULL)
 
@@ -45,9 +40,6 @@ libdocklet_desktop_la_CFLAGS = \
 	-I$(top_builddir)/lib \
 	$(NULL)
 
-docky-desktop-resources.c: $(srcdir)/desktop.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/desktop.gresource.xml)
-	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(srcdir) --generate --c-name docky_desktop $<
-
 $(libdocklet_desktop_la_VALASOURCES:.vala=.c): libdocklet_desktop_la_vala.stamp
 
 libdocklet_desktop_la_vala.stamp: $(libdocklet_desktop_la_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi Makefile
@@ -64,9 +56,5 @@ CLEANFILES = \
 
 EXTRA_DIST = \
 	$(libdocklet_desktop_la_VALASOURCES) \
-	desktop.gresource.xml \
-	icons/show-desktop.svg \
-	icons/window-cascade.svg \
-	icons/window-tile.svg \
 	$(NULL)
 

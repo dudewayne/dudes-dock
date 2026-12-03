@@ -2,10 +2,6 @@ include $(top_srcdir)/Makefile.common
 
 VAPIDIR = $(top_srcdir)/vapi
 
-BUILT_SOURCES = \
-	docky-clock-resources.c \
-	$(NULL)
-
 libdocklet_clock_la_LTLIBRARIES = libdocklet-clock.la
 
 libdocklet_clock_ladir = $(pkglibdir)/docklets
@@ -17,7 +13,6 @@ libdocklet_clock_la_VALASOURCES = \
 	$(NULL)
 
 nodist_libdocklet_clock_la_SOURCES = \
-	$(BUILT_SOURCES) \
 	$(libdocklet_clock_la_VALASOURCES:.vala=.c) \
 	$(NULL)
 
@@ -45,9 +40,6 @@ libdocklet_clock_la_CFLAGS = \
 	-I$(top_builddir)/lib \
 	$(NULL)
 
-docky-clock-resources.c: $(srcdir)/clock.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(srcdir) $(srcdir)/clock.gresource.xml)
-	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(srcdir) --generate --c-name docky_clock $<
-
 $(libdocklet_clock_la_VALASOURCES:.vala=.c): libdocklet_clock_la_vala.stamp
 
 libdocklet_clock_la_vala.stamp: $(libdocklet_clock_la_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi Makefile
@@ -64,18 +56,5 @@ CLEANFILES = \
 
 EXTRA_DIST = \
 	$(libdocklet_clock_la_VALASOURCES) \
-	clock.gresource.xml \
-	themes/Default/clock-drop-shadow.svg \
-	themes/Default/clock-face.svg \
-	themes/Default/clock-face-shadow.svg \
-	themes/Default/clock-frame.svg \
-	themes/Default/clock-glass.svg \
-	themes/Default/clock-marks.svg \
-	themes/Default24/clock-drop-shadow.svg \
-	themes/Default24/clock-face.svg \
-	themes/Default24/clock-face-shadow.svg \
-	themes/Default24/clock-frame.svg \
-	themes/Default24/clock-glass.svg \
-	themes/Default24/clock-marks.svg \
 	$(NULL)
 

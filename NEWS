@@ -1,5 +1,10 @@
 Dudes Dock (until 1.1.0: Dudes Plank)
 
+Unreleased
+===============================================================================
+ * New docklet icons in the style of the Dudes Dock logo, the same with every
+   icon theme; Clock, CPU Monitor and Battery draw their live state on them
+
 1.2.0 (2026-12-03)
 ===============================================================================
  * Window previews: hovering an application shows its open windows, click one

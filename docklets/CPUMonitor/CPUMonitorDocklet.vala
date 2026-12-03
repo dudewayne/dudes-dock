@@ -43,7 +43,7 @@ namespace Docky
 		
 		public unowned string get_icon ()
 		{
-			return "application-x-addon";
+			return "resource:///net/launchpad/plank/img/docklets/cpumonitor.svg";
 		}
 		
 		public bool is_supported ()

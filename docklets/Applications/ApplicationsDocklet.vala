@@ -41,7 +41,7 @@ namespace Docky
 
 		public unowned string get_icon ()
 		{
-			return "gnome-applications;;gnome-main-menu";
+			return "resource:///net/launchpad/plank/img/docklets/applications.svg";
 		}
 
 		public bool is_supported ()

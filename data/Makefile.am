@@ -16,6 +16,18 @@ EXTRA_DIST = \
 	dudes-dock.desktop.in \
 	plank.gresource.xml \
 	poof.svg \
+	docklets/applications.svg \
+	docklets/desktop.svg \
+	docklets/clippy.svg \
+	docklets/trash-empty.svg \
+	docklets/trash-full.svg \
+	docklets/clock.svg \
+	docklets/cpumonitor.svg \
+	docklets/battery.svg \
+	docklets/tile-coral.svg \
+	docklets/tile-charcoal.svg \
+	docklets/tile-teal.svg \
+	docklets/make-icons.py \
 	ui/preferences.ui \
 	$(NULL)
 

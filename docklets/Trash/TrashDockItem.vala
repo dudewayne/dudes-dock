@@ -88,7 +88,7 @@ namespace Docky
 			else
 				Text = ngettext ("%u item in Trash", "%u items in Trash", item_count).printf (item_count);
 			
-			Icon = DrawingService.get_icon_from_file (owned_file);
+			Icon = Plank.DockletIcon.get_uri (item_count == 0U ? "trash-empty" : "trash-full");
 		}
 		
 		uint32 get_trash_item_count ()

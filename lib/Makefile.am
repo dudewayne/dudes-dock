@@ -73,6 +73,7 @@ libdudesdock_la_VALASOURCES = \
 	Docklets/DockletManager.vala \
 	Drawing/Color.vala \
 	Drawing/DrawingService.vala \
+	Drawing/DockletIcon.vala \
 	Drawing/DockTheme.vala \
 	Drawing/Easing.vala \
 	Drawing/Renderer.vala \
