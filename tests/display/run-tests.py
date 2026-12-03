@@ -382,17 +382,19 @@ def monitors(session, position, preferred, hide_mode):
         return {m.group(5): (int(m.group(3)), int(m.group(4)), int(m.group(1)), int(m.group(2))) for m in
                 (re.search(r"(\d+)/\d+x(\d+)/\d+\+(\d+)\+(\d+)\s+(\S+)$", line) for line in text.splitlines()) if m}
 
-    def apply(*args, layout):
-        session.xrandr(*args)
-        # The window manager could still change it, then the dock isn't to blame
-        if not wait_for(lambda: active_monitors() == layout, stable=2):
-            print("  FAIL test setup: the monitors are %s instead of %s" % (active_monitors(), layout))
-            session.failures += 1
+    def apply(*args, layout, attempts=1):
+        for attempt in range(attempts):
+            session.xrandr(*args)
+            # The window manager could still change it, then the dock isn't to blame
+            if wait_for(lambda: active_monitors() == layout, timeout=10, stable=2):
+                return
+        print("  FAIL test setup: the monitors are %s instead of %s" % (active_monitors(), layout))
+        session.failures += 1
 
-    def plug():
+    def plug(attempts=1):
         apply("--output", external, "--mode", "1920x1080", "--pos", "0x0", "--primary",
               "--output", internal, "--mode", "3840x2160", "--pos", "1920x0",
-              layout={external: (0, 0, 1920, 1080), internal: (1920, 0, 3840, 2160)})
+              layout={external: (0, 0, 1920, 1080), internal: (1920, 0, 3840, 2160)}, attempts=attempts)
 
     def unplug():
         apply("--output", external, "--off", "--output", internal, "--mode", "3840x2160", "--pos", "0x0", "--primary",
@@ -403,7 +405,8 @@ def monitors(session, position, preferred, hide_mode):
     session.set("position", position)
     session.set("hide-mode", hide_mode)
     session.set("monitor", preferred)
-    plug()
+    # When muffin first sees the second monitor it switches it to its default mode
+    plug(attempts=3)
     session.start_dock()
     both = (1920, 0, 3840, 2160) if preferred == internal else (0, 0, 1920, 1080)
     alone = (0, 0, 3840, 2160)
