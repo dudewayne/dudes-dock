@@ -5,16 +5,12 @@ SUBDIRS = \
 	themes \
 	$(NULL)
 
-if ENABLE_APPORT
-SUBDIRS += apport
-endif
-
 EXTRA_DIST = \
 	application-default-icon.svg \
 	dudes-dock.appdata.xml.in \
 	io.github.dudewayne.dudesdock.gschema.xml.in \
 	dudes-dock.desktop.in \
-	plank.gresource.xml \
+	dudesdock.gresource.xml \
 	poof.svg \
 	docklets/applications.svg \
 	docklets/desktop.svg \

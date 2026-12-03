@@ -2,7 +2,7 @@ include $(top_srcdir)/Makefile.common
 
 dudes_dock_VALAFLAGS = \
 	$(COVERAGE_VALAFLAGS) \
-	$(PLANK_CORE_VALAFLAGS) \
+	$(DUDES_DOCK_CORE_VALAFLAGS) \
 	$(top_builddir)/lib/dudesdock.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	$(top_srcdir)/vapi/config.vapi \
@@ -15,14 +15,14 @@ bin_PROGRAMS = dudes-dock
 
 dudes_dock_CFLAGS = \
 	$(COVERAGE_CFLAGS) \
-	$(PLANK_CORE_CFLAGS) \
+	$(DUDES_DOCK_CORE_CFLAGS) \
 	-include config.h \
 	-I$(top_builddir)/lib \
 	$(NULL)
 
 dudes_dock_LDADD = \
 	$(COVERAGE_LDFLAGS) \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(top_builddir)/lib/libdudesdock.la \
 	$(NULL)
 

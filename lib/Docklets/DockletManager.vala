@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2011 Robert Dyer
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -40,7 +40,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-namespace Plank
+namespace DudesDock
 {
 	public const string DOCKLET_ENTRY_POINT = "docklet_init";
 	
@@ -83,7 +83,7 @@ namespace Plank
 		{
 			load_modules_from_dir (File.new_for_path (Build.DOCKLETSDIR));
 			
-			unowned string? docklet_dirs = Environment.get_variable ("PLANK_DOCKLET_DIRS");
+			unowned string? docklet_dirs = Environment.get_variable ("DUDES_DOCK_DOCKLET_DIRS");
 			if (docklet_dirs != null)
 				foreach (unowned string dir in docklet_dirs.split (":"))
 					load_modules_from_dir (File.new_for_path (dir));

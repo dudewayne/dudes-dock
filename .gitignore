@@ -77,6 +77,5 @@ data/gschemas.compiled
 data/io.github.dudewayne.dudesdock.gschema.valid
 data/io.github.dudewayne.dudesdock.gschema.xml
 data/dudes-dock.desktop
-po/dudes-dock.pot
 *~
 /dist/

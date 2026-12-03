@@ -20,7 +20,7 @@
 //  Modified by Robert Dyer, Rico Tzschichholz
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * A {@link Gtk.SeparatorMenuItem} with a title on it.
@@ -31,7 +31,7 @@ namespace Plank
 		static construct
 		{
 			set_accessible_role (Atk.Role.SEPARATOR);
-			PlankCompat.gtk_widget_class_set_css_name ((GLib.ObjectClass) typeof (TitledSeparatorMenuItem).class_ref (), "menuitem");
+			DudesDockCompat.gtk_widget_class_set_css_name ((GLib.ObjectClass) typeof (TitledSeparatorMenuItem).class_ref (), "menuitem");
 		}
 		
 		bool draw_line = true;

@@ -2,9 +2,9 @@ include $(top_srcdir)/Makefile.common
 
 AM_VALAFLAGS = \
 	$(COVERAGE_VALAFLAGS) \
-	$(PLANK_CORE_VALAFLAGS) \
+	$(DUDES_DOCK_CORE_VALAFLAGS) \
 	$(top_builddir)/lib/dudesdock.vapi \
-	$(top_builddir)/lib/plank-internal.vapi \
+	$(top_builddir)/lib/dudesdock-internal.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	$(top_srcdir)/vapi/config.vapi \
 	$(srcdir)/test-config.vapi \
@@ -18,7 +18,7 @@ check_PROGRAMS = tests dock
 tests_CFLAGS = \
 	$(COVERAGE_CFLAGS) \
 	-DWNCK_I_KNOW_THIS_IS_UNSTABLE \
-	$(PLANK_CORE_CFLAGS) \
+	$(DUDES_DOCK_CORE_CFLAGS) \
 	-include config.h \
 	-DTEST_DATA_DIR=\"$(abs_srcdir)/data\" \
 	-DTEST_HOME_DIR=\"$(abs_builddir)/home\" \
@@ -28,9 +28,9 @@ tests_CFLAGS = \
 
 tests_LDADD = \
 	$(COVERAGE_LDFLAGS) \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(top_builddir)/lib/libdudesdock.la \
-	$(top_builddir)/lib/libplank-internal.la \
+	$(top_builddir)/lib/libdudesdock-internal.la \
 	$(NULL)
 
 tests_VALASOURCES = \
@@ -49,7 +49,7 @@ nodist_tests_SOURCES = \
 
 $(tests_VALASOURCES:.vala=.c): tests_vala.stamp
 
-tests_vala.stamp: $(tests_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi $(top_builddir)/lib/plank-internal.vapi Makefile
+tests_vala.stamp: $(tests_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi $(top_builddir)/lib/dudesdock-internal.vapi Makefile
 	$(AM_V_VALA)$(VALAC) \
 		$(AM_VALAFLAGS) \
 		$(filter %.vala %.c,$^)
@@ -69,7 +69,7 @@ nodist_dock_SOURCES = \
 
 $(dock_VALASOURCES:.vala=.c): dock_vala.stamp
 
-dock_vala.stamp: $(dock_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi $(top_builddir)/lib/plank-internal.vapi Makefile
+dock_vala.stamp: $(dock_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi $(top_builddir)/lib/dudesdock-internal.vapi Makefile
 	$(AM_V_VALA)$(VALAC) \
 		$(AM_VALAFLAGS) \
 		$(filter %.vala %.c,$^)
@@ -92,7 +92,7 @@ EXTRA_DIST = \
 	run-unit-tests.sh \
 	$(NULL)
 
-TESTS_ENVIRONMENT = HOME=$(abs_builddir)/home GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data PLANK_DOCKLET_DIRS=$(abs_top_builddir)/docklets
+TESTS_ENVIRONMENT = HOME=$(abs_builddir)/home GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data DUDES_DOCK_DOCKLET_DIRS=$(abs_top_builddir)/docklets
 
 if HAVE_HEADLESS_TESTS
 TESTS_ENVIRONMENT += $(XVFB_RUN) --auto-servernum --server-args="-screen 0 1280x1024x24" $(DBUS_RUN_SESSION)
@@ -116,7 +116,7 @@ gmock_tests_CXXFLAGS = \
 	$(COVERAGE_CFLAGS) \
 	$(GMOCK_CLFAGS) \
 	-DWNCK_I_KNOW_THIS_IS_UNSTABLE \
-	$(PLANK_CORE_CFLAGS) \
+	$(DUDES_DOCK_CORE_CFLAGS) \
 	-include config.h \
 	-I$(top_builddir)/lib \
 	-I$(top_srcdir) \
@@ -125,9 +125,9 @@ gmock_tests_CXXFLAGS = \
 gmock_tests_LDADD = \
 	$(COVERAGE_LDFLAGS) \
 	$(GMOCK_LDFLAGS) \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(top_builddir)/lib/libdudesdock.la \
-	$(top_builddir)/lib/libplank-internal.la \
+	$(top_builddir)/lib/libdudesdock-internal.la \
 	$(NULL)
 
 gmock_tests_SOURCES = \

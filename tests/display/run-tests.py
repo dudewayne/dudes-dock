@@ -118,7 +118,7 @@ class Session:
                         XDG_CURRENT_DESKTOP="X-Cinnamon", LANG="C.UTF-8", GSETTINGS_BACKEND="keyfile",
                         GIO_USE_VFS="local", GTK_USE_PORTAL="0", NO_AT_BRIDGE="1")
         if "DUDES_DOCK" not in os.environ:
-            self.env.update(GSETTINGS_SCHEMA_DIR=TOP + "/data", PLANK_DOCKLET_DIRS=TOP + "/docklets")
+            self.env.update(GSETTINGS_SCHEMA_DIR=TOP + "/data", DUDES_DOCK_DOCKLET_DIRS=TOP + "/docklets")
 
         # Not -displayfd: it picks :0, which isn't usable on GitHub's machines
         # Scenarios running at the same time each search from their own first number
@@ -545,7 +545,76 @@ def previews(session, enabled):
           lambda: "popups %s" % session.popups())
 
 
+# Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
+OLD_ITEMS = {
+    "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
+    "clock.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://clock\n\n"
+                      "[DockyClockPreferences]\nShowMilitary=true\nShowDigital=true\nShowDate=false\n",
+    "clippy.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://clippy\n\n"
+                       "[DockyClippyPreferences]\nMaxEntries=7\nTrackMouseSelections=false\n",
+    "trash.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://trash\n",
+    "desktop.dockitem": "[PlankItemsDockItemPreferences]\nLauncher=docklet://desktop\n",
+}
+OLD_THEME = "[PlankTheme]\nTopRoundness=9\n\n[PlankDockTheme]\nItemPadding=6\nIndicatorSize=5\n"
+
+
+def upgrade(session):
+    """Item files and themes of Dudes Dock 1.2 still work and are saved with the new group names."""
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    for name, content in OLD_ITEMS.items():
+        with open(os.path.join(launchers, name), "w") as f:
+            f.write(content)
+    theme = os.path.join(session.home, ".local/share/dudes-dock/themes/Old")
+    os.makedirs(theme)
+    with open(os.path.join(theme, "dock.theme"), "w") as f:
+        f.write(OLD_THEME)
+    items = "[%s]" % ", ".join("'%s'" % n for n in OLD_ITEMS)
+    session.set("dock-items", items)
+    session.set("theme", "'Old'")
+
+    def read(path):
+        try:
+            with open(path) as f:
+                return f.read()
+        except OSError:
+            return ""
+
+    def files_converted():
+        texts = [read(os.path.join(launchers, n)) for n in OLD_ITEMS]
+        return all("[DudesDockDockItemPreferences]" in t and "Plank" not in t.replace("by Plank", "") for t in texts)
+
+    for run in ("first start", "second start"):
+        session.start_dock()
+        check(session, "%s: dock is drawn" % run, lambda: session.drawn_width() > 0, lambda: "nothing visible")
+        width = session.drawn_width()
+        check(session, "%s: item files saved with the new group names" % run, files_converted,
+              lambda: "\n".join("%s: %s" % (n, read(os.path.join(launchers, n))) for n in OLD_ITEMS))
+        check(session, "%s: all items are still on the dock" % run,
+              lambda: session.get("dock-items") == items and all(os.path.exists(os.path.join(launchers, n))
+                                                                  for n in OLD_ITEMS),
+              lambda: "dock-items %s, files %s" % (session.get("dock-items"), sorted(os.listdir(launchers))))
+        clock, clippy = read(os.path.join(launchers, "clock.dockitem")), read(os.path.join(launchers, "clippy.dockitem"))
+        check(session, "%s: docklet settings are kept" % run,
+              lambda: "[DudesDockClockPreferences]" in clock and "ShowDigital=true" in clock
+              and "[DudesDockClippyPreferences]" in clippy and "MaxEntries=7" in clippy,
+              lambda: clock + clippy)
+        check(session, "%s: old theme is read and saved with the new group names" % run,
+              lambda: "[DudesDockTheme]" in read(os.path.join(theme, "dock.theme"))
+              and "TopRoundness=9" in read(os.path.join(theme, "dock.theme"))
+              and "ItemPadding=6" in read(os.path.join(theme, "dock.theme")),
+              lambda: read(os.path.join(theme, "dock.theme")))
+        if run == "first start":
+            first_width = width
+            session.dock.terminate()
+            session.dock.wait(5)
+        else:
+            check(session, "second start: dock is as wide as before", lambda: session.drawn_width() == first_width,
+                  lambda: "%ipx, before %ipx" % (session.drawn_width(), first_width))
+
+
 SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "late", "missing")]
+SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

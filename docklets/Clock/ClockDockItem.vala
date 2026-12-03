@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2011 Robert Dyer
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,9 +17,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace Docky
+namespace DudesDock
 {
 	public class ClockDockItem : DockletItem
 	{
@@ -45,7 +45,7 @@ namespace Docky
 			layout.set_font_description (font_description);
 			layout.set_ellipsize (Pango.EllipsizeMode.NONE);
 			
-			Icon = Plank.DockletIcon.get_uri ("clock");
+			Icon = DudesDock.DockletIcon.get_uri ("clock");
 			Text = "time";
 			
 			unowned ClockPreferences prefs = (ClockPreferences) Prefs;
@@ -94,7 +94,7 @@ namespace Docky
 				Text = now.format ("%a, %b %d %I:%M %p");
 			
 			var size = int.max (surface.Width, surface.Height);
-			Plank.DockletIcon.paint_tile (surface, "tile-coral");
+			DudesDock.DockletIcon.paint_tile (surface, "tile-coral");
 			if (prefs.ShowDigital)
 				render_digital_clock (surface, now, size);
 			else
@@ -203,21 +203,21 @@ namespace Docky
 		void render_analog_clock (Surface surface, DateTime now, bool twenty_four_hours)
 		{
 			unowned Cairo.Context cr = surface.Context;
-			Plank.DockletIcon.begin (surface);
+			DudesDock.DockletIcon.begin (surface);
 			
 			cr.arc (64, 61, 40, 0, 2 * Math.PI);
-			Plank.DockletIcon.fill_symbol (cr, "#4f0b07");
+			DudesDock.DockletIcon.fill_symbol (cr, "#4f0b07");
 			
 			// marks, the longer ones every quarter of the face
 			var marks = (twenty_four_hours ? 24 : 12);
-			Plank.DockletIcon.set_source_hex (cr, "#7d1610");
+			DudesDock.DockletIcon.set_source_hex (cr, "#7d1610");
 			for (var i = 0; i < marks; i++) {
 				var major = (i % (marks / 4) == 0);
 				cr.save ();
 				cr.translate (64, 61);
 				cr.rotate (2 * Math.PI * i / marks);
 				var width = (major || marks == 12 ? 4.0 : 3.0);
-				Plank.DockletIcon.rounded_rectangle (cr, -width / 2, -37, width, (major ? 10 : (marks == 12 ? 7 : 5)), width / 2);
+				DudesDock.DockletIcon.rounded_rectangle (cr, -width / 2, -37, width, (major ? 10 : (marks == 12 ? 7 : 5)), width / 2);
 				cr.fill ();
 				cr.restore ();
 			}
@@ -225,14 +225,14 @@ namespace Docky
 			var minutes = now.get_minute () + now.get_second () / 60.0;
 			var hours = (now.get_hour () % marks) + minutes / 60.0;
 			cr.set_line_cap (Cairo.LineCap.ROUND);
-			Plank.DockletIcon.set_source_hex (cr, "#2a0704");
+			DudesDock.DockletIcon.set_source_hex (cr, "#2a0704");
 			cr.set_line_width (6);
 			draw_hand (cr, 2 * Math.PI * hours / marks, 19);
 			cr.set_line_width (5);
 			draw_hand (cr, 2 * Math.PI * minutes / 60.0, 29);
 			
 			cr.arc (64, 61, 5, 0, 2 * Math.PI);
-			Plank.DockletIcon.set_source_hex (cr, "#e5483b");
+			DudesDock.DockletIcon.set_source_hex (cr, "#e5483b");
 			cr.fill ();
 			
 			cr.restore ();

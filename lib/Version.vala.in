@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2014 Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,79 +17,79 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * Like get_major_version, but from the headers used at application compile time,
 	 * rather than from the library linked against at application run time
 	 */
-	public const int MAJOR_VERSION = @PLANK_MAJOR_VERSION@;
+	public const int MAJOR_VERSION = @DUDES_DOCK_MAJOR_VERSION@;
 	/**
 	 * Like get_minor_version, but from the headers used at application compile time,
 	 * rather than from the library linked against at application run time
 	 */
-	public const int MINOR_VERSION = @PLANK_MINOR_VERSION@;
+	public const int MINOR_VERSION = @DUDES_DOCK_MINOR_VERSION@;
 	/**
 	 * Like get_micro_version, but from the headers used at application compile time,
 	 * rather than from the library linked against at application run time
 	 */
-	public const int MICRO_VERSION = @PLANK_MICRO_VERSION@;
+	public const int MICRO_VERSION = @DUDES_DOCK_MICRO_VERSION@;
 	/**
 	 * Like get_nano_version, but from the headers used at application compile time,
 	 * rather than from the library linked against at application run time
 	 */
-	public const int NANO_VERSION = @PLANK_NANO_VERSION@;
+	public const int NANO_VERSION = @DUDES_DOCK_NANO_VERSION@;
 
 	/**
-	 * Returns the major version number of the plank library.
+	 * Returns the major version number of the Dudes Dock library.
 	 *
 	 * This function is in the library, so it represents the GTK+
 	 * library your code is are running against.
 	 *
-	 * @return the major version number of the plank library
+	 * @return the major version number of the Dudes Dock library
 	 */
 	public uint get_major_version () {
 		return Build.VERSION_MAJOR;
 	}
 	
 	/**
-	 * Returns the minor version number of the plank library.
+	 * Returns the minor version number of the Dudes Dock library.
 	 *
 	 * This function is in the library, so it represents the plank
 	 * library your code is are running against.
 	 *
-	 * @return the minor version number of the plank library
+	 * @return the minor version number of the Dudes Dock library
 	 */
 	public uint get_minor_version () {
 		return Build.VERSION_MINOR;
 	}
 	
 	/**
-	 * Returns the micro version number of the plank library.
+	 * Returns the micro version number of the Dudes Dock library.
 	 *
 	 * This function is in the library, so it represents the plank
 	 * library your code is are running against.
 	 *
-	 * @return the micro version number of the plank library
+	 * @return the micro version number of the Dudes Dock library
 	 */
 	public uint get_micro_version () {
 		return Build.VERSION_MICRO;
 	}
 	
 	/**
-	 * Returns the nano version number of the plank library.
+	 * Returns the nano version number of the Dudes Dock library.
 	 *
 	 * This function is in the library, so it represents the plank
 	 * library your code is are running against.
 	 *
-	 * @return the nano version number of the plank library
+	 * @return the nano version number of the Dudes Dock library
 	 */
 	public uint get_nano_version () {
 		return Build.VERSION_NANO;
 	}
 	
 	/**
-	 * Checks that the plank library in use is compatible with the given version.
+	 * Checks that the Dudes Dock library in use is compatible with the given version.
 	 *
 	 * This function is in the library, so it represents the plank
 	 * library your code is are running against.
@@ -97,7 +97,7 @@ namespace Plank
 	 * @param required_major the required major version
 	 * @param required_minor the required minor version
 	 * @param required_micro the required micro version
-	 * @return null if the plank library is compatible with the given version,
+	 * @return null if the Dudes Dock library is compatible with the given version,
 	 * or a string describing the version mismatch.
 	 */
 	public unowned string? check_version (uint required_major, uint required_minor, uint required_micro)

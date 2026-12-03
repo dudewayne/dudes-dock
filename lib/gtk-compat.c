@@ -1,14 +1,14 @@
 /*
  *  Copyright (C) 2015 Rico Tzschichholz
  *
- *  This file is part of Plank.
+ *  This file is part of Dudes Dock.
  *
- *  Plank is free software: you can redistribute it and/or modify
+ *  Dudes Dock is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
  *  the Free Software Foundation, either version 3 of the License, or
  *  (at your option) any later version.
  *
- *  Plank is distributed in the hope that it will be useful,
+ *  Dudes Dock is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
@@ -25,7 +25,7 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 void
 __attribute__((weak)) gtk_widget_class_set_css_name (GtkWidgetClass *widget_class, const char *name);
 void
-plank_compat_gtk_widget_class_set_css_name (GtkWidgetClass *widget_class, const char *name)
+dudes_dock_compat_gtk_widget_class_set_css_name (GtkWidgetClass *widget_class, const char *name)
 {
 	if (gtk_widget_class_set_css_name) {
 		gtk_widget_class_set_css_name (widget_class, name);
@@ -37,7 +37,7 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 void
 __attribute__((weak)) gtk_widget_path_iter_set_object_name (GtkWidgetPath *path, gint pos, const char *name);
 void
-plank_compat_gtk_widget_path_iter_set_object_name (GtkWidgetPath *path, gint pos, const char *name)
+dudes_dock_compat_gtk_widget_path_iter_set_object_name (GtkWidgetPath *path, gint pos, const char *name)
 {
 	if (gtk_widget_path_iter_set_object_name) {
 		gtk_widget_path_iter_set_object_name (path, pos, name);

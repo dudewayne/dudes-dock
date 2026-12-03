@@ -1,15 +1,15 @@
 //
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //  Modified by Dudemeister in 2026 for Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -18,12 +18,12 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * Contains all preferences for docks.
 	 */
-	public class DockPreferences : Plank.Settings
+	public class DockPreferences : DudesDock.Settings
 	{
 		public const int MIN_ICON_SIZE = 24;
 		public const int MAX_ICON_SIZE = 128;
@@ -154,7 +154,7 @@ namespace Plank
 			
 			case "Theme":
 				if (Theme == "")
-					Theme = Plank.Theme.PREFERRED_NAME;
+					Theme = DudesDock.Theme.PREFERRED_NAME;
 				else if (Theme.contains ("/"))
 					Theme = Theme.replace ("/", "");
 				break;

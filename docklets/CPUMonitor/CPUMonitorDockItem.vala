@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2016 Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,9 +17,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace Docky
+namespace DudesDock
 {
 	public class CPUMonitorDockItem : DockletItem
 	{
@@ -128,21 +128,21 @@ namespace Docky
 		{
 			unowned Cairo.Context cr = surface.Context;
 			
-			Plank.DockletIcon.paint_tile (surface, "tile-charcoal");
-			Plank.DockletIcon.begin (surface);
+			DudesDock.DockletIcon.paint_tile (surface, "tile-charcoal");
+			DudesDock.DockletIcon.begin (surface);
 			cr.set_line_cap (Cairo.LineCap.ROUND);
 			
-			Plank.Color cpu_color = { 0.48, 0.93, 0.44, 1.0 };
+			DudesDock.Color cpu_color = { 0.48, 0.93, 0.44, 1.0 };
 			cpu_color.set_hue (120.0 * (1.0 - cpu_utilization.clamp (0.0, 1.0)));
 			draw_ring (cr, 36, 12, cpu_utilization, cpu_color);
 			
-			Plank.Color memory_color = { 0.49, 0.77, 1.0, 1.0 };
+			DudesDock.Color memory_color = { 0.49, 0.77, 1.0, 1.0 };
 			draw_ring (cr, 21, 7, memory_utilization, memory_color);
 			
 			cr.restore ();
 		}
 		
-		static void draw_ring (Cairo.Context cr, double radius, double width, double value, Plank.Color color)
+		static void draw_ring (Cairo.Context cr, double radius, double width, double value, DudesDock.Color color)
 		{
 			cr.set_line_width (width);
 			cr.arc (64, 61, radius, 0, 2 * Math.PI);

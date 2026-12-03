@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2015 Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,10 +17,10 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
-	 * Connects to a running instance of plank via DBus and
+	 * Connects to a running instance of Dudes Dock via DBus and
 	 * provides remote interface to a currently runnning dock.
 	 */
 	public class DBusClient : GLib.Object
@@ -28,7 +28,7 @@ namespace Plank
 		static DBusClient? instance;
 		
 		/**
-		 * Get the singleton instance of {@link Plank.DBusClient}
+		 * Get the singleton instance of {@link DudesDock.DBusClient}
 		 */
 		public static unowned DBusClient get_instance ()
 		{
@@ -91,8 +91,8 @@ namespace Plank
 			
 			try {
 				// Listen for "Ping" signals coming from docks
-				dbus_dock_ping_id = connection.signal_subscribe (null, Plank.DBUS_DOCK_INTERFACE_NAME,
-					Plank.DBUS_PING_NAME, null, null, DBusSignalFlags.NONE, (DBusSignalCallback) handle_dock_ping);
+				dbus_dock_ping_id = connection.signal_subscribe (null, DudesDock.DBUS_DOCK_INTERFACE_NAME,
+					DudesDock.DBUS_PING_NAME, null, null, DBusSignalFlags.NONE, (DBusSignalCallback) handle_dock_ping);
 			} catch (Error e) {
 				warning ("Could not subscribe for dock signal (%s)", e.message);
 			}
@@ -104,7 +104,7 @@ namespace Plank
 			
 			try {
 				// Broadcast to inform running docks
-				connection.emit_signal (null, client_object_path, Plank.DBUS_CLIENT_INTERFACE_NAME, Plank.DBUS_PING_NAME, null);
+				connection.emit_signal (null, client_object_path, DudesDock.DBUS_CLIENT_INTERFACE_NAME, DudesDock.DBUS_PING_NAME, null);
 			} catch (Error e) {
 				warning ("Could not ping running docks (%s)", e.message);
 			}
@@ -154,7 +154,7 @@ namespace Plank
 			debug ("Connecting and create proxies for '%s' (%s)", sender_name, object_path);
 			
 			try {
-				items_proxy = connection.get_proxy_sync<Plank.DBusItemsIface> (sender_name, object_path, DBusProxyFlags.NONE);
+				items_proxy = connection.get_proxy_sync<DudesDock.DBusItemsIface> (sender_name, object_path, DBusProxyFlags.NONE);
 				items_proxy.changed.connect (invalidate_items_cache);
 				dock_bus_owner = ((DBusProxy) items_proxy).get_name_owner ();
 				dock_bus_name = sender_name;

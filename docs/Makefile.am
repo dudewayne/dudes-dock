@@ -22,14 +22,14 @@ endif
 
 if HAVE_VALADOC
 BUILT_SOURCES = \
-	plank_vala_doc.stamp \
+	dudes_dock_vala_doc.stamp \
 	$(NULL)
 
 doc_DATA = \
-	vala-doc/plank/* \
+	vala-doc/dudesdock/* \
 	$(NULL)
 
-plank_doc_files = \
+dudes_dock_doc_files = \
 	$(top_srcdir)/lib/DBusManager.vala \
 	$(top_srcdir)/lib/DockController.vala \
 	$(top_srcdir)/lib/DockPreferences.vala \
@@ -66,7 +66,7 @@ plank_doc_files = \
 	$(top_srcdir)/lib/Items/Enums.vala \
 	$(top_srcdir)/lib/Items/FileDockItem.vala \
 	$(top_srcdir)/lib/Items/PlaceholderDockItem.vala \
-	$(top_srcdir)/lib/Items/PlankDockItem.vala \
+	$(top_srcdir)/lib/Items/DudesDockItem.vala \
 	$(top_srcdir)/lib/Items/TransientDockItem.vala \
 	$(top_srcdir)/lib/Services/Environment.vala \
 	$(top_srcdir)/lib/Services/EnvironmentSettings.vala \
@@ -85,45 +85,45 @@ plank_doc_files = \
 	$(top_srcdir)/lib/Widgets/TitledSeparatorMenuItem.vala \
 	$(NULL)
 
-valadoc_flags_plank = \
+valadoc_flags_dudesdock = \
 	--force \
 	--verbose \
 	--package-name $(PACKAGE_NAME) \
 	--package-version $(PACKAGE_VERSION) \
-	$(PLANK_DOCS_VALAFLAGS) \
+	$(DUDES_DOCK_DOCS_VALAFLAGS) \
 	--driver "`$(VALAC) --version`" \
-	--pkg plank-internal \
+	--pkg dudesdock-internal \
 	--pkg compat \
 	--pkg config \
 	--vapidir=$(top_builddir)/lib \
 	--vapidir=$(top_srcdir)/vapi \
 	$(NULL)
 
-cdocs: plank_c_doc.stamp
-plank_c_doc.stamp: $(plank_doc_files) $(top_builddir)/lib/plank-internal.vapi Makefile
+cdocs: dudes_dock_c_doc.stamp
+dudes_dock_c_doc.stamp: $(dudes_dock_doc_files) $(top_builddir)/lib/dudesdock-internal.vapi Makefile
 	$(AM_V_GEN)$(VALADOC) \
 		-X -l -X $(top_builddir)/lib/.libs/libdudesdock.so \
 		-X $(top_builddir)/lib/dudesdock.h \
 		-o c-doc/ \
 		--doclet=gtkdoc \
-		$(valadoc_flags_plank) \
+		$(valadoc_flags_dudesdock) \
 		$(filter %.vala,$^)
 	$(AM_V_at)touch $@
 
-plank_vala_doc.stamp: $(plank_doc_files) $(top_builddir)/lib/plank-internal.vapi Makefile
+dudes_dock_vala_doc.stamp: $(dudes_dock_doc_files) $(top_builddir)/lib/dudesdock-internal.vapi Makefile
 	$(AM_V_GEN)$(VALADOC) \
 		-o vala-doc/ \
 		--doclet=devhelp \
-		$(valadoc_flags_plank) \
+		$(valadoc_flags_dudesdock) \
 		$(filter %.vala,$^)
 	$(AM_V_at)touch $@
 
-html: plank_web_doc.stamp
-plank_web_doc.stamp: $(plank_doc_files) $(top_builddir)/lib/plank-internal.vapi Makefile
+html: dudes_dock_web_doc.stamp
+dudes_dock_web_doc.stamp: $(dudes_dock_doc_files) $(top_builddir)/lib/dudesdock-internal.vapi Makefile
 	$(AM_V_GEN)$(VALADOC) \
 		-o web-doc/ \
 		--doclet=html \
-		$(valadoc_flags_plank) \
+		$(valadoc_flags_dudesdock) \
 		$(filter %.vala,$^)
 	$(AM_V_at)touch $@
 
@@ -133,9 +133,9 @@ EXTRA_DIST += \
 	$(NULL)
 
 DISTCLEANFILES = \
-	plank_c_doc.stamp \
-	plank_vala_doc.stamp \
-	plank_web_doc.stamp \
+	dudes_dock_c_doc.stamp \
+	dudes_dock_vala_doc.stamp \
+	dudes_dock_web_doc.stamp \
 	$(NULL)
 
 endif

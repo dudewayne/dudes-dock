@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2013 Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -18,7 +18,7 @@
 //
 
 [CCode (cprefix = "", lower_case_cprefix = "", cheader_filename = "test-config.h")]
-namespace PlankTests.Config
+namespace DudesDockTests.Config
 {
 	public const string DATA_DIR;
 	public const string HOME_DIR;

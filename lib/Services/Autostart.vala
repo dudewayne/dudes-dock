@@ -17,7 +17,7 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * Handles the user's XDG autostart entry of an application.

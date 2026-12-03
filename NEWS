@@ -4,6 +4,11 @@ Unreleased
 ===============================================================================
  * New docklet icons in the style of the Dudes Dock logo, the same with every
    icon theme; Clock, CPU Monitor and Battery draw their live state on them
+ * Dudes Dock is now an independent project: the code no longer uses Plank's
+   names (namespace DudesDock, library symbols dudes_dock_*); item files and
+   themes of older versions are still read and saved with the new names
+ * Fixed dock items that could disappear when their file was saved
+ * Removed the Apport crash report files of the original project
 
 1.2.0 (2026-12-03)
 ===============================================================================

@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2011 Robert Dyer
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,14 +17,14 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-public static void docklet_init (Plank.DockletManager manager)
+public static void docklet_init (DudesDock.DockletManager manager)
 {
-	manager.register_docklet (typeof (Docky.ClockDocklet));
+	manager.register_docklet (typeof (DudesDock.ClockDocklet));
 }
 
-namespace Docky
+namespace DudesDock
 {
-	public class ClockDocklet : Object, Plank.Docklet
+	public class ClockDocklet : Object, DudesDock.Docklet
 	{
 		public unowned string get_id ()
 		{
@@ -43,7 +43,7 @@ namespace Docky
 		
 		public unowned string get_icon ()
 		{
-			return "resource:///net/launchpad/plank/img/docklets/clock.svg";
+			return "resource:///io/github/dudewayne/dudesdock/img/docklets/clock.svg";
 		}
 		
 		public bool is_supported ()
@@ -51,7 +51,7 @@ namespace Docky
 			return true;
 		}
 		
-		public Plank.DockElement make_element (string launcher, GLib.File file)
+		public DudesDock.DockElement make_element (string launcher, GLib.File file)
 		{
 			return new ClockDockItem.with_dockitem_file (file);
 		}

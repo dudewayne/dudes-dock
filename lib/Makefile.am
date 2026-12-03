@@ -4,12 +4,12 @@ AM_CFLAGS = \
 	$(COVERAGE_CFLAGS) \
 	-DWNCK_I_KNOW_THIS_IS_UNSTABLE \
 	-include config.h \
-	$(PLANK_CORE_CFLAGS) \
+	$(DUDES_DOCK_CORE_CFLAGS) \
 	$(NULL)
 
 AM_VALAFLAGS = \
 	$(COVERAGE_VALAFLAGS) \
-	$(PLANK_CORE_VALAFLAGS) \
+	$(DUDES_DOCK_CORE_VALAFLAGS) \
 	--vapidir $(top_srcdir)/vapi \
 	$(top_srcdir)/vapi/compat.vapi \
 	$(top_srcdir)/vapi/config.vapi \
@@ -20,7 +20,7 @@ AM_VALAFLAGS = \
 
 BUILT_SOURCES = \
 	dudesdock.h \
-	plank-resources.c \
+	dudesdock-resources.c \
 	$(NULL)
 
 libdudesdockincludedir = $(includedir)/dudesdock
@@ -43,18 +43,18 @@ libdudesdock_la_LDFLAGS = \
 	-no-undefined \
 	-version-info "$(LT_CURRENT)":"$(LT_REVISION)":"$(LT_AGE)" \
 	-export-dynamic \
-	-export-symbols-regex '^plank_.*' \
+	-export-symbols-regex '^dudes_dock_.*' \
 	$(NULL)
 
 libdudesdock_la_VALAFLAGS = \
-	$(builddir)/plank-internal.vapi \
+	$(builddir)/dudesdock-internal.vapi \
 	$(NULL)
 
 libdudesdock_la_LIBADD = \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(COVERAGE_LDFLAGS) \
 	$(LIBM) \
-	$(builddir)/libplank-internal.la \
+	$(builddir)/libdudesdock-internal.la \
 	$(NULL)
 
 libdudesdock_la_VALASOURCES = \
@@ -95,7 +95,7 @@ libdudesdock_la_VALASOURCES = \
 	Items/Enums.vala \
 	Items/FileDockItem.vala \
 	Items/PlaceholderDockItem.vala \
-	Items/PlankDockItem.vala \
+	Items/DudesDockItem.vala \
 	Items/TransientDockItem.vala \
 	Services/Autostart.vala \
 	Services/Environment.vala \
@@ -127,46 +127,46 @@ nodist_libdudesdock_la_SOURCES = \
 	$(libdudesdock_la_VALASOURCES:.vala=.c) \
 	$(NULL)
 
-plank-resources.c: $(top_srcdir)/data/plank.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(top_srcdir)/data $(top_srcdir)/data/plank.gresource.xml)
-	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(top_srcdir)/data --generate --c-name plank $<
+dudesdock-resources.c: $(top_srcdir)/data/dudesdock.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(top_srcdir)/data $(top_srcdir)/data/dudesdock.gresource.xml)
+	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(top_srcdir)/data --generate --c-name dudes_dock $<
 
 dudesdock.h dudesdock.vapi: libdudesdock_la_vala.stamp
 $(libdudesdock_la_VALASOURCES:.vala=.c): libdudesdock_la_vala.stamp
 
-libdudesdock_la_vala.stamp build-abi: libplank_internal_la_vala.stamp $(libdudesdock_la_VALASOURCES) $(libdudesdock_la_BUILT_VALASOURCES) Makefile
+libdudesdock_la_vala.stamp build-abi: libdudesdock_internal_la_vala.stamp $(libdudesdock_la_VALASOURCES) $(libdudesdock_la_BUILT_VALASOURCES) Makefile
 	$(AM_V_VALA)$(VALAC) \
 		$(AM_VALAFLAGS) $(libdudesdock_la_VALAFLAGS) \
 		-H dudesdock.h \
 		--library dudesdock \
 		--symbols build-abi \
 		--vapi dudesdock.vapi \
-		--gresources $(top_srcdir)/data/plank.gresource.xml \
+		--gresources $(top_srcdir)/data/dudesdock.gresource.xml \
 		$(filter %.vala %.c,$^)
 	$(AM_V_at)touch $@
 
 symbols: build-abi
-	@cat $(builddir)/build-abi | sort > $(srcdir)/libplank.symbols
+	@cat $(builddir)/build-abi | sort > $(srcdir)/libdudesdock.symbols
 
 
-noinst_LTLIBRARIES = libplank-internal.la
+noinst_LTLIBRARIES = libdudesdock-internal.la
 
-libplank_internal_la_CFLAGS = \
+libdudesdock_internal_la_CFLAGS = \
 	$(AM_CFLAGS) \
 	-fPIC \
 	-fvisibility=internal \
 	$(NULL)
 
-libplank_internal_la_LDFLAGS = \
+libdudesdock_internal_la_LDFLAGS = \
 	-avoid-version \
 	-non_shared \
 	-static \
 	$(NULL)
 
-libplank_internal_la_LIBADD = \
-	$(PLANK_CORE_LIBS) \
+libdudesdock_internal_la_LIBADD = \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(NULL)
 
-libplank_internal_la_VALASOURCES = \
+libdudesdock_internal_la_VALASOURCES = \
 	InternalConsts.vala \
 	InternalQuarks.vala \
 	Services/Matcher.vala \
@@ -175,24 +175,24 @@ libplank_internal_la_VALASOURCES = \
 	Widgets/DockletViewModel.vala \
 	$(NULL)
 
-libplank_internal_la_SOURCES = \
+libdudesdock_internal_la_SOURCES = \
 	gtk-compat.c \
 	gtk-compat.h \
 	$(NULL)
 
-nodist_libplank_internal_la_SOURCES = \
-	$(libplank_internal_la_VALASOURCES:.vala=.c) \
+nodist_libdudesdock_internal_la_SOURCES = \
+	$(libdudesdock_internal_la_VALASOURCES:.vala=.c) \
 	$(NULL)
 
-plank-internal.h plank-internal.vapi: libplank_internal_la_vala.stamp
-$(libplank_internal_la_VALASOURCES:.vala=.c): libplank_internal_la_vala.stamp
+dudesdock-internal.h dudesdock-internal.vapi: libdudesdock_internal_la_vala.stamp
+$(libdudesdock_internal_la_VALASOURCES:.vala=.c): libdudesdock_internal_la_vala.stamp
 
-libplank_internal_la_vala.stamp: $(libplank_internal_la_VALASOURCES) Makefile
+libdudesdock_internal_la_vala.stamp: $(libdudesdock_internal_la_VALASOURCES) Makefile
 	$(AM_V_VALA)$(VALAC) \
 		$(AM_VALAFLAGS) \
-		-H plank-internal.h \
-		--library plank-internal \
-		--vapi plank-internal.vapi \
+		-H dudesdock-internal.h \
+		--library dudesdock-internal \
+		--vapi dudesdock-internal.vapi \
 		$(filter %.vala %.c,$^)
 	$(AM_V_at)touch $@
 
@@ -201,23 +201,23 @@ TESTS = abicheck.sh
 
 CLEANFILES = \
 	libdudesdock_la_vala.stamp \
-	libplank_internal_la_vala.stamp \
+	libdudesdock_internal_la_vala.stamp \
 	$(nodist_libdudesdock_la_SOURCES) \
-	$(nodist_libplank_internal_la_SOURCES) \
+	$(nodist_libdudesdock_internal_la_SOURCES) \
 	build-abi \
 	dudesdock.pc \
 	dudesdock.vapi \
 	dudesdock.h \
-	plank-internal.vapi \
-	plank-internal.h \
+	dudesdock-internal.vapi \
+	dudesdock-internal.h \
 	Version.vala \
 	$(NULL)
 
 EXTRA_DIST = \
 	$(libdudesdock_la_VALASOURCES) \
-	$(libplank_internal_la_VALASOURCES) \
+	$(libdudesdock_internal_la_VALASOURCES) \
 	abicheck.sh \
-	libplank.symbols \
+	libdudesdock.symbols \
 	dudesdock.deps \
 	dudesdock.pc.in \
 	Version.vala.in \

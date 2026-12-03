@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2026 Dudes Dock Developers
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,7 +17,7 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * A popup that shows a live preview of each window of an application.
@@ -36,7 +36,7 @@ namespace Plank
 		static construct
 		{
 			set_accessible_role (Atk.Role.TOOL_TIP);
-			PlankCompat.gtk_widget_class_set_css_name ((GLib.ObjectClass) typeof (PreviewWindow).class_ref (), "tooltip");
+			DudesDockCompat.gtk_widget_class_set_css_name ((GLib.ObjectClass) typeof (PreviewWindow).class_ref (), "tooltip");
 		}
 
 		/**

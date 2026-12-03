@@ -20,7 +20,7 @@ git archive "$REF" | tar -x -C "$WORK/src"
 
 cd "$WORK/src"
 NOCONFIGURE=1 ./autogen.sh
-./configure --prefix=/usr --libdir="/usr/lib/$MULTIARCH" --disable-apport
+./configure --prefix=/usr --libdir="/usr/lib/$MULTIARCH"
 make -j"$(nproc)"
 make install DESTDIR="$WORK/root"
 VERSION="$(sed -n 's/^PACKAGE_VERSION = //p' Makefile)"

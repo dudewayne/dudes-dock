@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,7 +17,7 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * Utility service for loading icons and working with pixbufs.
@@ -146,7 +146,7 @@ namespace Plank
 			
 			// Load internal default icon as last resort
 			if (pbuf == null)
-				pbuf = load_pixbuf_from_resource (Plank.G_RESOURCE_PATH + "/img/application-default-icon.svg", width, height);
+				pbuf = load_pixbuf_from_resource (DudesDock.G_RESOURCE_PATH + "/img/application-default-icon.svg", width, height);
 			
 			if (pbuf != null) {
 				if (width != -1 && height != -1 && (width != pbuf.width || height != pbuf.height))
@@ -278,7 +278,7 @@ namespace Plank
 			
 			// Load internal default icon as last resort
 			if (surface == null)
-				surface = load_surface_from_resource_at_scale (Plank.G_RESOURCE_PATH + "/img/application-default-icon.svg", width, height, scale);
+				surface = load_surface_from_resource_at_scale (DudesDock.G_RESOURCE_PATH + "/img/application-default-icon.svg", width, height, scale);
 			
 			return surface;
 		}

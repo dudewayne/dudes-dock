@@ -17,7 +17,7 @@ cd "$LINK"
 
 if [ ! -f Makefile ]; then
 	NOCONFIGURE=1 ./autogen.sh
-	./configure --prefix=/usr/local --disable-apport
+	./configure --prefix=/usr/local
 fi
 
 make -j"$(nproc)"
@@ -25,7 +25,7 @@ make -j"$(nproc)"
 case "$1" in
 	run)
 		shift
-		GSETTINGS_SCHEMA_DIR="$LINK/data" PLANK_DOCKLET_DIRS="$LINK/docklets" \
+		GSETTINGS_SCHEMA_DIR="$LINK/data" DUDES_DOCK_DOCKLET_DIRS="$LINK/docklets" \
 			exec "$LINK/src/dudes-dock" "$@"
 		;;
 	install)

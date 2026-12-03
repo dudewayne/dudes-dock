@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2013 Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,9 +17,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace PlankTests
+namespace DudesDockTests
 {
 	public static void register_drawing_tests ()
 	{
@@ -209,7 +209,7 @@ namespace PlankTests
 		assert (color.equal (color_copy));
 		
 		icon = DrawingService.load_icon ("DOESNT_EXIST", 127, 127);
-		icon2 = DrawingService.load_icon (Plank.G_RESOURCE_PATH + "/img/application-default-icon.svg", 127, 127);
+		icon2 = DrawingService.load_icon (DudesDock.G_RESOURCE_PATH + "/img/application-default-icon.svg", 127, 127);
 		assert (pixbuf_equal (icon, icon2));
 		
 		Cairo.Surface surface;
@@ -218,7 +218,7 @@ namespace PlankTests
 		assert (surface != null);
 		surface = DrawingService.load_icon_for_scale ("DOESNT_EXIST", 127, 127, 1);
 		assert (surface != null);
-		surface = DrawingService.load_icon_for_scale (Plank.G_RESOURCE_PATH + "/img/application-default-icon.svg", 127, 127, 1);
+		surface = DrawingService.load_icon_for_scale (DudesDock.G_RESOURCE_PATH + "/img/application-default-icon.svg", 127, 127, 1);
 		assert (surface != null);
 	}
 	

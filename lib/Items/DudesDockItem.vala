@@ -1,15 +1,15 @@
 //
 //  Copyright (C) 2011 Robert Dyer, Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //  Modified by Dudemeister in 2026 for Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -18,31 +18,31 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * A dock item for the dock itself.  Has things like about, help, quit etc.
 	 */
-	public class PlankDockItem : DockItem
+	public class DudesDockItem : DockItem
 	{
-		static PlankDockItem? instance;
+		static DudesDockItem? instance;
 		
-		public static unowned PlankDockItem get_instance ()
+		public static unowned DudesDockItem get_instance ()
 		{
 			if (instance == null)
-				instance = new PlankDockItem ();
+				instance = new DudesDockItem ();
 			
 			return instance;
 		}
 		
-		PlankDockItem ()
+		DudesDockItem ()
 		{
 			GLib.Object (Prefs: new DockItemPreferences (), Text: "Dudes Dock", Icon: "dudes-dock");
 		}
 		
 		construct
 		{
-			// if plank is pinned indicate that it is running while it isnt user-visible
+			// if Dudes Dock is pinned indicate that it is running while it isnt user-visible
 			Indicator = IndicatorState.SINGLE;
 		}
 		

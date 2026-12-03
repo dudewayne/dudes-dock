@@ -1,10 +1,10 @@
 #! /bin/sh
 
-cpp -P -DG_OS_UNIX ${srcdir:-.}/libplank.symbols \
+cpp -P -DG_OS_UNIX ${srcdir:-.}/libdudesdock.symbols \
 	| sed -e '/^$/d' -e 's/ G_GNUC.*$//' -e 's/ PRIVATE//' -e 's/ DATA//' \
 	| sort > expected-abi
 
-nm -D -g --defined-only .libs/libplank.so \
+nm -D -g --defined-only .libs/libdudesdock.so \
 	| cut -d ' ' -f 3 \
 	| egrep -v '^(__bss_start|_edata|_end)' \
 	| sort > actual-abi

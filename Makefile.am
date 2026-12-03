@@ -36,11 +36,11 @@ distclean-local:
 	fi
 
 run: all
-	GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data PLANK_DOCKLET_DIRS=$(abs_top_builddir)/docklets \
+	GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data DUDES_DOCK_DOCKLET_DIRS=$(abs_top_builddir)/docklets \
 		$(top_builddir)/src/dudes-dock -v
 
 run-debug: all
-	GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data PLANK_DOCKLET_DIRS=$(abs_top_builddir)/docklets \
+	GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data DUDES_DOCK_DOCKLET_DIRS=$(abs_top_builddir)/docklets \
 		libtool --mode=execute gdb --args $(top_builddir)/src/dudes-dock -v
 
 ChangeLog:

@@ -2,42 +2,42 @@
 # This is the only place to change it, see also NEWS and data/dudes-dock.appdata.xml.in
 #
 # If not 1, mark this as development version and enable debug code
-m4_define([plank_released], [1])
+m4_define([dudes_dock_released], [1])
 
-m4_define([plank_major_version], [1])
-m4_define([plank_minor_version], [2])
-m4_define([plank_micro_version], [0])
-m4_define([plank_nano_version], [0])
+m4_define([dudes_dock_major_version], [1])
+m4_define([dudes_dock_minor_version], [2])
+m4_define([dudes_dock_micro_version], [0])
+m4_define([dudes_dock_nano_version], [0])
 
 # If library source has changed since last release, increment revision
 # If interfaces have been added, removed or changed since last release,
 #  increment current and set revision to 0
 # If interfaces have been added since last release, increment age
 # If interfaces have been removed since last release, set age to 0
-m4_define([plank_lt_current], [1])
-m4_define([plank_lt_revision], [0])
-m4_define([plank_lt_age], [0])
+m4_define([dudes_dock_lt_current], [1])
+m4_define([dudes_dock_lt_revision], [0])
+m4_define([dudes_dock_lt_age], [0])
 
 # Display the nano_version only if it's not '0'
-m4_define([plank_base_version],
-          plank_major_version.plank_minor_version.plank_micro_version)
-m4_define([plank_full_version],
-          [m4_if(plank_nano_version, [0],
-                 plank_base_version, plank_base_version.plank_nano_version)])
+m4_define([dudes_dock_base_version],
+          dudes_dock_major_version.dudes_dock_minor_version.dudes_dock_micro_version)
+m4_define([dudes_dock_full_version],
+          [m4_if(dudes_dock_nano_version, [0],
+                 dudes_dock_base_version, dudes_dock_base_version.dudes_dock_nano_version)])
 
-m4_define([plank_version], [plank_full_version])
-m4_define([plank_major_minor_version], plank_major_version.plank_minor_version)
-m4_define([plank_module_version], plank_lt_current)
+m4_define([dudes_dock_version], [dudes_dock_full_version])
+m4_define([dudes_dock_major_minor_version], dudes_dock_major_version.dudes_dock_minor_version)
+m4_define([dudes_dock_module_version], dudes_dock_lt_current)
 
-AC_INIT([dudes-dock], plank_version,
+AC_INIT([dudes-dock], dudes_dock_version,
         [https://github.com/dudewayne/dudes-dock/issues], [dudes-dock],
         [https://github.com/dudewayne/dudes-dock])
 AC_DEFINE(RELEASE_NAME, "", Codename of this release)
-AC_DEFINE(VERSION_INFO, m4_if(plank_released, [1], "Release", "Development"), Version info for package)
-AC_DEFINE(VERSION_MAJOR, [plank_major_version], Major version of this package)
-AC_DEFINE(VERSION_MINOR, [plank_minor_version], Minor version of this package)
-AC_DEFINE(VERSION_MICRO, [plank_micro_version], Micro version of this package)
-AC_DEFINE(VERSION_NANO, [plank_nano_version], Nano version of this package)
+AC_DEFINE(VERSION_INFO, m4_if(dudes_dock_released, [1], "Release", "Development"), Version info for package)
+AC_DEFINE(VERSION_MAJOR, [dudes_dock_major_version], Major version of this package)
+AC_DEFINE(VERSION_MINOR, [dudes_dock_minor_version], Minor version of this package)
+AC_DEFINE(VERSION_MICRO, [dudes_dock_micro_version], Micro version of this package)
+AC_DEFINE(VERSION_NANO, [dudes_dock_nano_version], Nano version of this package)
 
 m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 
@@ -79,25 +79,25 @@ AC_SUBST([CFLAGS])
 AC_SUBST([CPPFLAGS])
 AC_SUBST([LDFLAGS])
 
-LT_CURRENT=plank_lt_current
-LT_REVISION=plank_lt_revision
-LT_AGE=plank_lt_age
+LT_CURRENT=dudes_dock_lt_current
+LT_REVISION=dudes_dock_lt_revision
+LT_AGE=dudes_dock_lt_age
 AC_SUBST([LT_CURRENT])
 AC_SUBST([LT_REVISION])
 AC_SUBST([LT_AGE])
 
-PLANK_MAJOR_MINOR_VERSION=plank_major_minor_version
-AC_SUBST([PLANK_MAJOR_MINOR_VERSION])
-PLANK_MAJOR_VERSION=plank_major_version
-AC_SUBST([PLANK_MAJOR_VERSION])
-PLANK_MINOR_VERSION=plank_minor_version
-AC_SUBST([PLANK_MINOR_VERSION])
-PLANK_MICRO_VERSION=plank_micro_version
-AC_SUBST([PLANK_MICRO_VERSION])
-PLANK_NANO_VERSION=plank_nano_version
-AC_SUBST([PLANK_NANO_VERSION])
+DUDES_DOCK_MAJOR_MINOR_VERSION=dudes_dock_major_minor_version
+AC_SUBST([DUDES_DOCK_MAJOR_MINOR_VERSION])
+DUDES_DOCK_MAJOR_VERSION=dudes_dock_major_version
+AC_SUBST([DUDES_DOCK_MAJOR_VERSION])
+DUDES_DOCK_MINOR_VERSION=dudes_dock_minor_version
+AC_SUBST([DUDES_DOCK_MINOR_VERSION])
+DUDES_DOCK_MICRO_VERSION=dudes_dock_micro_version
+AC_SUBST([DUDES_DOCK_MICRO_VERSION])
+DUDES_DOCK_NANO_VERSION=dudes_dock_nano_version
+AC_SUBST([DUDES_DOCK_NANO_VERSION])
 
-API_VERSION=plank_major_minor_version
+API_VERSION=dudes_dock_major_minor_version
 AC_SUBST([API_VERSION])
 
 
@@ -124,7 +124,7 @@ GDK_PIXBUF_MIN_VERSION=2.26.0
 BAMF_MIN_VERSION=0.4.0
 CAIRO_MIN_VERSION=1.13
 
-PLANK_CORE_PKGS="gobject-2.0 >= $GLIB_MIN_VERSION \
+DUDES_DOCK_CORE_PKGS="gobject-2.0 >= $GLIB_MIN_VERSION \
                  glib-2.0 >= $GLIB_MIN_VERSION \
                  gio-2.0 >= $GLIB_MIN_VERSION \
                  gio-unix-2.0 >= $GLIB_MIN_VERSION \
@@ -137,9 +137,9 @@ PLANK_CORE_PKGS="gobject-2.0 >= $GLIB_MIN_VERSION \
                  libbamf3 >= $BAMF_MIN_VERSION \
                  libwnck-3.0 \
                  x11"
-PLANK_CORE_OPTIONAL_PKGS=""
+DUDES_DOCK_CORE_OPTIONAL_PKGS=""
 
-PLANK_CORE_VALA_PKGS="--pkg gio-unix-2.0 \
+DUDES_DOCK_CORE_VALA_PKGS="--pkg gio-unix-2.0 \
                       --pkg gmodule-2.0 \
                       --pkg gtk+-3.0 \
                       --pkg gdk-x11-3.0 \
@@ -208,8 +208,8 @@ AC_ARG_ENABLE([barriers],
 AC_CHECK_LIB([Xi], [XIBarrierReleasePointer], [enable_xinput23=yes], [enable_xinput23=no])
 AC_CHECK_LIB([Xfixes], [XFixesDestroyPointerBarrier], [enable_xfixes50=yes], [enable_xfixes50=no])
 if test "x$enable_barriers" = "xyes" -a "x$enable_xinput23" = "xyes" -a "x$enable_xfixes50" = "xyes" ; then
-    PLANK_CORE_OPTIONAL_PKGS="$PLANK_CORE_OPTIONAL_PKGS $XINPUT_PKGS"
-    PLANK_CORE_VALA_PKGS="$PLANK_CORE_VALA_PKGS --pkg xi --pkg xfixes"
+    DUDES_DOCK_CORE_OPTIONAL_PKGS="$DUDES_DOCK_CORE_OPTIONAL_PKGS $XINPUT_PKGS"
+    DUDES_DOCK_CORE_VALA_PKGS="$DUDES_DOCK_CORE_VALA_PKGS --pkg xi --pkg xfixes"
     VALAFLAGS="$VALAFLAGS --define HAVE_BARRIERS"
 else
 	enable_barriers=no
@@ -225,17 +225,17 @@ AC_ARG_ENABLE([dbusmenu],
               [enable_dbusmenu=$enableval],
               [PKG_CHECK_MODULES(DBUSMENU, $DBUSMENU_PKGS, [enable_dbusmenu=yes], [enable_dbusmenu=no])])
 if test "x$enable_dbusmenu" = "xyes" ; then
-    PLANK_CORE_OPTIONAL_PKGS="$PLANK_CORE_OPTIONAL_PKGS $DBUSMENU_PKGS"
-    PLANK_CORE_VALA_PKGS="$PLANK_CORE_VALA_PKGS --pkg Dbusmenu-0.4 --pkg DbusmenuGtk3-0.4"
+    DUDES_DOCK_CORE_OPTIONAL_PKGS="$DUDES_DOCK_CORE_OPTIONAL_PKGS $DBUSMENU_PKGS"
+    DUDES_DOCK_CORE_VALA_PKGS="$DUDES_DOCK_CORE_VALA_PKGS --pkg Dbusmenu-0.4 --pkg DbusmenuGtk3-0.4"
     VALAFLAGS="$VALAFLAGS --define HAVE_DBUSMENU"
 fi
 AM_CONDITIONAL([HAVE_DBUSMENU], [test "x$enable_dbusmenu" = "xyes"])
 
 
 
-AC_SUBST(PLANK_CORE_OPTIONAL_PKGS)
-PLANK_CORE_PKGS="$PLANK_CORE_PKGS $PLANK_CORE_OPTIONAL_PKGS"
-PKG_CHECK_MODULES(PLANK_CORE, $PLANK_CORE_PKGS)
+AC_SUBST(DUDES_DOCK_CORE_OPTIONAL_PKGS)
+DUDES_DOCK_CORE_PKGS="$DUDES_DOCK_CORE_PKGS $DUDES_DOCK_CORE_OPTIONAL_PKGS"
+PKG_CHECK_MODULES(DUDES_DOCK_CORE, $DUDES_DOCK_CORE_PKGS)
 
 
 # -----------------------------------------------------------
@@ -245,16 +245,10 @@ PKG_CHECK_MODULES(PLANK_CORE, $PLANK_CORE_PKGS)
 # Enable Vala debug-flag by default for non-release builds
 AC_ARG_ENABLE([debug],
               AS_HELP_STRING([--disable-debug],[compile without debug code]),
-              [enable_debug=$enableval], [m4_if(plank_released, [1], [enable_debug=no], [enable_debug=yes])])
+              [enable_debug=$enableval], [m4_if(dudes_dock_released, [1], [enable_debug=no], [enable_debug=yes])])
 if test "x$enable_debug" = "xyes" ; then
     VALAFLAGS_CORE="$VALAFLAGS_CORE -g"
 fi
-
-# Enable installation of Apport support files
-AC_ARG_ENABLE([apport],
-              AS_HELP_STRING([--enable-apport],[Enable installation of Apport support files]),
-              [enable_apport=$enableval], [enable_apport=yes])
-AM_CONDITIONAL([ENABLE_APPORT], [test "x$enable_apport" = "xyes"])
 
 # Enable output of benchmarking data
 AC_ARG_ENABLE([benchmark],
@@ -285,10 +279,10 @@ AC_SUBST(COVERAGE_LDFLAGS)
 AC_GMOCK
 
 
-PLANK_CORE_VALAFLAGS="$VALAFLAGS_CORE $VALAFLAGS $PLANK_CORE_VALA_PKGS"
-AC_SUBST(PLANK_CORE_VALAFLAGS)
-PLANK_DOCS_VALAFLAGS="$VALAFLAGS $PLANK_CORE_VALA_PKGS"
-AC_SUBST(PLANK_DOCS_VALAFLAGS)
+DUDES_DOCK_CORE_VALAFLAGS="$VALAFLAGS_CORE $VALAFLAGS $DUDES_DOCK_CORE_VALA_PKGS"
+AC_SUBST(DUDES_DOCK_CORE_VALAFLAGS)
+DUDES_DOCK_DOCS_VALAFLAGS="$VALAFLAGS $DUDES_DOCK_CORE_VALA_PKGS"
+AC_SUBST(DUDES_DOCK_DOCS_VALAFLAGS)
 
 
 # -----------------------------------------------------------
@@ -348,7 +342,6 @@ fi
 AC_CONFIG_FILES([
 Makefile
 data/Makefile
-data/apport/Makefile
 data/icons/Makefile
 data/themes/Makefile
 lib/Makefile
@@ -383,8 +376,6 @@ ${PACKAGE} ${VERSION}
     Dbusmenu support............:  ${enable_dbusmenu}
     HiDPI support...............:  ${enable_hidpi}
     XInput Barriers support.....:  ${enable_barriers}
-
-    Apport support..............:  ${enable_apport}
 
     Headless Tests..............:  ${enable_headless_tests}
     Google-Mock Tests...........:  ${use_gmock}

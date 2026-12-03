@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR The Plank Developers
-# This file is distributed under the same license as the plank package.
+# Copyright (C) YEAR Dudemeister, The Plank Developers
+# This file is distributed under the same license as the dudes-dock package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: plank 0.11.89.15-ee38-dirty\n"
+"Project-Id-Version: dudes-dock 1.1.0\n"
 "Report-Msgid-Bugs-To: https://bugs.launchpad.net/plank\n"
-"POT-Creation-Date: 2023-12-14 15:13+0100\n"
+"POT-Creation-Date: 2026-12-03 20:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,21 +18,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: data/plank.appdata.xml.in:6 data/plank.desktop.in:3
-msgid "Plank"
+#: data/dudes-dock.appdata.xml.in:7 data/dudes-dock.desktop.in:3
+msgid "Dudes Dock"
 msgstr ""
 
-#: data/plank.appdata.xml.in:7 data/plank.desktop.in:5
+#: data/dudes-dock.appdata.xml.in:8 data/dudes-dock.desktop.in:5
 msgid "A simple dock for your desktop"
 msgstr ""
 
-#: data/plank.appdata.xml.in:9
+#: data/dudes-dock.appdata.xml.in:10
 msgid ""
 "Plank is meant to be the simplest dock on the planet. The goal is to provide "
 "just what a dock needs and absolutely nothing more."
 msgstr ""
 
-#: data/plank.appdata.xml.in:13
+#: data/dudes-dock.appdata.xml.in:14
 msgid ""
 "It is, however, a library which can be extended to create other dock "
 "programs with more advanced features. Thus, Plank is the underlying "
@@ -41,11 +41,32 @@ msgid ""
 "painters, settings dialogs, etc."
 msgstr ""
 
-#: data/plank.appdata.xml.in:66
-msgid "The Plank Developers"
+#: data/dudes-dock.appdata.xml.in:19
+msgid ""
+"Dudes Dock is a fork of Plank by Robert Dyer, Rico Tzschichholz and others."
 msgstr ""
 
-#: data/plank.desktop.in:4
+#: data/dudes-dock.appdata.xml.in:24
+msgid "dock"
+msgstr ""
+
+#: data/dudes-dock.appdata.xml.in:25
+msgid "launch"
+msgstr ""
+
+#: data/dudes-dock.appdata.xml.in:26
+msgid "panel"
+msgstr ""
+
+#: data/dudes-dock.appdata.xml.in:27
+msgid "start"
+msgstr ""
+
+#: data/dudes-dock.appdata.xml.in:40
+msgid "Dudemeister"
+msgstr ""
+
+#: data/dudes-dock.desktop.in:4
 msgid "Dock"
 msgstr ""
 
@@ -169,50 +190,6 @@ msgstr ""
 msgid "Show Unpinned:"
 msgstr ""
 
-#: data/ui/preferences.ui
-msgid "Automatic Pinning:"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Pin an application when its icon is moved on the dock"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Size and Zoom per Monitor:"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Remember the icon size and zoom for each monitor, and use them again when the dock is on that monitor"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Window Previews:"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Show a preview of each open window when the pointer is over an application"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Show Tooltips:"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Show the name of an item when the pointer is over it"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Startup"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Start at Login:"
-msgstr ""
-
-#: data/ui/preferences.ui
-msgid "Start the dock automatically when you log in"
-msgstr ""
-
 #: data/ui/preferences.ui:512
 msgid "Restrict to Workspace:"
 msgstr ""
@@ -221,11 +198,48 @@ msgstr ""
 msgid "Lock Icons:"
 msgstr ""
 
+#: data/ui/preferences.ui:561
+msgid "Automatic Pinning:"
+msgstr ""
+
+#: data/ui/preferences.ui:572
+msgid "Pin an application when its icon is moved on the dock"
+msgstr ""
+
 #: data/ui/preferences.ui:586
+msgid "Show Tooltips:"
+msgstr ""
+
+#: data/ui/preferences.ui:597
+msgid "Show the name of an item when the pointer is over it"
+msgstr ""
+
+#: data/ui/preferences.ui:611
+msgid "Window Previews:"
+msgstr ""
+
+#: data/ui/preferences.ui:622
+msgid ""
+"Show a preview of each open window when the pointer is over an application"
+msgstr ""
+
+#: data/ui/preferences.ui:636
+msgid "Startup"
+msgstr ""
+
+#: data/ui/preferences.ui:652
+msgid "Start at Login:"
+msgstr ""
+
+#: data/ui/preferences.ui:663
+msgid "Start the dock automatically when you log in"
+msgstr ""
+
+#: data/ui/preferences.ui:675
 msgid "Behaviour"
 msgstr ""
 
-#: data/ui/preferences.ui:606
+#: data/ui/preferences.ui:695
 msgid "Docklets"
 msgstr ""
 
@@ -307,42 +321,42 @@ msgstr ""
 msgid "Show your Desktop."
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:92
+#: docklets/Trash/TrashDockItem.vala:87
 msgid "No items in Trash"
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:94
+#: docklets/Trash/TrashDockItem.vala:89
 #, c-format
 msgid "%u item in Trash"
 msgid_plural "%u items in Trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docklets/Trash/TrashDockItem.vala:122
+#: docklets/Trash/TrashDockItem.vala:117
 msgid "Drop to move to Trash"
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:181
+#: docklets/Trash/TrashDockItem.vala:176
 msgid "Restore Files"
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:202
+#: docklets/Trash/TrashDockItem.vala:197
 msgid "_Open Trash"
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:206 docklets/Trash/TrashDockItem.vala:272
+#: docklets/Trash/TrashDockItem.vala:201 docklets/Trash/TrashDockItem.vala:282
 msgid "Empty _Trash"
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:269
+#: docklets/Trash/TrashDockItem.vala:279
 msgid "Empty all items from Trash?"
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:270
+#: docklets/Trash/TrashDockItem.vala:280
 msgid "All items in the Trash will be permanently deleted."
 msgstr ""
 
-#: docklets/Trash/TrashDockItem.vala:271
+#: docklets/Trash/TrashDockItem.vala:281
 msgid "_Cancel"
 msgstr ""
 
@@ -358,7 +372,7 @@ msgstr ""
 msgid "Drop to add to dock"
 msgstr ""
 
-#: lib/Factories/AbstractMain.vala:420 src/Main.vala:75
+#: lib/Factories/AbstractMain.vala:471 src/Main.vala:73
 msgid "translator-credits"
 msgstr ""
 
@@ -396,14 +410,14 @@ msgstr ""
 msgid "Drop applications or files here"
 msgstr ""
 
-#: lib/Items/PlankDockItem.vala:73
+#: lib/Items/PlankDockItem.vala:74
 msgid "Get _Help Online..."
 msgstr ""
 
-#: lib/Items/PlankDockItem.vala:77
+#: lib/Items/PlankDockItem.vala:78
 msgid "_Translate This Application..."
 msgstr ""
 
-#: lib/Widgets/PreferencesWindow.vala:90
+#: lib/Widgets/PreferencesWindow.vala:99
 msgid "Preferences"
 msgstr ""

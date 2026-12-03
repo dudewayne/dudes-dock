@@ -16,7 +16,7 @@ nodist_libdocklet_desktop_la_SOURCES = \
 	$(NULL)
 
 libdocklet_desktop_la_VALAFLAGS = \
-	$(PLANK_CORE_VALAFLAGS) \
+	$(DUDES_DOCK_CORE_VALAFLAGS) \
 	$(VAPIDIR)/config.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	--vapidir $(top_builddir)/lib \
@@ -24,17 +24,17 @@ libdocklet_desktop_la_VALAFLAGS = \
 	$(NULL)
 
 libdocklet_desktop_la_LIBADD = \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(NULL)
 
 libdocklet_desktop_la_LDFLAGS = \
 	$(DOCKLET_LDFLAGS) \
-	$(PLANK_CORE_LDFLAGS) \
+	$(DUDES_DOCK_CORE_LDFLAGS) \
 	$(top_builddir)/lib/libdudesdock.la \
 	$(NULL)
 
 libdocklet_desktop_la_CFLAGS = \
-	$(PLANK_CORE_CFLAGS) \
+	$(DUDES_DOCK_CORE_CFLAGS) \
 	-DWNCK_I_KNOW_THIS_IS_UNSTABLE \
 	-include config.h \
 	-I$(top_builddir)/lib \

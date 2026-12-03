@@ -2,14 +2,14 @@
 //  Copyright (C) 2014 Rico Tzschichholz
 //  Modified by Dudemeister in 2026 for Dudes Dock.
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -18,9 +18,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
-	[GtkTemplate (ui = "/net/launchpad/plank/ui/preferences.ui")]
+	[GtkTemplate (ui = "/io/github/dudewayne/dudesdock/ui/preferences.ui")]
 	public class PreferencesWindow : Gtk.Window
 	{
 		/**
@@ -158,7 +158,7 @@ namespace Plank
 				break;
 			case "Monitor":
 				var pos = 0;
-				foreach (unowned string plug_name in Plank.PositionManager.get_monitor_plug_names (get_screen ())) {
+				foreach (unowned string plug_name in DudesDock.PositionManager.get_monitor_plug_names (get_screen ())) {
 					if (plug_name == prefs.Monitor)
 						cb_display_plug.set_active (pos);
 					pos++;
@@ -178,7 +178,7 @@ namespace Plank
 				break;
 			case "Theme":
 				var pos = 0;
-				foreach (unowned string theme in Plank.Theme.get_theme_list ()) {
+				foreach (unowned string theme in DudesDock.Theme.get_theme_list ()) {
 					if (theme == prefs.Theme)
 						cb_theme.set_active (pos);
 					pos++;
@@ -435,7 +435,7 @@ namespace Plank
 		{
 			var pos = 0;
 			cb_theme.remove_all ();
-			foreach (unowned string theme in Plank.Theme.get_theme_list ()) {
+			foreach (unowned string theme in DudesDock.Theme.get_theme_list ()) {
 				cb_theme.append ("%i".printf (pos), theme);
 				if (theme == prefs.Theme)
 					cb_theme.set_active (pos);
@@ -450,7 +450,7 @@ namespace Plank
 
 			pos = 0;
 			cb_display_plug.remove_all ();
-			foreach (unowned string plug_name in Plank.PositionManager.get_monitor_plug_names (get_screen ())) {
+			foreach (unowned string plug_name in DudesDock.PositionManager.get_monitor_plug_names (get_screen ())) {
 				cb_display_plug.append ("%i".printf (pos), plug_name);
 				if (plug_name == prefs.Monitor)
 					cb_display_plug.set_active (pos);
@@ -490,7 +490,7 @@ namespace Plank
 			var model_docklets = new DockletViewModel ();
 			var sorted_docklets = new Gtk.TreeModelSort.with_model (model_docklets);
 			
-			Gtk.TargetEntry te = { "text/plank-uri-list", Gtk.TargetFlags.SAME_APP, 0};
+			Gtk.TargetEntry te = { "text/dudes-dock-uri-list", Gtk.TargetFlags.SAME_APP, 0};
 			view_docklets.enable_model_drag_source (Gdk.ModifierType.BUTTON1_MASK, { te }, Gdk.DragAction.PRIVATE);
 			view_docklets.set_text_column (DockletViewModel.Column.NAME);
 			view_docklets.set_tooltip_column (DockletViewModel.Column.DESCRIPTION);

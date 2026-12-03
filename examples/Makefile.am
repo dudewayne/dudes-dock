@@ -2,7 +2,7 @@ include $(top_srcdir)/Makefile.common
 
 AM_VALAFLAGS = \
 	$(COVERAGE_VALAFLAGS) \
-	$(PLANK_CORE_VALAFLAGS) \
+	$(DUDES_DOCK_CORE_VALAFLAGS) \
 	$(top_builddir)/lib/dudesdock.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	-C \
@@ -10,7 +10,7 @@ AM_VALAFLAGS = \
 
 AM_CFLAGS = \
 	$(COVERAGE_CFLAGS) \
-	$(PLANK_CORE_CFLAGS) \
+	$(DUDES_DOCK_CORE_CFLAGS) \
 	-include config.h \
 	-I$(top_builddir)/lib \
 	$(NULL)
@@ -22,7 +22,7 @@ noinst_PROGRAMS = \
 
 remote_client_LDADD = \
 	$(COVERAGE_LDFLAGS) \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(top_builddir)/lib/libdudesdock.la \
 	$(NULL)
 
@@ -44,7 +44,7 @@ remote_client_vala.stamp: $(remote_client_VALASOURCES) $(top_builddir)/lib/dudes
 
 unity_client_LDADD = \
 	$(COVERAGE_LDFLAGS) \
-	$(PLANK_CORE_LIBS) \
+	$(DUDES_DOCK_CORE_LIBS) \
 	$(top_builddir)/lib/libdudesdock.la \
 	$(NULL)
 

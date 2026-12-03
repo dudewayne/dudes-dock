@@ -15,9 +15,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace Docky
+namespace DudesDock
 {
 	public class ApplicationsDockItem : DockletItem
 	{
@@ -35,7 +35,7 @@ namespace Docky
 
 		construct
 		{
-			Icon = Plank.DockletIcon.get_uri ("applications");
+			Icon = DudesDock.DockletIcon.get_uri ("applications");
 			Text = _("Applications");
 
 			apps_menu = new GMenu.Tree ("applications.menu", GMenu.TreeFlags.SORT_DISPLAY_NAME);
@@ -105,18 +105,18 @@ namespace Docky
 			item.show ();
 
 			ulong? item_activate_id = item.activate.connect (submenu_item_activate);
-			item.set_data<ulong?> ("plank-applications-item-activate-id", item_activate_id);
-			item.set_data<GMenu.TreeDirectory> ("plank-applications-category", category);
+			item.set_data<ulong?> ("dudes-dock-applications-item-activate-id", item_activate_id);
+			item.set_data<GMenu.TreeDirectory> ("dudes-dock-applications-category", category);
 
 			return item;
 		}
 
 		void submenu_item_activate (Gtk.MenuItem item)
 		{
-			var item_activate_id = item.steal_data<ulong?> ("plank-applications-item-activate-id");
+			var item_activate_id = item.steal_data<ulong?> ("dudes-dock-applications-item-activate-id");
 			SignalHandler.disconnect (item, item_activate_id);
 
-			var category = item.steal_data<GMenu.TreeDirectory> ("plank-applications-category");
+			var category = item.steal_data<GMenu.TreeDirectory> ("dudes-dock-applications-category");
 			add_menu_items (item.submenu, category);
 		}
 

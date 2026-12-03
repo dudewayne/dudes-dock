@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2013 Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,9 +17,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace PlankTests
+namespace DudesDockTests
 {
 	public static void register_preferences_tests ()
 	{
@@ -124,25 +124,25 @@ namespace PlankTests
 	void autostart_basics ()
 	{
 		var dir = Path.build_filename (Environment.get_user_config_dir (), "autostart");
-		var filename = Path.build_filename (dir, "plank-test.desktop");
+		var filename = Path.build_filename (dir, "dudes-dock-test.desktop");
 		
 		try {
-			Autostart.set_enabled ("plank-test", "Plank Test", "plank", false);
-			assert (!Autostart.is_enabled ("plank-test"));
+			Autostart.set_enabled ("dudes-dock-test", "Plank Test", "plank", false);
+			assert (!Autostart.is_enabled ("dudes-dock-test"));
 			
-			Autostart.set_enabled ("plank-test", "Plank Test", "plank", true);
-			assert (Autostart.is_enabled ("plank-test"));
+			Autostart.set_enabled ("dudes-dock-test", "Plank Test", "plank", true);
+			assert (Autostart.is_enabled ("dudes-dock-test"));
 			assert (FileUtils.test (filename, FileTest.EXISTS));
 			
 			// Switched off by the desktop's own startup settings
 			FileUtils.set_contents (filename, "[Desktop Entry]\nX-GNOME-Autostart-enabled=false\n");
-			assert (!Autostart.is_enabled ("plank-test"));
+			assert (!Autostart.is_enabled ("dudes-dock-test"));
 			FileUtils.set_contents (filename, "[Desktop Entry]\nHidden=true\n");
-			assert (!Autostart.is_enabled ("plank-test"));
-			FileUtils.set_contents (filename, "[Desktop Entry]\nExec=plank-test\n");
-			assert (Autostart.is_enabled ("plank-test"));
+			assert (!Autostart.is_enabled ("dudes-dock-test"));
+			FileUtils.set_contents (filename, "[Desktop Entry]\nExec=dudes-dock-test\n");
+			assert (Autostart.is_enabled ("dudes-dock-test"));
 			
-			Autostart.set_enabled ("plank-test", "Plank Test", "plank", false);
+			Autostart.set_enabled ("dudes-dock-test", "Plank Test", "plank", false);
 			assert (!FileUtils.test (filename, FileTest.EXISTS));
 		} catch (Error e) {
 			assert_not_reached ();
@@ -155,7 +155,7 @@ namespace PlankTests
 		public double DoubleSetting { get; set; }
 		public int IntSetting { get; set; }
 		public string StringSetting { get; set; }
-		public Plank.Color ColorSetting  { get; set; }
+		public DudesDock.Color ColorSetting  { get; set; }
 		
 		public TestPreferences (string filename)
 		{
@@ -197,8 +197,8 @@ namespace PlankTests
 
 	void preferences_basics ()
 	{
-		Plank.Color color = { 0.3, 0.6, 0.1, 1.0 };
-		Plank.Color color2 = { 0.5, 0.3, 0.7, 0.9 };
+		DudesDock.Color color = { 0.3, 0.6, 0.1, 1.0 };
+		DudesDock.Color color2 = { 0.5, 0.3, 0.7, 0.9 };
 		
 		var prefs = new TestPreferences ("test_preferences_basics");
 		assert (prefs.BoolSetting == true);

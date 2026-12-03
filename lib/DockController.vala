@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2011 Robert Dyer
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,9 +17,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
-	public const string G_RESOURCE_PATH = "/net/launchpad/plank";
+	public const string G_RESOURCE_PATH = "/io/github/dudewayne/dudesdock";
 	
 	/**
 	 * A controller class for managing a single dock.
@@ -128,7 +128,7 @@ namespace Plank
 		/**
 		 * Initialize this controller.
 		 * Call this when added at least one DockItemProvider otherwise the
-		 * {@link Plank.DefaultApplicationDockItemProvider} will be added by default.
+		 * {@link DudesDock.DefaultApplicationDockItemProvider} will be added by default.
 		 */
 		public void initialize ()
 		{
@@ -154,7 +154,7 @@ namespace Plank
 		
 		/**
 		 * Add the default provider which is an instance of
-		 * {@link Plank.DefaultApplicationDockItemProvider}
+		 * {@link DudesDock.DefaultApplicationDockItemProvider}
 		 */
 		public void add_default_provider ()
 		{

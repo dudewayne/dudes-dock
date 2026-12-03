@@ -2,14 +2,14 @@
 //  Copyright (C) 2011 Robert Dyer
 //  Modified by Dudemeister in 2026 for Dudes Dock.
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -18,7 +18,7 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * An item factory.  Creates {@link DockItem}s based on .dockitem files.
@@ -109,13 +109,13 @@ namespace Plank
 		}
 		
 		/**
-		 * Creates a new {@link PlankDockItem} for the dock itself.
+		 * Creates a new {@link DudesDockItem} for the dock itself.
 		 *
-		 * @return the new {@link PlankDockItem} created
+		 * @return the new {@link DudesDockItem} created
 		 */
 		public virtual DockItem get_item_for_dock ()
 		{
-			return PlankDockItem.get_instance ();
+			return DudesDockItem.get_instance ();
 		}
 		
 		/**
@@ -144,13 +144,10 @@ namespace Plank
 				var keyfile = new KeyFile ();
 				keyfile.load_from_file (file.get_path (), KeyFileFlags.NONE);
 				
-				unowned string group_name = typeof (DockItemPreferences).name ();
-				if (keyfile.has_group (group_name))
+				// also files with the names of older versions
+				var group_name = Preferences.find_group (keyfile, typeof (DockItemPreferences).name ());
+				if (group_name != null)
 					return keyfile.get_string (group_name, "Launcher");
-				
-				// 0.10.1 > 0.10.9/0.11.x
-				if (keyfile.has_group ("PlankItemsDockItemPreferences"))
-					return keyfile.get_string ("PlankItemsDockItemPreferences", "Launcher");
 			} catch (Error e) {
 				warning ("%s (%s)", e.message, file.get_basename ());
 			}

@@ -15,14 +15,14 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-public static void docklet_init (Plank.DockletManager manager)
+public static void docklet_init (DudesDock.DockletManager manager)
 {
-	manager.register_docklet (typeof (Docky.ApplicationsDocklet));
+	manager.register_docklet (typeof (DudesDock.ApplicationsDocklet));
 }
 
-namespace Docky
+namespace DudesDock
 {
-	public class ApplicationsDocklet : Object, Plank.Docklet
+	public class ApplicationsDocklet : Object, DudesDock.Docklet
 	{
 		public unowned string get_id ()
 		{
@@ -41,7 +41,7 @@ namespace Docky
 
 		public unowned string get_icon ()
 		{
-			return "resource:///net/launchpad/plank/img/docklets/applications.svg";
+			return "resource:///io/github/dudewayne/dudesdock/img/docklets/applications.svg";
 		}
 
 		public bool is_supported ()
@@ -49,7 +49,7 @@ namespace Docky
 			return true;
 		}
 
-		public Plank.DockElement make_element (string launcher, GLib.File file)
+		public DudesDock.DockElement make_element (string launcher, GLib.File file)
 		{
 			return new ApplicationsDockItem.with_dockitem_file (file);
 		}

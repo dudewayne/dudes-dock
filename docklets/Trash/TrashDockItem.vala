@@ -2,14 +2,14 @@
 //  Copyright (C) 2011 Robert Dyer
 //  Modified by Dudemeister in 2026 for Dudes Dock.
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -18,9 +18,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace Docky
+namespace DudesDock
 {
 	[DBus (name = "org.gnome.Nautilus.FileOperations")]
 	interface NautilusFileOperations : Object {
@@ -88,7 +88,7 @@ namespace Docky
 			else
 				Text = ngettext ("%u item in Trash", "%u items in Trash", item_count).printf (item_count);
 			
-			Icon = Plank.DockletIcon.get_uri (item_count == 0U ? "trash-empty" : "trash-full");
+			Icon = DudesDock.DockletIcon.get_uri (item_count == 0U ? "trash-empty" : "trash-full");
 		}
 		
 		uint32 get_trash_item_count ()

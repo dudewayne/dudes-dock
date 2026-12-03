@@ -1,9 +1,15 @@
 Dudes Dock
 ===========
 
-Dudes Dock (called Dudes Plank up to version 1.1.0) is a fork of Plank
-(https://launchpad.net/plank) with its own version numbers, starting at 1.0.0.
-It is renamed so it can be installed side by side with the original Plank:
+Dudes Dock is a simple dock for your desktop: it keeps your favourite
+applications at hand, shows the running ones with previews of their windows,
+remembers the icon size and zoom for each monitor, and offers docklets such as a
+clock, a CPU monitor, a battery meter, a clipboard history and the trash.
+
+It started as a fork of Plank (https://launchpad.net/plank) and is now an
+independent project with its own version numbers, starting at 1.0.0 (it was
+called Dudes Plank up to version 1.1.0). It can be installed side by side with
+Plank:
 
   binary ............ dudes-dock
   app / D-Bus ID .... io.github.dudewayne.dudesdock
@@ -12,9 +18,6 @@ It is renamed so it can be installed side by side with the original Plank:
   config ............ ~/.config/dudes-dock
   themes ............ ~/.local/share/dudes-dock/themes
   docklets .......... $prefix/lib/dudes-dock/docklets
-
-The Vala namespace is still "Plank" so upstream changes merge cleanly.
-Pull upstream changes with:  git fetch upstream && git merge upstream/master
 
 Building: use ./build.sh (libtool breaks on the space in the folder name, so
 the script builds through a symlink). "./build.sh run" runs it without
@@ -28,12 +31,6 @@ and window previews. GitHub runs both on every push, see .github/workflows/check
 
 ------------------------------------------------------------------------------
 
-What Is Plank?
-
-Plank is meant to be the simplest dock on the planet. The goal is to provide
-just what a dock needs and absolutely nothing more. It is, however, a library
-which can be extended to create other dock programs with more advanced features.
-
 Developer
 
 Dudes Dock is developed by Dudemeister.
@@ -44,7 +41,7 @@ Original Project
 
 Plank was created by Robert Dyer, Rico Tzschichholz, Daniel Foré, Michal Hruby
 and others: https://launchpad.net/plank
-See the AUTHORS and COPYRIGHT files. Please don't report bugs of this fork there.
+See the AUTHORS and COPYRIGHT files. Please don't report bugs of Dudes Dock there.
 
 
 Need more information about Vala?

@@ -1,5 +1,5 @@
 <schemalist>
-	<enum id="PlankHideType">
+	<enum id="DudesDockHideType">
 		<value nick="none" value="0"/>
 		<value nick="intelligent" value="1"/>
 		<value nick="auto" value="2"/>
@@ -61,7 +61,7 @@
 		<key name="dock-items" type="as">
 			<default>[]</default>
 			<summary>Dockitem-files Array</summary>
-			<description>Array of dockitem-files for this particular dock. This list is automatically updated and managed by Plank. DO NOT MODIFY.</description>
+			<description>Array of dockitem-files for this particular dock. This list is automatically updated and managed by DudesDock. DO NOT MODIFY.</description>
 		</key>
 		<key name="hide-delay" type="i">
 			<range min="0"/>
@@ -69,7 +69,7 @@
 			<summary>Dock hide delay</summary>
 			<description>Length of the delay before hiding the dock, in milliseconds.</description>
 		</key>
-		<key name="hide-mode" enum='PlankHideType'>
+		<key name="hide-mode" enum='DudesDockHideType'>
 			<default>'intelligent'</default>
 			<summary>Hidemode of the dock</summary>
 			<description>Possible values are "none", "intelligent", "auto", "dodge-maximized", "window-dodge", and "dodge-active".</description>
@@ -119,11 +119,11 @@
 		<key name="show-dock-item" type="b">
 			<default>false</default>
 			<summary>Show the item for the dock itself</summary>
-			<description>If true, show the Plank dock item.</description>
+			<description>If true, show the Dudes Dock item.</description>
 		</key>
 		<key name="theme" type="s">
 			<default>'DudesStyle'</default>
-			<summary>The name of the dock theme for Plank to use</summary>
+			<summary>The name of the dock theme to use</summary>
 			<description>Built-in values include "DudesStyle", "Default", "Matte", "Transparent", and "Gtk+".</description>
 		</key>
 		<key name="tooltips-enabled" type="b">

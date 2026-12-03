@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,7 +17,7 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-namespace Plank
+namespace DudesDock
 {
 	/**
 	 * Handles all of the drag'n'drop events for a dock.
@@ -554,7 +554,7 @@ namespace Plank
 		void enable_drag_to (DockWindow window)
 		{
 			Gtk.TargetEntry te1 = { "text/uri-list", 0, 0 };
-			Gtk.TargetEntry te2 = { "text/plank-uri-list", 0, 0 };
+			Gtk.TargetEntry te2 = { "text/dudes-dock-uri-list", 0, 0 };
 			Gtk.drag_dest_set (window, 0, {te1, te2}, Gdk.DragAction.COPY);
 		}
 		
@@ -566,7 +566,7 @@ namespace Plank
 		void enable_drag_from (DockWindow window)
 		{
 			// we dont really want to offer the drag to anything, merely pretend to, so we set a mimetype nothing takes
-			Gtk.TargetEntry te = { "text/plank-uri-list", Gtk.TargetFlags.SAME_APP, 0};
+			Gtk.TargetEntry te = { "text/dudes-dock-uri-list", Gtk.TargetFlags.SAME_APP, 0};
 			Gtk.drag_source_set (window, Gdk.ModifierType.BUTTON1_MASK, { te }, Gdk.DragAction.PRIVATE);
 		}
 		

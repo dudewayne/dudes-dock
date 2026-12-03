@@ -1,14 +1,14 @@
 //
 //  Copyright (C) 2018 Faissal Bensefia
 //
-//  This file is part of Plank.
+//  This file is part of Dudes Dock.
 //
-//  Plank is free software: you can redistribute it and/or modify
+//  Dudes Dock is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
 //  the Free Software Foundation, either version 3 of the License, or
 //  (at your option) any later version.
 //
-//  Plank is distributed in the hope that it will be useful,
+//  Dudes Dock is distributed in the hope that it will be useful,
 //  but WITHOUT ANY WARRANTY; without even the implied warranty of
 //  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //  GNU General Public License for more details.
@@ -17,9 +17,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-using Plank;
+using DudesDock;
 
-namespace Docky
+namespace DudesDock
 {
 	public class BatteryDockItem : DockletItem
 	{
@@ -49,7 +49,7 @@ namespace Docky
 
 		construct
 		{
-			Icon = Plank.DockletIcon.get_uri ("battery");
+			Icon = DudesDock.DockletIcon.get_uri ("battery");
 			Text = _("No battery");
 			update ();
 
@@ -121,15 +121,15 @@ namespace Docky
 		{
 			unowned Cairo.Context cr = surface.Context;
 			
-			Plank.DockletIcon.paint_tile (surface, "tile-teal");
-			Plank.DockletIcon.begin (surface);
+			DudesDock.DockletIcon.paint_tile (surface, "tile-teal");
+			DudesDock.DockletIcon.begin (surface);
 			
-			Plank.DockletIcon.rounded_rectangle (cr, 54, 19, 20, 10, 3);
-			Plank.DockletIcon.rounded_rectangle (cr, 39, 27, 50, 74, 11);
-			Plank.DockletIcon.fill_symbol (cr, "#033530");
+			DudesDock.DockletIcon.rounded_rectangle (cr, 54, 19, 20, 10, 3);
+			DudesDock.DockletIcon.rounded_rectangle (cr, 39, 27, 50, 74, 11);
+			DudesDock.DockletIcon.fill_symbol (cr, "#033530");
 			
-			Plank.DockletIcon.rounded_rectangle (cr, 46, 34, 36, 60, 6);
-			Plank.DockletIcon.set_source_hex (cr, "#054d45", 0.85);
+			DudesDock.DockletIcon.rounded_rectangle (cr, 46, 34, 36, 60, 6);
+			DudesDock.DockletIcon.set_source_hex (cr, "#054d45", 0.85);
 			cr.fill ();
 			
 			if (!present) {
@@ -138,7 +138,7 @@ namespace Docky
 				cr.set_line_width (7);
 				cr.move_to (50, 88);
 				cr.line_to (78, 40);
-				Plank.DockletIcon.set_source_hex (cr, "#ff7a6b");
+				DudesDock.DockletIcon.set_source_hex (cr, "#ff7a6b");
 				cr.stroke ();
 				cr.restore ();
 				return;
@@ -153,8 +153,8 @@ namespace Docky
 				color = "#7ff0dc";
 			
 			var height = double.max (6.0, 60.0 * capacity / 100.0);
-			Plank.DockletIcon.rounded_rectangle (cr, 46, 94 - height, 36, height, 6);
-			Plank.DockletIcon.set_source_hex (cr, color);
+			DudesDock.DockletIcon.rounded_rectangle (cr, 46, 94 - height, 36, height, 6);
+			DudesDock.DockletIcon.set_source_hex (cr, color);
 			cr.fill ();
 			
 			if (charging) {
@@ -165,7 +165,7 @@ namespace Docky
 				cr.line_to (75, 60);
 				cr.line_to (65, 60);
 				cr.close_path ();
-				Plank.DockletIcon.fill_symbol (cr, "#033530");
+				DudesDock.DockletIcon.fill_symbol (cr, "#033530");
 			}
 			
 			cr.restore ();
