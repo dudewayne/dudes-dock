@@ -6,7 +6,7 @@ set -e
 
 # No spaces in the path, see build.sh
 TOP="$(cd "$(dirname "$0")/.." && pwd)"
-LINK="${XDG_CACHE_HOME:-$HOME/.cache}/dudes-plank-src"
+LINK="${XDG_CACHE_HOME:-$HOME/.cache}/dudes-dock-src"
 [ "$(readlink -f "$LINK")" = "$TOP" ] && TOP="$LINK"
 cd "$TOP"
 

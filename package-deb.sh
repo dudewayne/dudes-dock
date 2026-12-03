@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds an installable .deb of a committed version of Dudes Plank.
+# Builds an installable .deb of a committed version of Dudes Dock.
 #
 #   ./package-deb.sh [git-ref]     default: HEAD, result in ./dist
 #
@@ -28,36 +28,39 @@ VERSION="$(sed -n 's/^PACKAGE_VERSION = //p' Makefile)"
 cd "$WORK/root"
 LIB="usr/lib/$MULTIARCH"
 # Runtime package only: no headers, vapi, pkg-config and libtool files
-rm -rf usr/include usr/share/vala "$LIB/pkgconfig" "$LIB/libdudesplank.so"
+rm -rf usr/include usr/share/vala "$LIB/pkgconfig" "$LIB/libdudesdock.so"
 find . -name '*.la' -delete
 rm -f usr/share/glib-2.0/schemas/gschemas.compiled usr/share/icons/hicolor/icon-theme.cache
 find usr -type f \( -name '*.so*' -o -path 'usr/bin/*' \) -exec strip --strip-unneeded {} +
-install -Dm644 "$WORK/src/COPYRIGHT" usr/share/doc/dudes-plank/copyright
-install -m644 "$WORK/src/AUTHORS" "$WORK/src/NEWS" usr/share/doc/dudes-plank/
-printf '\nLicense: GPL-3+, some files LGPL-2.1+\nOn Debian systems see /usr/share/common-licenses/GPL-3 and LGPL-2.1\n' >> usr/share/doc/dudes-plank/copyright
+install -Dm644 "$WORK/src/COPYRIGHT" usr/share/doc/dudes-dock/copyright
+install -m644 "$WORK/src/AUTHORS" "$WORK/src/NEWS" usr/share/doc/dudes-dock/
+printf '\nLicense: GPL-3+, some files LGPL-2.1+\nOn Debian systems see /usr/share/common-licenses/GPL-3 and LGPL-2.1\n' >> usr/share/doc/dudes-dock/copyright
 
 cd "$WORK/shlibs"
-printf 'Source: dudes-plank\n\nPackage: dudes-plank\nArchitecture: any\n' > debian/control
+printf 'Source: dudes-dock\n\nPackage: dudes-dock\nArchitecture: any\n' > debian/control
 DEPS="$(dpkg-shlibdeps -O --ignore-missing-info -l"$WORK/root/$LIB" \
-	"$WORK/root/usr/bin/dudes-plank" "$WORK/root/$LIB"/libdudesplank.so.*.*.* \
-	"$WORK/root/$LIB"/dudes-plank/docklets/*.so | sed -n 's/^shlibs:Depends=//p')"
+	"$WORK/root/usr/bin/dudes-dock" "$WORK/root/$LIB"/libdudesdock.so.*.*.* \
+	"$WORK/root/$LIB"/dudes-dock/docklets/*.so | sed -n 's/^shlibs:Depends=//p')"
 
 cd "$WORK/root"
 cat > DEBIAN/control <<CONTROL
-Package: dudes-plank
+Package: dudes-dock
 Version: $VERSION
 Architecture: $ARCH
 Maintainer: Dudemeister <https://github.com/dudewayne/dudes-dock>
 Installed-Size: $(du -sk usr | cut -f1)
 Depends: $DEPS, bamfdaemon, dconf-gsettings-backend | gsettings-backend
+Replaces: dudes-plank
+Breaks: dudes-plank
 Section: x11
 Priority: optional
-Homepage: https://github.com/dudewayne/dudes-plank
+Homepage: https://github.com/dudewayne/dudes-dock
 Description: Dock for the Linux desktop
- Dudes Plank is a simple dock with docklets and themes. It is a fork of Plank
+ Dudes Dock is a simple dock with docklets and themes. It is a fork of Plank
  by Robert Dyer, Rico Tzschichholz and others and can be installed next to it.
+ It replaces Dudes Plank, its old name, and takes over its settings.
 CONTROL
 echo "activate-noawait ldconfig" > DEBIAN/triggers
 find usr -type f -printf '%P\0' | sed -z 's|^|usr/|' | sort -z | xargs -0 md5sum > DEBIAN/md5sums
 chmod -R u=rwX,go=rX .
-dpkg-deb --root-owner-group --build . "$SRC/dist/dudes-plank_${VERSION}_${ARCH}.deb"
+dpkg-deb --root-owner-group --build . "$SRC/dist/dudes-dock_${VERSION}_${ARCH}.deb"

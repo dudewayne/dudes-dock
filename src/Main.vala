@@ -2,7 +2,7 @@
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -56,17 +56,17 @@ namespace Plank
 				build_version : Build.VERSION,
 				build_version_info : Build.VERSION_INFO,
 			
-				program_name : "Dudes Plank",
-				exec_name : "dudes-plank",
+				program_name : "Dudes Dock",
+				exec_name : "dudes-dock",
 			
 				app_copyright : "2026 Dudemeister\nBased on Plank, Copyright © 2011-2023 Plank Developers",
-				app_dbus : "io.github.dudewayne.dudesplank",
-				app_icon : "dudes-plank",
-				app_launcher : "dudes-plank.desktop",
+				app_dbus : "io.github.dudewayne.dudesdock",
+				app_icon : "dudes-dock",
+				app_launcher : "dudes-dock.desktop",
 			
-				main_url : "https://github.com/dudewayne/dudes-plank",
-				help_url : "https://github.com/dudewayne/dudes-plank/issues",
-				translate_url : "https://github.com/dudewayne/dudes-plank",
+				main_url : "https://github.com/dudewayne/dudes-dock",
+				help_url : "https://github.com/dudewayne/dudes-dock/issues",
+				translate_url : "https://github.com/dudewayne/dudes-dock",
 			
 				about_authors : authors,
 				about_artists : artists,

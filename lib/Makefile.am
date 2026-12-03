@@ -19,26 +19,26 @@ AM_VALAFLAGS = \
 	$(NULL)
 
 BUILT_SOURCES = \
-	dudesplank.h \
+	dudesdock.h \
 	plank-resources.c \
 	$(NULL)
 
-libdudesplankincludedir = $(includedir)/dudesplank
-nodist_libdudesplankinclude_HEADERS = dudesplank.h
+libdudesdockincludedir = $(includedir)/dudesdock
+nodist_libdudesdockinclude_HEADERS = dudesdock.h
 
 vapidir = $(datadir)/vala/vapi
 nodist_vapi_DATA = \
-	dudesplank.vapi \
-	dudesplank.deps \
+	dudesdock.vapi \
+	dudesdock.deps \
 	$(NULL)
 
 pkgconfigdir = $(libdir)/pkgconfig
-nodist_pkgconfig_DATA = dudesplank.pc
+nodist_pkgconfig_DATA = dudesdock.pc
 
 
-lib_LTLIBRARIES = libdudesplank.la
+lib_LTLIBRARIES = libdudesdock.la
 
-libdudesplank_la_LDFLAGS = \
+libdudesdock_la_LDFLAGS = \
 	$(AM_LDLAGS) \
 	-no-undefined \
 	-version-info "$(LT_CURRENT)":"$(LT_REVISION)":"$(LT_AGE)" \
@@ -46,24 +46,25 @@ libdudesplank_la_LDFLAGS = \
 	-export-symbols-regex '^plank_.*' \
 	$(NULL)
 
-libdudesplank_la_VALAFLAGS = \
+libdudesdock_la_VALAFLAGS = \
 	$(builddir)/plank-internal.vapi \
 	$(NULL)
 
-libdudesplank_la_LIBADD = \
+libdudesdock_la_LIBADD = \
 	$(PLANK_CORE_LIBS) \
 	$(COVERAGE_LDFLAGS) \
 	$(LIBM) \
 	$(builddir)/libplank-internal.la \
 	$(NULL)
 
-libdudesplank_la_VALASOURCES = \
+libdudesdock_la_VALASOURCES = \
 	DBusManager.vala \
 	DockController.vala \
 	DockPreferences.vala \
 	DockRenderer.vala \
 	DragManager.vala \
 	HideManager.vala \
+	MonitorSettings.vala \
 	PositionManager.vala \
 	DBus/Client.vala \
 	DBus/Interfaces.vala \
@@ -99,6 +100,7 @@ libdudesplank_la_VALASOURCES = \
 	Services/Environment.vala \
 	Services/EnvironmentSettings.vala \
 	Services/Logger.vala \
+	Services/Migration.vala \
 	Services/Paths.vala \
 	Services/Preferences.vala \
 	Services/Settings.vala \
@@ -114,29 +116,29 @@ libdudesplank_la_VALASOURCES = \
 	Widgets/TitledSeparatorMenuItem.vala \
 	$(NULL)
 
-libdudesplank_la_BUILT_VALASOURCES = \
+libdudesdock_la_BUILT_VALASOURCES = \
 	Version.vala \
 	$(NULL)
 
-nodist_libdudesplank_la_SOURCES = \
+nodist_libdudesdock_la_SOURCES = \
 	$(BUILT_SOURCES) \
-	$(libdudesplank_la_BUILT_VALASOURCES:.vala=.c) \
-	$(libdudesplank_la_VALASOURCES:.vala=.c) \
+	$(libdudesdock_la_BUILT_VALASOURCES:.vala=.c) \
+	$(libdudesdock_la_VALASOURCES:.vala=.c) \
 	$(NULL)
 
 plank-resources.c: $(top_srcdir)/data/plank.gresource.xml Makefile $(shell $(GLIB_COMPILE_RESOURCES) --generate-dependencies --sourcedir $(top_srcdir)/data $(top_srcdir)/data/plank.gresource.xml)
 	$(AM_V_GEN) XMLLINT=$(XMLLINT) $(GLIB_COMPILE_RESOURCES) --target $@ --sourcedir $(top_srcdir)/data --generate --c-name plank $<
 
-dudesplank.h dudesplank.vapi: libdudesplank_la_vala.stamp
-$(libdudesplank_la_VALASOURCES:.vala=.c): libdudesplank_la_vala.stamp
+dudesdock.h dudesdock.vapi: libdudesdock_la_vala.stamp
+$(libdudesdock_la_VALASOURCES:.vala=.c): libdudesdock_la_vala.stamp
 
-libdudesplank_la_vala.stamp build-abi: libplank_internal_la_vala.stamp $(libdudesplank_la_VALASOURCES) $(libdudesplank_la_BUILT_VALASOURCES) Makefile
+libdudesdock_la_vala.stamp build-abi: libplank_internal_la_vala.stamp $(libdudesdock_la_VALASOURCES) $(libdudesdock_la_BUILT_VALASOURCES) Makefile
 	$(AM_V_VALA)$(VALAC) \
-		$(AM_VALAFLAGS) $(libdudesplank_la_VALAFLAGS) \
-		-H dudesplank.h \
-		--library dudesplank \
+		$(AM_VALAFLAGS) $(libdudesdock_la_VALAFLAGS) \
+		-H dudesdock.h \
+		--library dudesdock \
 		--symbols build-abi \
-		--vapi dudesplank.vapi \
+		--vapi dudesdock.vapi \
 		--gresources $(top_srcdir)/data/plank.gresource.xml \
 		$(filter %.vala %.c,$^)
 	$(AM_V_at)touch $@
@@ -197,26 +199,26 @@ libplank_internal_la_vala.stamp: $(libplank_internal_la_VALASOURCES) Makefile
 TESTS = abicheck.sh
 
 CLEANFILES = \
-	libdudesplank_la_vala.stamp \
+	libdudesdock_la_vala.stamp \
 	libplank_internal_la_vala.stamp \
-	$(nodist_libdudesplank_la_SOURCES) \
+	$(nodist_libdudesdock_la_SOURCES) \
 	$(nodist_libplank_internal_la_SOURCES) \
 	build-abi \
-	dudesplank.pc \
-	dudesplank.vapi \
-	dudesplank.h \
+	dudesdock.pc \
+	dudesdock.vapi \
+	dudesdock.h \
 	plank-internal.vapi \
 	plank-internal.h \
 	Version.vala \
 	$(NULL)
 
 EXTRA_DIST = \
-	$(libdudesplank_la_VALASOURCES) \
+	$(libdudesdock_la_VALASOURCES) \
 	$(libplank_internal_la_VALASOURCES) \
 	abicheck.sh \
 	libplank.symbols \
-	dudesplank.deps \
-	dudesplank.pc.in \
+	dudesdock.deps \
+	dudesdock.pc.in \
 	Version.vala.in \
 	$(NULL)
 

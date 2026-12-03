@@ -32,6 +32,93 @@ namespace PlankTests
 		Test.add_func ("/Services/Preferences/signals5", preferences_signals5);
 		Test.add_func ("/Services/Preferences/subclass", preferences_subclass);
 		Test.add_func ("/Services/Autostart/basics", autostart_basics);
+		Test.add_func ("/Services/Migration/dudes_plank", migration_dudes_plank);
+		Test.add_func ("/Services/MonitorSettings/basics", monitor_settings_basics);
+	}
+	
+	void monitor_settings_basics ()
+	{
+		var prefs = new DockPreferences ("monitor-settings-test");
+		var monitors = new MonitorSettings (prefs);
+		prefs.IconSize = 48;
+		prefs.ZoomEnabled = false;
+		
+		// switched off: nothing is remembered or changed
+		monitors.monitor_changed ("eDP-1");
+		prefs.IconSize = 40;
+		monitors.monitor_changed ("HDMI-1");
+		assert (prefs.IconSize == 40);
+		assert (prefs.settings.get_value ("monitor-settings").n_children () == 0);
+		
+		// switched on: the current values belong to the current monitor
+		prefs.PerMonitorSettings = true;
+		prefs.IconSize = 64;
+		prefs.ZoomEnabled = true;
+		prefs.ZoomPercent = 120;
+		
+		// a new monitor starts with the current values, and keeps its own changes
+		monitors.monitor_changed ("eDP-1");
+		assert (prefs.IconSize == 64);
+		prefs.IconSize = 32;
+		prefs.ZoomEnabled = false;
+		
+		monitors.monitor_changed ("HDMI-1");
+		assert (prefs.IconSize == 64);
+		assert (prefs.ZoomEnabled);
+		assert (prefs.ZoomPercent == 120);
+		
+		monitors.monitor_changed ("eDP-1");
+		assert (prefs.IconSize == 32);
+		assert (!prefs.ZoomEnabled);
+		assert (prefs.settings.get_value ("monitor-settings").n_children () == 2);
+		
+		// switched off again: the values stay as they are
+		prefs.PerMonitorSettings = false;
+		monitors.monitor_changed ("HDMI-1");
+		assert (prefs.IconSize == 32);
+		
+		prefs.settings.reset ("monitor-settings");
+	}
+	
+	void migration_dudes_plank ()
+	{
+		var config = Environment.get_user_config_dir ();
+		var old_items = Path.build_filename (config, Migration.OLD_EXEC_NAME, "dock2", "launchers");
+		var new_items = Path.build_filename (config, "migration-test", "dock2", "launchers");
+		
+		try {
+			// what Dudes Plank left behind
+			DirUtils.create_with_parents (old_items, 0700);
+			FileUtils.set_contents (Path.build_filename (old_items, "firefox.dockitem"), "[PlankDockItemPreferences]\nLauncher=file:///usr/share/applications/firefox.desktop\n");
+			var old_main = new GLib.Settings.with_path ("io.github.dudewayne.dudesdock.old-main", "/io/github/dudewayne/dudesplank/");
+			old_main.set_strv ("enabled-docks", { "dock2" });
+			var old_dock = new GLib.Settings.with_path ("io.github.dudewayne.dudesdock.dock.settings", "/io/github/dudewayne/dudesplank/docks/dock2/");
+			old_dock.set_int ("icon-size", 64);
+			old_dock.set_boolean ("window-previews", false);
+			Autostart.set_enabled (Migration.OLD_EXEC_NAME, "Dudes Plank", "dudes-plank", true);
+			
+			assert (Migration.take_over_dudes_plank ("migration-test", "Migration Test", "dudes-dock"));
+			
+			assert (FileUtils.test (Path.build_filename (new_items, "firefox.dockitem"), FileTest.EXISTS));
+			var main = new GLib.Settings ("io.github.dudewayne.dudesdock");
+			assert (main.get_strv ("enabled-docks")[0] == "dock2");
+			var dock = new GLib.Settings.with_path ("io.github.dudewayne.dudesdock.dock.settings", "/io/github/dudewayne/dudesdock/docks/dock2/");
+			assert (dock.get_int ("icon-size") == 64);
+			assert (!dock.get_boolean ("window-previews"));
+			assert (dock.get_user_value ("zoom-enabled") == null);
+			assert (Autostart.is_enabled ("migration-test"));
+			assert (!Autostart.is_enabled (Migration.OLD_EXEC_NAME));
+			
+			// only once: the new configuration exists now
+			old_dock.set_int ("icon-size", 32);
+			assert (!Migration.take_over_dudes_plank ("migration-test", "Migration Test", "dudes-dock"));
+			assert (dock.get_int ("icon-size") == 64);
+			
+			Autostart.set_enabled ("migration-test", "", "", false);
+			main.reset ("enabled-docks");
+		} catch (Error e) {
+			assert_not_reached ();
+		}
 	}
 	
 	void autostart_basics ()

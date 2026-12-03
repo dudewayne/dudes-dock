@@ -1,5 +1,5 @@
 [NAME]
-dudes-plank - A simple dock for your desktop
+dudes-dock - A simple dock for your desktop
 
 [DESCRIPTION]
 Plank is meant to be the simplest dock on the planet. The goal is to provide
@@ -10,10 +10,10 @@ and aims to provide all the core features while Docky extends it to add fancier
 things like Docklets, painters, settings dialogs, etc.
 
 [BUGS]
-Report bugs at https://github.com/dudewayne/dudes-plank/issues
+Report bugs at https://github.com/dudewayne/dudes-dock/issues
 
 [HOMEPAGE or CONTACT]
-For more information, please visit https://github.com/dudewayne/dudes-plank
+For more information, please visit https://github.com/dudewayne/dudes-dock
 
 [AUTHORS]
 Developed by Dudemeister. Based on Plank (https://launchpad.net/plank) by

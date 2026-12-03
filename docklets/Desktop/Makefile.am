@@ -25,7 +25,7 @@ libdocklet_desktop_la_VALAFLAGS = \
 	$(VAPIDIR)/config.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	--vapidir $(top_builddir)/lib \
-	--pkg dudesplank \
+	--pkg dudesdock \
 	$(NULL)
 
 libdocklet_desktop_la_LIBADD = \
@@ -35,7 +35,7 @@ libdocklet_desktop_la_LIBADD = \
 libdocklet_desktop_la_LDFLAGS = \
 	$(DOCKLET_LDFLAGS) \
 	$(PLANK_CORE_LDFLAGS) \
-	$(top_builddir)/lib/libdudesplank.la \
+	$(top_builddir)/lib/libdudesdock.la \
 	$(NULL)
 
 libdocklet_desktop_la_CFLAGS = \
@@ -50,7 +50,7 @@ docky-desktop-resources.c: $(srcdir)/desktop.gresource.xml Makefile $(shell $(GL
 
 $(libdocklet_desktop_la_VALASOURCES:.vala=.c): libdocklet_desktop_la_vala.stamp
 
-libdocklet_desktop_la_vala.stamp: $(libdocklet_desktop_la_VALASOURCES) $(top_builddir)/lib/dudesplank.vapi Makefile
+libdocklet_desktop_la_vala.stamp: $(libdocklet_desktop_la_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi Makefile
 	$(AM_V_VALA)$(VALAC) \
 		$(libdocklet_desktop_la_VALAFLAGS) \
 		-C \

@@ -1,9 +1,13 @@
-Dudes Plank
+Dudes Dock (until 1.1.0: Dudes Plank)
 
 Unreleased
 ===============================================================================
  * Window previews: hovering an application shows its open windows, click one
    to switch to it; can be turned off in the preferences (Behaviour)
+ * Renamed to Dudes Dock (command dudes-dock); settings, dock items and
+   start at login of Dudes Plank are taken over on the first start
+ * Size and zoom per monitor: optionally remember the icon size and zoom for
+   each monitor and switch to them when a monitor is plugged in or out
 
 1.1.0 (2026-12-02)
 ===============================================================================

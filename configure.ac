@@ -1,5 +1,5 @@
-# Version of Dudes Plank (independent of the version of the original Plank).
-# This is the only place to change it, see also NEWS and data/dudes-plank.appdata.xml.in
+# Version of Dudes Dock (independent of the version of the original Plank).
+# This is the only place to change it, see also NEWS and data/dudes-dock.appdata.xml.in
 #
 # If not 1, mark this as development version and enable debug code
 m4_define([plank_released], [1])
@@ -29,9 +29,9 @@ m4_define([plank_version], [plank_full_version])
 m4_define([plank_major_minor_version], plank_major_version.plank_minor_version)
 m4_define([plank_module_version], plank_lt_current)
 
-AC_INIT([dudes-plank], plank_version,
-        [https://github.com/dudewayne/dudes-plank/issues], [dudes-plank],
-        [https://github.com/dudewayne/dudes-plank])
+AC_INIT([dudes-dock], plank_version,
+        [https://github.com/dudewayne/dudes-dock/issues], [dudes-dock],
+        [https://github.com/dudewayne/dudes-dock])
 AC_DEFINE(RELEASE_NAME, "", Codename of this release)
 AC_DEFINE(VERSION_INFO, m4_if(plank_released, [1], "Release", "Development"), Version info for package)
 AC_DEFINE(VERSION_MAJOR, [plank_major_version], Major version of this package)
@@ -352,7 +352,7 @@ data/apport/Makefile
 data/icons/Makefile
 data/themes/Makefile
 lib/Makefile
-lib/dudesplank.pc
+lib/dudesdock.pc
 lib/Version.vala
 src/Makefile
 docklets/Makefile

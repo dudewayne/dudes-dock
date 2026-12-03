@@ -2,7 +2,7 @@
 //  Copyright (C) 2015 Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -57,13 +57,13 @@ namespace PlankTests
 				exec_name : "test",
 				
 				app_copyright : "2015",
-				app_dbus : "io.github.dudewayne.dudesplank.test",
+				app_dbus : "io.github.dudewayne.dudesdock.test",
 				app_icon : "test",
 				app_launcher : "test.desktop",
 				
-				main_url : "https://github.com/dudewayne/dudes-plank",
-				help_url : "https://github.com/dudewayne/dudes-plank",
-				translate_url : "https://github.com/dudewayne/dudes-plank",
+				main_url : "https://github.com/dudewayne/dudes-dock",
+				help_url : "https://github.com/dudewayne/dudes-dock",
+				translate_url : "https://github.com/dudewayne/dudes-dock",
 				
 				about_authors : authors,
 				about_documenters : documenters,

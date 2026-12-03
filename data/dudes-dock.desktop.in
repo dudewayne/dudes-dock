@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=Dudes Plank
+Name=Dudes Dock
 GenericName=Dock
 Comment=A simple dock for your desktop
 Categories=Utility;
 Type=Application
-Exec=dudes-plank
-Icon=dudes-plank
+Exec=dudes-dock
+Icon=dudes-dock
 Terminal=false
 NoDisplay=false

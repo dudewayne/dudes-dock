@@ -2,9 +2,9 @@
 <!-- Copyright 2016 Rico Tzschichholz -->
 <!-- Copyright 2026 Dudemeister -->
 <component type="desktop">
-  <id>dudes-plank.desktop</id>
+  <id>dudes-dock.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <name>Dudes Plank</name>
+  <name>Dudes Dock</name>
   <summary>A simple dock for your desktop</summary>
   <description>
     <p>
@@ -17,7 +17,7 @@
       core features while Docky extends it to add fancier things like Docklets, painters, settings dialogs, etc.
     </p>
     <p>
-      Dudes Plank is a fork of Plank by Robert Dyer, Rico Tzschichholz and others.
+      Dudes Dock is a fork of Plank by Robert Dyer, Rico Tzschichholz and others.
     </p>
   </description>
   <keywords>
@@ -26,11 +26,11 @@
     <keyword>panel</keyword>
     <keyword>start</keyword>
   </keywords>
-  <url type="homepage">https://github.com/dudewayne/dudes-plank</url>
-  <url type="bugtracker">https://github.com/dudewayne/dudes-plank/issues</url>
+  <url type="homepage">https://github.com/dudewayne/dudes-dock</url>
+  <url type="bugtracker">https://github.com/dudewayne/dudes-dock/issues</url>
   <provides>
-    <library>libdudesplank.so.1</library>
-    <binary>dudes-plank</binary>
+    <library>libdudesdock.so.1</library>
+    <binary>dudes-dock</binary>
   </provides>
   <releases>
     <release version="1.1.0" date="2026-12-02"/>

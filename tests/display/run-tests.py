@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2026 Dudemeister
 #
-#  This file is part of Dudes Plank and licensed under the GPL version 3 or
+#  This file is part of Dudes Dock and licensed under the GPL version 3 or
 #  (at your option) any later version, see COPYING.
 #
 """Runs the freshly built dock in a nested X server and checks that
@@ -14,12 +14,12 @@
 Everything is isolated: own X display, D-Bus session and home folder.
 
     tests/display/run-tests.py [-k TEXT]     only run scenarios containing TEXT
-    DUDES_PLANK=/usr/bin/dudes-plank tests/display/run-tests.py     test another binary
+    DUDES_DOCK=/usr/bin/dudes-dock tests/display/run-tests.py     test another binary
 
 Needs Xephyr, muffin, xrandr, dbus-daemon, bamfdaemon, python3-gi and python3-xlib.
 Without a display run it with xvfb-run. The monitor scenarios run Xorg with the dummy
 driver (xserver-xorg-video-dummy) instead of Xephyr, and are skipped without it unless
-DUDES_PLANK_REQUIRE_MONITORS=1 is set.
+DUDES_DOCK_REQUIRE_MONITORS=1 is set.
 """
 import argparse, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
 
@@ -33,7 +33,7 @@ BAMF = next((p for p in ("/usr/lib/%s-linux-gnu/bamf/bamfdaemon" % os.uname().ma
                          "/usr/libexec/bamf/bamfdaemon", "/usr/lib/bamf/bamfdaemon") if os.path.exists(p)), None)
 XORG = "/usr/lib/xorg/Xorg"
 DUMMY_DRIVER = "/usr/lib/xorg/modules/drivers/dummy_drv.so"
-SETTINGS = "io.github.dudewayne.dudesplank.dock.settings:/io/github/dudewayne/dudesplank/docks/dock1/"
+SETTINGS = "io.github.dudewayne.dudesdock.dock.settings:/io/github/dudewayne/dudesdock/docks/dock1/"
 PANEL = 40
 TIMEOUT = 20
 
@@ -85,7 +85,7 @@ class Session:
     def __init__(self, server="xephyr"):
         self.server = server
         self.procs = []
-        self.home = tempfile.mkdtemp(prefix="dudes-plank-test-")
+        self.home = tempfile.mkdtemp(prefix="dudes-dock-test-")
         self.bamf_flag = os.path.join(self.home, "bamf-allowed")
         try:
             self.start()
@@ -114,7 +114,7 @@ class Session:
         self.env.update(HOME=self.home, XDG_RUNTIME_DIR=run, XDG_SESSION_TYPE="x11",
                         XDG_CURRENT_DESKTOP="X-Cinnamon", LANG="C.UTF-8", GSETTINGS_BACKEND="keyfile",
                         GIO_USE_VFS="local", GTK_USE_PORTAL="0", NO_AT_BRIDGE="1")
-        if "DUDES_PLANK" not in os.environ:
+        if "DUDES_DOCK" not in os.environ:
             self.env.update(GSETTINGS_SCHEMA_DIR=TOP + "/data", PLANK_DOCKLET_DIRS=TOP + "/docklets")
 
         # Not -displayfd: it picks :0, which isn't usable on GitHub's machines
@@ -188,11 +188,15 @@ class Session:
     def set(self, key, value):
         subprocess.run(["gsettings", "set", SETTINGS, key, value], env=self.env, check=True)
 
+    def get(self, key):
+        return subprocess.run(["gsettings", "get", SETTINGS, key], env=self.env, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
     def xrandr(self, *args):
         subprocess.run(["xrandr", *args], env=self.env, check=True, stderr=subprocess.DEVNULL)
 
     def start_dock(self):
-        self.dock = self.spawn([os.environ.get("DUDES_PLANK", TOP + "/src/dudes-plank"), "-v"], "dock")
+        self.dock = self.spawn([os.environ.get("DUDES_DOCK", TOP + "/src/dudes-dock"), "-v"], "dock")
 
     def start_panel(self):
         self.spawn([sys.executable, HERE + "/panel.py", str(PANEL)], "panel")
@@ -223,7 +227,7 @@ class Session:
         def search(window):
             for child in window.query_tree().children:
                 try:
-                    if ("dudes-plank" in (child.get_wm_class() or ())
+                    if ("dudes-dock" in (child.get_wm_class() or ())
                             and kind in (self.prop(child, "_NET_WM_WINDOW_TYPE") or [])
                             and child.get_attributes().map_state == X.IsViewable):
                         return child
@@ -272,7 +276,7 @@ class Session:
         found = []
         for child in self.root.query_tree().children:
             try:
-                if ("dudes-plank" in (child.get_wm_class() or ())
+                if ("dudes-dock" in (child.get_wm_class() or ())
                         and kind in (self.prop(child, "_NET_WM_WINDOW_TYPE") or [])
                         and child.get_attributes().map_state == X.IsViewable):
                     g = child.get_geometry()
@@ -389,8 +393,9 @@ def outputs(session):
     return result, text
 
 
-def monitors(session, position, preferred, hide_mode):
-    """Unplug an external monitor and plug it in again, the laptop's monitor stays."""
+def monitors(session, position, preferred, hide_mode, per_monitor=False):
+    """Unplug an external monitor and plug it in again, the laptop's monitor stays.
+    With per_monitor each monitor has its own icon size, which has to follow the dock."""
     found, text = outputs(session)
     if len(found) < 2:
         raise RuntimeError("the dummy driver offers fewer than two outputs:\n" + text)
@@ -430,6 +435,9 @@ def monitors(session, position, preferred, hide_mode):
     session.set("position", position)
     session.set("hide-mode", hide_mode)
     session.set("monitor", preferred)
+    if per_monitor:
+        session.set("per-monitor-settings", "true")
+        session.set("icon-size", "64")
     # When muffin first sees the second monitor it switches it to its default mode
     plug(attempts=3)
     session.start_dock()
@@ -437,6 +445,29 @@ def monitors(session, position, preferred, hide_mode):
     alone = (0, 0, 3840, 2160)
     struts = hide_mode == "none"
     check_position(session, "two monitors", position, both, struts)
+    if per_monitor:
+        thickness = lambda: (session.dock_geometry() or (0, 0, 0, 0))[3 if position in ("top", "bottom") else 2]
+        large = thickness()
+        unplug()
+        check_position(session, "external monitor unplugged", position, alone, struts)
+        check(session, "the internal monitor starts with the same icon size", lambda: session.get("icon-size") == "64",
+              lambda: "icon-size is %s" % session.get("icon-size"))
+        session.set("icon-size", "32")
+        check(session, "smaller icons on the internal monitor", lambda: 0 < thickness() < large,
+              lambda: "dock is %ipx thick, was %ipx" % (thickness(), large))
+        small = thickness()
+        for i in range(2):
+            plug()
+            check_position(session, "external monitor plugged in", position, both, struts)
+            check(session, "icon size of the external monitor is back",
+                  lambda: session.get("icon-size") == "64" and thickness() == large,
+                  lambda: "icon-size is %s, dock is %ipx thick (expected 64 and %ipx)" % (session.get("icon-size"), thickness(), large))
+            unplug()
+            check_position(session, "external monitor unplugged", position, alone, struts)
+            check(session, "icon size of the internal monitor is back",
+                  lambda: session.get("icon-size") == "32" and thickness() == small,
+                  lambda: "icon-size is %s, dock is %ipx thick (expected 32 and %ipx)" % (session.get("icon-size"), thickness(), small))
+        return
     for i in range(2):
         unplug()
         check_position(session, "external monitor unplugged", position, alone, struts)
@@ -518,6 +549,8 @@ SCENARIOS += [("monitors %s/%s/%s" % (p, m, h), monitors, (p, m, h), "xorg")
               for p, m, h in (("bottom", "primary", "intelligent"), ("right", "primary", "intelligent"),
                               ("left", "primary", "intelligent"), ("bottom", "external", "intelligent"),
                               ("bottom", "internal", "intelligent"), ("bottom", "primary", "none"))]
+SCENARIOS += [("monitors bottom/primary/intelligent, size per monitor", monitors,
+               ("bottom", "primary", "intelligent", True), "xorg")]
 
 
 def start_session(server, attempts=3):
@@ -549,7 +582,7 @@ def main():
     if not selected:
         sys.exit("no scenario contains '%s'" % args.k)
     can_run_xorg = os.path.exists(DUMMY_DRIVER) and os.access(XORG, os.X_OK)
-    require_xorg = os.environ.get("DUDES_PLANK_REQUIRE_MONITORS") == "1"
+    require_xorg = os.environ.get("DUDES_DOCK_REQUIRE_MONITORS") == "1"
     skipped = 0
     for name, function, arguments, server in selected:
         print(name, flush=True)

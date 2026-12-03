@@ -2,7 +2,7 @@
 //  Copyright (C) 2015 Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@ namespace PlankExamples
 	{
 		construct
 		{
-			application_id = "io.github.dudewayne.dudesplank.remote-client";
+			application_id = "io.github.dudewayne.dudesdock.remote-client";
 			flags = ApplicationFlags.FLAGS_NONE;
 			
 			Logger.initialize ("remote-client");

@@ -2,7 +2,7 @@
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -262,6 +262,7 @@ namespace Plank
 				return;
 			}
 			
+			Migration.take_over_dudes_plank (exec_name, program_name, app_icon);
 			Paths.initialize (exec_name, build_pkg_data_dir);
 			WindowControl.initialize ();
 			DockletManager.get_default ().load_docklets ();
@@ -335,7 +336,7 @@ namespace Plank
 				return;
 			}
 			
-			var settings = create_settings ("io.github.dudewayne.dudesplank");
+			var settings = create_settings ("io.github.dudewayne.dudesdock");
 			var enabled_docks = settings.get_strv ("enabled-docks");
 			
 			// Allow up to 8 docks

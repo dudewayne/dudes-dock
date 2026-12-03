@@ -184,6 +184,14 @@ msgid "Pin an application when its icon is moved on the dock"
 msgstr "Eine Anwendung anheften, wenn ihr Symbol im Dock verschoben wird"
 
 #: data/ui/preferences.ui
+msgid "Size and Zoom per Monitor:"
+msgstr "Größe und Zoom je Bildschirm:"
+
+#: data/ui/preferences.ui
+msgid "Remember the icon size and zoom for each monitor, and use them again when the dock is on that monitor"
+msgstr "Symbolgröße und Zoom für jeden Bildschirm merken und wieder verwenden, wenn das Dock auf diesem Bildschirm ist"
+
+#: data/ui/preferences.ui
 msgid "Window Previews:"
 msgstr "Fenstervorschau:"
 

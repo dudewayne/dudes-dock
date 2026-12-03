@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2026 Dudemeister
 #
-#  This file is part of Dudes Plank and licensed under the GPL version 3 or
+#  This file is part of Dudes Dock and licensed under the GPL version 3 or
 #  (at your option) any later version, see COPYING.
 #
 """Panel at the bottom which, like a real one, reacts late to screen changes."""

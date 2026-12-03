@@ -1,17 +1,17 @@
-Dudes Plank
+Dudes Dock
 ===========
 
-Dudes Plank is a fork of Plank (https://launchpad.net/plank) with its
-own version numbers, starting at 1.0.0. It is renamed so it can be installed side by side
-with the original Plank:
+Dudes Dock (called Dudes Plank up to version 1.1.0) is a fork of Plank
+(https://launchpad.net/plank) with its own version numbers, starting at 1.0.0.
+It is renamed so it can be installed side by side with the original Plank:
 
-  binary ............ dudes-plank
-  app / D-Bus ID .... io.github.dudewayne.dudesplank
-  GSettings schema .. io.github.dudewayne.dudesplank
-  library ........... libdudesplank (pkg-config / vapi: dudesplank)
-  config ............ ~/.config/dudes-plank
-  themes ............ ~/.local/share/dudes-plank/themes
-  docklets .......... $prefix/lib/dudes-plank/docklets
+  binary ............ dudes-dock
+  app / D-Bus ID .... io.github.dudewayne.dudesdock
+  GSettings schema .. io.github.dudewayne.dudesdock
+  library ........... libdudesdock (pkg-config / vapi: dudesdock)
+  config ............ ~/.config/dudes-dock
+  themes ............ ~/.local/share/dudes-dock/themes
+  docklets .......... $prefix/lib/dudes-dock/docklets
 
 The Vala namespace is still "Plank" so upstream changes merge cleanly.
 Pull upstream changes with:  git fetch upstream && git merge upstream/master
@@ -36,8 +36,8 @@ which can be extended to create other dock programs with more advanced features.
 
 Developer
 
-Dudes Plank is developed by Dudemeister.
-Report bugs here: https://github.com/dudewayne/dudes-plank/issues
+Dudes Dock is developed by Dudemeister.
+Report bugs here: https://github.com/dudewayne/dudes-dock/issues
 
 
 Original Project

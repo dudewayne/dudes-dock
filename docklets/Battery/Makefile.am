@@ -24,7 +24,7 @@ libdocklet_battery_la_VALAFLAGS = \
 	$(VAPIDIR)/config.vapi \
 	--vapidir $(top_srcdir)/vapi \
 	--vapidir $(top_builddir)/lib \
-	--pkg dudesplank \
+	--pkg dudesdock \
 	$(NULL)
 
 libdocklet_battery_la_LIBADD = \
@@ -34,7 +34,7 @@ libdocklet_battery_la_LIBADD = \
 libdocklet_battery_la_LDFLAGS = \
 	$(DOCKLET_LDFLAGS) \
 	$(PLANK_CORE_LDFLAGS) \
-	$(top_builddir)/lib/libdudesplank.la \
+	$(top_builddir)/lib/libdudesdock.la \
 	$(NULL)
 
 libdocklet_battery_la_CFLAGS = \
@@ -45,7 +45,7 @@ libdocklet_battery_la_CFLAGS = \
 
 $(libdocklet_battery_la_VALASOURCES:.vala=.c): libdocklet_battery_la_vala.stamp
 
-libdocklet_battery_la_vala.stamp: $(libdocklet_battery_la_VALASOURCES) $(top_builddir)/lib/dudesplank.vapi Makefile
+libdocklet_battery_la_vala.stamp: $(libdocklet_battery_la_VALASOURCES) $(top_builddir)/lib/dudesdock.vapi Makefile
 	$(AM_V_VALA)$(VALAC) \
 		$(libdocklet_battery_la_VALAFLAGS) \
 		-C \

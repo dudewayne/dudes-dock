@@ -23,8 +23,8 @@
 	</enum>
 
 
-	<schema id="io.github.dudewayne.dudesplank" path="/io/github/dudewayne/dudesplank/" gettext-domain="@GETTEXT_PACKAGE@">
-		<child name="docks" schema="io.github.dudewayne.dudesplank.dock.settings"/>
+	<schema id="io.github.dudewayne.dudesdock" path="/io/github/dudewayne/dudesdock/" gettext-domain="@GETTEXT_PACKAGE@">
+		<child name="docks" schema="io.github.dudewayne.dudesdock.dock.settings"/>
 
 		<key name="enabled-docks" type="as">
 			<default>['dock1']</default>
@@ -33,7 +33,16 @@
 		</key>
 	</schema>
 
-	<schema id="io.github.dudewayne.dudesplank.dock.settings" gettext-domain="@GETTEXT_PACKAGE@">
+	<!-- Only used to read the settings Dudes Plank (the old name) left at its old path -->
+	<schema id="io.github.dudewayne.dudesdock.old-main" gettext-domain="@GETTEXT_PACKAGE@">
+		<key name="enabled-docks" type="as">
+			<default>['dock1']</default>
+			<summary>Array of names of active/enabled docks</summary>
+			<description>Contains the names of docks which are created and loaded on start up</description>
+		</key>
+	</schema>
+
+	<schema id="io.github.dudewayne.dudesdock.dock.settings" gettext-domain="@GETTEXT_PACKAGE@">
 		<key name="alignment" enum='GtkAlignType'>
 			<default>'center'</default>
 			<summary>The alignment for the dock along the monitor's edge</summary>
@@ -121,6 +130,16 @@
 			<default>true</default>
 			<summary>Show tooltips when items are hovered</summary>
 			<description>If true, tooltips will be shown when dock items are hovered with the cursor.</description>
+		</key>
+		<key name="per-monitor-settings" type="b">
+			<default>false</default>
+			<summary>Remember the icon size and zoom for each monitor</summary>
+			<description>If true, the icon size and zoom are remembered for each monitor and used again when the dock is shown on that monitor.</description>
+		</key>
+		<key name="monitor-settings" type="a{s(ibi)}">
+			<default>{}</default>
+			<summary>Icon size and zoom for each monitor</summary>
+			<description>Maps the plug-name of a monitor to its icon size, whether zoom is enabled and the zoom percentage. Only used if per-monitor-settings is true.</description>
 		</key>
 		<key name="window-previews" type="b">
 			<default>true</default>

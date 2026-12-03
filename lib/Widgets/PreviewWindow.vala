@@ -1,5 +1,5 @@
 //
-//  Copyright (C) 2026 Dudes Plank Developers
+//  Copyright (C) 2026 Dudes Dock Developers
 //
 //  This file is part of Plank.
 //

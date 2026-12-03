@@ -2,7 +2,7 @@
 //  Copyright (C) 2011 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -37,7 +37,7 @@ namespace Plank
 		
 		PlankDockItem ()
 		{
-			GLib.Object (Prefs: new DockItemPreferences (), Text: "Dudes Plank", Icon: "dudes-plank");
+			GLib.Object (Prefs: new DockItemPreferences (), Text: "Dudes Dock", Icon: "dudes-dock");
 		}
 		
 		construct

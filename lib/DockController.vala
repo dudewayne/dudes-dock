@@ -37,6 +37,7 @@ namespace Plank
 		public DragManager drag_manager { get; protected set; }
 		public HideManager hide_manager { get; protected set; }
 		public PositionManager position_manager { get; protected set; }
+		public MonitorSettings monitor_settings { get; protected set; }
 		public DockRenderer renderer { get; protected set; }
 		public DockWindow window { get; protected set; }
 		public HoverWindow hover { get; protected set; }
@@ -97,6 +98,7 @@ namespace Plank
 			
 			dbus_manager = new DBusManager (this);
 			
+			monitor_settings = new MonitorSettings (prefs);
 			position_manager = new PositionManager (this);
 			drag_manager = new DragManager (this);
 			hide_manager = new HideManager (this);

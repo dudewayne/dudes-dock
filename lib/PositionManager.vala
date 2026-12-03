@@ -2,7 +2,7 @@
 //  Copyright (C) 2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -93,6 +93,7 @@ namespace Plank
 			
 			// NOTE don't call update_monitor_geo to avoid a double-call of dockwindow.set_size on startup
 			monitor_geo = get_current_monitor_geo (screen);
+			controller.monitor_settings.monitor_changed (get_current_monitor_plug_name (screen));
 			
 			screen_is_composited = screen.is_composited ();
 		}
@@ -178,6 +179,12 @@ namespace Plank
 			return geo;
 		}
 		
+		string get_current_monitor_plug_name (Gdk.Screen screen)
+		{
+			var monitor = find_monitor_number (screen, controller.prefs.Monitor);
+			return screen.get_monitor_plug_name (monitor) ?? "PLUG_MONITOR_%i".printf (monitor);
+		}
+		
 		void screen_changed (Gdk.Screen screen)
 		{
 			begin_screen_settling ();
@@ -235,6 +242,10 @@ namespace Plank
 		{
 			var old_monitor_geo = monitor_geo;
 			monitor_geo = get_current_monitor_geo (controller.window.get_screen ());
+			
+			// Use the icon size and zoom of the new monitor (if they are remembered),
+			// before the new layout is calculated with them
+			controller.monitor_settings.monitor_changed (get_current_monitor_plug_name (controller.window.get_screen ()));
 			
 			// No need to do anything if nothing has actually changed
 			if (!force

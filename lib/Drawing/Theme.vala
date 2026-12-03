@@ -2,7 +2,7 @@
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -28,7 +28,7 @@ namespace Plank
 		public const string DEFAULT_NAME = "Default";
 		public const string GTK_THEME_NAME = "Gtk+";
 		/**
-		 * The theme Dudes Plank uses unless the user picks another one.
+		 * The theme Dudes Dock uses unless the user picks another one.
 		 */
 		public const string PREFERRED_NAME = "DudesStyle";
 		

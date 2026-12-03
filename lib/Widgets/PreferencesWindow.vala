@@ -1,6 +1,6 @@
 //
 //  Copyright (C) 2014 Rico Tzschichholz
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  This file is part of Plank.
 //
@@ -77,6 +77,8 @@ namespace Plank
 		unowned Gtk.Switch sw_pressure_reveal;
 		[GtkChild]
 		unowned Gtk.Switch sw_zoom_enabled;
+		[GtkChild]
+		unowned Gtk.Switch sw_per_monitor;
 		[GtkChild]
 		unowned Gtk.Switch sw_auto_pinning;
 		[GtkChild]
@@ -193,6 +195,9 @@ namespace Plank
 				break;
 			case "UnhideDelay":
 				adj_unhide_delay.value = prefs.UnhideDelay;
+				break;
+			case "PerMonitorSettings":
+				sw_per_monitor.set_active (prefs.PerMonitorSettings);
 				break;
 			case "ZoomEnabled":
 				sw_zoom_enabled.set_active (prefs.ZoomEnabled);
@@ -322,6 +327,11 @@ namespace Plank
 			prefs.PressureReveal = ((Gtk.Switch) widget).get_active ();
 		}
 		
+		void per_monitor_toggled (GLib.Object widget, ParamSpec param)
+		{
+			prefs.PerMonitorSettings = ((Gtk.Switch) widget).get_active ();
+		}
+		
 		void zoom_enabled_toggled (GLib.Object widget, ParamSpec param)
 		{
 			if (((Gtk.Switch) widget).get_active ()) {
@@ -383,6 +393,7 @@ namespace Plank
 			sw_lock_items.notify["active"].connect (lock_items_toggled);
 			sw_pressure_reveal.notify["active"].connect (pressure_reveal_toggled);
 			sw_zoom_enabled.notify["active"].connect (zoom_enabled_toggled);
+			sw_per_monitor.notify["active"].connect (per_monitor_toggled);
 			sw_auto_pinning.notify["active"].connect (auto_pinning_toggled);
 			sw_tooltips.notify["active"].connect (tooltips_toggled);
 			sw_window_previews.notify["active"].connect (window_previews_toggled);
@@ -411,6 +422,7 @@ namespace Plank
 			sw_lock_items.notify["active"].disconnect (lock_items_toggled);
 			sw_pressure_reveal.notify["active"].disconnect (pressure_reveal_toggled);
 			sw_zoom_enabled.notify["active"].disconnect (zoom_enabled_toggled);
+			sw_per_monitor.notify["active"].disconnect (per_monitor_toggled);
 			sw_auto_pinning.notify["active"].disconnect (auto_pinning_toggled);
 			sw_tooltips.notify["active"].disconnect (tooltips_toggled);
 			sw_window_previews.notify["active"].disconnect (window_previews_toggled);
@@ -463,6 +475,7 @@ namespace Plank
 			sw_lock_items.set_active (prefs.LockItems);
 			sw_pressure_reveal.set_active (prefs.PressureReveal);
 			sw_zoom_enabled.set_active (prefs.ZoomEnabled);
+			sw_per_monitor.set_active (prefs.PerMonitorSettings);
 			sw_auto_pinning.set_active (prefs.AutoPinning);
 			sw_tooltips.set_active (prefs.TooltipsEnabled);
 			sw_window_previews.set_active (prefs.WindowPreviews);

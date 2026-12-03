@@ -1,6 +1,6 @@
 //
 //  Copyright (C) 2011 Robert Dyer
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  This file is part of Plank.
 //

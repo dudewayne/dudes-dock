@@ -11,29 +11,29 @@ endif
 
 EXTRA_DIST = \
 	application-default-icon.svg \
-	dudes-plank.appdata.xml.in \
-	io.github.dudewayne.dudesplank.gschema.xml.in \
-	dudes-plank.desktop.in \
+	dudes-dock.appdata.xml.in \
+	io.github.dudewayne.dudesdock.gschema.xml.in \
+	dudes-dock.desktop.in \
 	plank.gresource.xml \
 	poof.svg \
 	ui/preferences.ui \
 	$(NULL)
 
 CLEANFILES = \
-	dudes-plank.appdata.xml \
-	dudes-plank.desktop \
+	dudes-dock.appdata.xml \
+	dudes-dock.desktop \
 	$(gsettings_SCHEMAS) \
 	gschemas.compiled \
-	io.github.dudewayne.dudesplank.gschema.valid \
+	io.github.dudewayne.dudesdock.gschema.valid \
 	$(NULL)
 
 applicationsdir = $(datadir)/applications
-applications_DATA = dudes-plank.desktop
+applications_DATA = dudes-dock.desktop
 
 appdatadir = $(datadir)/metainfo
-appdata_DATA = dudes-plank.appdata.xml
+appdata_DATA = dudes-dock.appdata.xml
 
-gsettings_SCHEMAS = io.github.dudewayne.dudesplank.gschema.xml
+gsettings_SCHEMAS = io.github.dudewayne.dudesdock.gschema.xml
 
 %.gschema.xml: %.gschema.xml.in Makefile
 	$(AM_V_GEN) sed -e 's|@GETTEXT_PACKAGE[@]|$(GETTEXT_PACKAGE)|g' \

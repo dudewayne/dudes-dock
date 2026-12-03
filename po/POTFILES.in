@@ -1,5 +1,5 @@
-data/dudes-plank.appdata.xml.in
-data/dudes-plank.desktop.in
+data/dudes-dock.appdata.xml.in
+data/dudes-dock.desktop.in
 data/ui/preferences.ui
 docklets/Applications/ApplicationsDockItem.vala
 docklets/Applications/ApplicationsDocklet.vala

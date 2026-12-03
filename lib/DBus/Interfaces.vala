@@ -2,7 +2,7 @@
 //  Copyright (C) 2015 Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -22,13 +22,13 @@ namespace Plank
 {
 	const string DBUS_PING_NAME = "Ping";
 	
-	const string DBUS_DOCK_INTERFACE_NAME = "io.github.dudewayne.dudesplank";
-	const string DBUS_CLIENT_INTERFACE_NAME = "io.github.dudewayne.dudesplank.Client";
+	const string DBUS_DOCK_INTERFACE_NAME = "io.github.dudewayne.dudesdock";
+	const string DBUS_CLIENT_INTERFACE_NAME = "io.github.dudewayne.dudesdock.Client";
 
 	/**
 	 * Provide an interface to manage items of the dock
 	 */
-	[DBus (name = "io.github.dudewayne.dudesplank.Items")]
+	[DBus (name = "io.github.dudewayne.dudesdock.Items")]
 	interface DBusItemsIface : GLib.Object
 	{
 		/**

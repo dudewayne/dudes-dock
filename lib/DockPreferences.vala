@@ -2,7 +2,7 @@
 //  Copyright (C) 2011-2012 Robert Dyer, Rico Tzschichholz
 //
 //  This file is part of Plank.
-//  Modified by Dudemeister in 2026 for Dudes Plank.
+//  Modified by Dudemeister in 2026 for Dudes Dock.
 //
 //  Plank is free software: you can redistribute it and/or modify
 //  it under the terms of the GNU General Public License as published by
@@ -91,6 +91,9 @@ namespace Plank
 		[Description(nick = "tooltips-enabled", blurb = "Whether to show tooltips when items are hovered.")]
 		public bool TooltipsEnabled { get; set; }
 		
+		[Description(nick = "per-monitor-settings", blurb = "Whether to remember the icon size and zoom for each monitor.")]
+		public bool PerMonitorSettings { get; set; }
+		
 		[Description(nick = "window-previews", blurb = "Whether to show window previews when application items are hovered.")]
 		public bool WindowPreviews { get; set; }
 		
@@ -99,7 +102,7 @@ namespace Plank
 		 */
 		public DockPreferences (string name)
 		{
-			Object (settings: create_settings ("io.github.dudewayne.dudesplank.dock.settings", "/io/github/dudewayne/dudesplank/docks/%s/".printf (name)));
+			Object (settings: create_settings ("io.github.dudewayne.dudesdock.dock.settings", "/io/github/dudewayne/dudesdock/docks/%s/".printf (name)));
 		}
 		
 		~DockPreferences ()
