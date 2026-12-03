@@ -21,6 +21,10 @@ the script builds through a symlink). "./build.sh run" runs it without
 installing, "./build.sh install" installs to /usr/local.
 "./package-deb.sh v1.0.0" builds an installable .deb of a tagged version in dist/.
 
+Tests: "tests/run-unit-tests.sh" runs the unit tests, "tests/display/run-tests.py"
+runs the built dock in a nested X server and checks display changes and the start
+at login. GitHub runs both on every push, see .github/workflows/checks.yml.
+
 ------------------------------------------------------------------------------
 
 What Is Plank?

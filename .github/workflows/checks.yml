@@ -1,0 +1,62 @@
+# Builds Dudes Plank, runs its tests and creates the .deb on every push.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only the newest push of a branch matters
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # Same base as Linux Mint 22
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake autopoint build-essential dpkg-dev gettext libtool libxml2-utils valac \
+            libbamf3-dev libdbusmenu-glib-dev libdbusmenu-gtk3-dev libgee-0.8-dev libgnome-menu-3-dev \
+            libgtk-3-dev libwnck-3-dev libxfixes-dev libxi-dev \
+            adwaita-icon-theme bamfdaemon dbus gir1.2-gtk-3.0 libgl1-mesa-dri librsvg2-common muffin \
+            python3-gi python3-xlib x11-utils x11-xserver-utils xauth xserver-xephyr xvfb
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Unit tests
+        run: xvfb-run -a tests/run-unit-tests.sh
+
+      - name: Display and login tests
+        run: xvfb-run -a -s "-screen 0 1920x1200x24" /usr/bin/python3 tests/display/run-tests.py
+
+      - name: Build the .deb
+        run: ./package-deb.sh
+
+      - name: Install the .deb and start the dock from it
+        run: |
+          sudo apt-get install -y --no-install-recommends ./dist/*.deb
+          dudes-plank --version
+          DUDES_PLANK=/usr/bin/dudes-plank xvfb-run -a -s "-screen 0 1920x1200x24" \
+            /usr/bin/python3 tests/display/run-tests.py -k bamf
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dudes-plank-deb
+          path: dist/*.deb
+          if-no-files-found: error
+          retention-days: 14

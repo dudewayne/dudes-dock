@@ -88,6 +88,8 @@ EXTRA_DIST = \
 	test-config.h \
 	test-config.vapi \
 	data \
+	display \
+	run-unit-tests.sh \
 	$(NULL)
 
 TESTS_ENVIRONMENT = HOME=$(abs_builddir)/home GSETTINGS_SCHEMA_DIR=$(abs_top_builddir)/data PLANK_DOCKLET_DIRS=$(abs_top_builddir)/docklets

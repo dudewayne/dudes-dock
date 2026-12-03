@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+#
+#  Copyright (C) 2026 Dudemeister
+#
+#  This file is part of Dudes Plank and licensed under the GPL version 3 or
+#  (at your option) any later version, see COPYING.
+#
+"""Runs the freshly built dock in a nested X server and checks that
+
+ * it stays in place when the resolution or the scale factor changes
+ * it shows running applications, even if bamfdaemon isn't available at first
+
+Everything is isolated: own X display, D-Bus session and home folder.
+
+    tests/display/run-tests.py [-k TEXT]     only run scenarios containing TEXT
+    DUDES_PLANK=/usr/bin/dudes-plank tests/display/run-tests.py     test another binary
+
+Needs Xephyr, muffin, xrandr, dbus-daemon, bamfdaemon, python3-gi and python3-xlib.
+Without a display run it with xvfb-run.
+"""
+import argparse, os, shutil, signal, struct, subprocess, sys, tempfile, time
+
+from Xlib import X, Xatom, display, error
+from Xlib.ext import composite
+from Xlib.protocol import event
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))
+BAMF = next((p for p in ("/usr/lib/%s-linux-gnu/bamf/bamfdaemon" % os.uname().machine,
+                         "/usr/libexec/bamf/bamfdaemon", "/usr/lib/bamf/bamfdaemon") if os.path.exists(p)), None)
+SETTINGS = "io.github.dudewayne.dudesplank.dock.settings:/io/github/dudewayne/dudesplank/docks/dock1/"
+PANEL = 40
+TIMEOUT = 20
+
+BUS_CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig><type>session</type><listen>unix:tmpdir=/tmp</listen><servicedir>%s</servicedir>
+<policy context="default"><allow send_destination="*" eavesdrop="true"/><allow eavesdrop="true"/>
+<allow own="*"/></policy></busconfig>"""
+
+
+class Session:
+    """A nested desktop session with nothing but a window manager in it."""
+
+    def __init__(self):
+        self.procs = []
+        self.home = tempfile.mkdtemp(prefix="dudes-plank-test-")
+        self.bamf_flag = os.path.join(self.home, "bamf-allowed")
+        try:
+            self.start()
+        except BaseException:
+            self.close()
+            raise
+
+    def start(self):
+        run = os.path.join(self.home, "run")
+        services = os.path.join(self.home, "services")
+        os.mkdir(run, 0o700)
+        os.mkdir(services)
+        wrapper = os.path.join(self.home, "bamf.sh")
+        with open(wrapper, "w") as f:
+            f.write("#!/bin/sh\n[ -e '%s' ] || exit 1\nexec %s\n" % (self.bamf_flag, BAMF))
+        os.chmod(wrapper, 0o755)
+        with open(os.path.join(services, "bamf.service"), "w") as f:
+            f.write("[D-BUS Service]\nName=org.ayatana.bamf\nExec=%s\n" % wrapper)
+        config = os.path.join(self.home, "bus.conf")
+        with open(config, "w") as f:
+            f.write(BUS_CONFIG % services)
+
+        # Keep the outer display out of the session's environment
+        outer = dict(os.environ)
+        self.env = {k: v for k, v in os.environ.items() if k in ("PATH", "LD_LIBRARY_PATH", "USER", "LOGNAME")}
+        self.env.update(HOME=self.home, XDG_RUNTIME_DIR=run, XDG_SESSION_TYPE="x11",
+                        XDG_CURRENT_DESKTOP="X-Cinnamon", LANG="C.UTF-8", GSETTINGS_BACKEND="keyfile",
+                        GIO_USE_VFS="local", GTK_USE_PORTAL="0", NO_AT_BRIDGE="1")
+        if "DUDES_PLANK" not in os.environ:
+            self.env.update(GSETTINGS_SCHEMA_DIR=TOP + "/data", PLANK_DOCKLET_DIRS=TOP + "/docklets")
+
+        r, w = os.pipe()
+        self.spawn(["Xephyr", "-displayfd", str(w), "-screen", "3840x2160", "-ac", "-noreset"],
+                   "xephyr", env=outer, pass_fds=(w,))
+        os.close(w)
+        number = os.read(r, 16).decode().strip()
+        os.close(r)
+        if not number:
+            raise RuntimeError("Xephyr did not start:\n" + self.log("xephyr"))
+        self.env["DISPLAY"] = ":" + number
+        self.display = display.Display(":" + number)
+        self.root = self.display.screen().root
+        self.xsettings = XSettings(self.display)
+
+        bus = subprocess.Popen(["dbus-daemon", "--config-file=" + config, "--print-address", "--nofork"],
+                               env=self.env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        self.procs.append(bus)
+        self.env["DBUS_SESSION_BUS_ADDRESS"] = bus.stdout.readline().strip()
+
+        self.spawn(["muffin", "--x11"], "muffin")
+        if not wait_for(lambda: self.prop(self.root, "_NET_SUPPORTING_WM_CHECK")
+                        and self.prop(self.root, "_NET_WORKAREA")):
+            raise RuntimeError("muffin did not start:\n" + self.log("muffin"))
+
+    def spawn(self, command, name, env=None, **kwargs):
+        with open(os.path.join(self.home, name + ".log"), "wb") as log:
+            proc = subprocess.Popen(command, env=env or self.env, stdin=subprocess.DEVNULL,
+                                    stdout=log, stderr=subprocess.STDOUT, **kwargs)
+        self.procs.append(proc)
+        return proc
+
+    def log(self, name):
+        try:
+            with open(os.path.join(self.home, name + ".log"), errors="replace") as f:
+                return "".join(f.readlines()[-25:])
+        except OSError:
+            return ""
+
+    def close(self):
+        for proc in reversed(self.procs):
+            proc.terminate()
+            try:
+                proc.wait(5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+        shutil.rmtree(self.home, ignore_errors=True)
+
+    def allow_bamf(self):
+        open(self.bamf_flag, "w").close()
+
+    def set(self, key, value):
+        subprocess.run(["gsettings", "set", SETTINGS, key, value], env=self.env, check=True)
+
+    def xrandr(self, *args):
+        subprocess.run(["xrandr", *args], env=self.env, check=True, stderr=subprocess.DEVNULL)
+
+    def start_dock(self):
+        self.dock = self.spawn([os.environ.get("DUDES_PLANK", TOP + "/src/dudes-plank"), "-d"], "dock")
+
+    def start_panel(self):
+        self.spawn([sys.executable, HERE + "/panel.py", str(PANEL)], "panel")
+        if not wait_for(lambda: self.workarea()[3] == self.size()[1] - PANEL):
+            raise RuntimeError("the panel did not reserve its space:\n" + self.log("panel"))
+
+    def start_app(self):
+        self.spawn([sys.executable, "-c", "import gi; gi.require_version('Gtk', '3.0')\n"
+                    "from gi.repository import Gtk, GLib\nGLib.set_prgname('testapp')\n"
+                    "w = Gtk.Window(title='testapp'); w.resize(200, 100); w.show_all(); Gtk.main()"], "app")
+        if not wait_for(lambda: len(self.prop(self.root, "_NET_CLIENT_LIST") or []) > 0):
+            raise RuntimeError("the test application did not start:\n" + self.log("app"))
+
+    def prop(self, window, name):
+        value = window.get_full_property(self.display.intern_atom(name), X.AnyPropertyType)
+        return list(value.value) if value else None
+
+    def size(self):
+        g = self.root.get_geometry()
+        return g.width, g.height
+
+    def workarea(self):
+        return (self.prop(self.root, "_NET_WORKAREA") or [0] * 4)[:4]
+
+    def dock_window(self):
+        kind = self.display.intern_atom("_NET_WM_WINDOW_TYPE_DOCK")
+
+        def search(window):
+            for child in window.query_tree().children:
+                try:
+                    if ("dudes-plank" in (child.get_wm_class() or ())
+                            and kind in (self.prop(child, "_NET_WM_WINDOW_TYPE") or [])
+                            and child.get_attributes().map_state == X.IsViewable):
+                        return child
+                    found = search(child)
+                    if found:
+                        return found
+                except error.XError:
+                    pass
+        return search(self.root)
+
+    def dock_geometry(self):
+        window = self.dock_window()
+        if not window:
+            return None
+        g = window.get_geometry()
+        p = window.translate_coords(self.root, 0, 0)
+        return -p.x, -p.y, g.width, g.height
+
+    def has_struts(self):
+        window = self.dock_window()
+        return bool(window) and any(self.prop(window, "_NET_WM_STRUT") or [])
+
+    def drawn_width(self):
+        """The width of everything that is visible inside of the dock's window."""
+        window = self.dock_window()
+        if not window:
+            return 0
+        try:
+            g = window.get_geometry()
+            image = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap, 0xffffffff)
+        except error.XError:
+            return 0
+        alpha = image.data[3::4]
+        columns = [x for x in range(g.width) if any(alpha[x::g.width])]
+        return columns[-1] - columns[0] + 1 if columns else 0
+
+
+class XSettings:
+    """Minimal XSETTINGS manager which provides the scale factor."""
+
+    def __init__(self, dpy):
+        self.display, self.serial = dpy, 0
+        root = dpy.screen().root
+        self.window = root.create_window(0, 0, 1, 1, 0, X.CopyFromParent)
+        self.set_scale(1)
+        selection = dpy.intern_atom("_XSETTINGS_S0")
+        self.window.set_selection_owner(selection, X.CurrentTime)
+        root.send_event(event.ClientMessage(window=root, client_type=dpy.intern_atom("MANAGER"),
+                        data=(32, [0, selection, self.window.id, 0, 0])), event_mask=X.StructureNotifyMask)
+        dpy.sync()
+
+    def set_scale(self, scale):
+        self.serial += 1
+        name = b"Gdk/WindowScalingFactor"
+        prop = self.display.intern_atom("_XSETTINGS_SETTINGS")
+        self.window.change_property(prop, prop, 8, struct.pack("<B3xII", 0, self.serial, 1)
+                                    + struct.pack("<BxH", 0, len(name)) + name + b"\0" * (-len(name) % 4)
+                                    + struct.pack("<Ii", self.serial, scale))
+        self.display.sync()
+
+
+def wait_for(condition, timeout=TIMEOUT, stable=0):
+    """Waits until the condition is met, and has been for the given time."""
+    end = time.monotonic() + timeout
+    since = None
+    while time.monotonic() < end or since is not None:
+        if condition():
+            since = since or time.monotonic()
+            if time.monotonic() - since >= stable:
+                return True
+        else:
+            since = None
+        time.sleep(0.1)
+    return False
+
+
+
+
+def check(session, what, condition, details):
+    ok = wait_for(condition, stable=2)
+    print("  %s %s%s" % ("ok  " if ok else "FAIL", what, "" if ok else ": " + details()), flush=True)
+    if not ok:
+        session.failures += 1
+
+
+def check_position(session, what, position, monitor, struts=False):
+    """The dock's window has to span the given edge of the monitor (without the panel)."""
+    mx, my, mw, mh = monitor
+
+    def placed():
+        geometry = session.dock_geometry()
+        if not geometry or session.has_struts() != struts:
+            return False
+        x, y, w, h = geometry
+        if position in ("top", "bottom"):
+            return x == mx and w == mw and (y == my if position == "top" else y + h == my + mh)
+        return y == my and h == mh and (x == mx if position == "left" else x + w == mx + mw)
+
+    check(session, what, placed, lambda: "dock %s on %s edge of %s, struts %s (expected %s)"
+          % (session.dock_geometry(), position, monitor, session.has_struts(), struts))
+
+
+def resolution(session, position, hide_mode):
+    """Other resolutions and scale factors, with a panel which follows late."""
+    def check_mode(mode, scale=1):
+        width, height = session.size()
+        check_position(session, "%s at %ix" % (mode, scale), position,
+                       (0, 0, width, height - PANEL * scale), hide_mode == "none")
+
+    session.allow_bamf()
+    session.set("hide-mode", hide_mode)
+    session.set("position", position)
+    session.xrandr("-s", "800x600")
+    session.start_panel()
+    session.start_dock()
+    check_mode("800x600")
+    for mode in ("3840x2160", "1280x1024", "3840x2160", "800x600"):
+        session.xrandr("-s", mode)
+        check_mode(mode)
+    session.xrandr("-s", "1600x1200")
+    session.xsettings.set_scale(2)
+    check_mode("1600x1200", 2)
+    session.xrandr("-s", "800x600")
+    session.xsettings.set_scale(1)
+    check_mode("800x600")
+
+
+app_width = None
+
+
+def running_app(session, bamf):
+    """Show a running application, depending on when bamfdaemon can be started."""
+    global app_width
+    if bamf == "available":
+        session.allow_bamf()
+    session.start_app()
+    session.start_dock()
+    if bamf == "late":
+        time.sleep(5)
+        session.allow_bamf()
+    if bamf == "available":
+        # Without bamf only the pinned items are there, so this is the reference
+        check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+        app_width = session.drawn_width()
+    elif bamf == "late":
+        check(session, "running application is shown", lambda: session.drawn_width() == app_width,
+              lambda: "dock is %ipx wide, expected %s" % (session.drawn_width(), app_width))
+    else:
+        check(session, "dock appears without running applications",
+              lambda: session.dock_window() is not None and session.drawn_width() < app_width,
+              lambda: "dock is %ipx wide, with application %s" % (session.drawn_width(), app_width))
+
+
+SCENARIOS = [("bamf " + b, running_app, (b,)) for b in ("available", "late", "missing")]
+SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h))
+              for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("-k", metavar="TEXT", default="", help="only run scenarios containing TEXT")
+    args = parser.parse_args()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+
+    for tool in ("Xephyr", "muffin", "xrandr", "dbus-daemon", "gsettings"):
+        if not shutil.which(tool):
+            sys.exit("%s is not installed" % tool)
+    if not BAMF:
+        sys.exit("bamfdaemon is not installed")
+
+    failed = []
+    selected = [s for s in SCENARIOS if args.k in s[0]]
+    if not selected:
+        sys.exit("no scenario contains '%s'" % args.k)
+    for name, function, arguments in selected:
+        print(name, flush=True)
+        session = Session()
+        session.failures = 0
+        try:
+            function(session, *arguments)
+            if session.dock.poll() is not None:
+                print("  FAIL the dock exited with %i" % session.dock.returncode)
+                session.failures += 1
+            if session.failures:
+                failed.append(name)
+                print("--- end of the dock's log\n" + session.log("dock"))
+        finally:
+            session.close()
+
+    print("%i of %i scenarios passed" % (len(selected) - len(failed), len(selected)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
