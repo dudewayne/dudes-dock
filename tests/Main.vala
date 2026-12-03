@@ -35,6 +35,7 @@ namespace PlankTests
 		
 		Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
 		
+		internal_quarks_initialize ();
 		Paths.initialize ("test", Config.DATA_DIR);
 		
 		// static tests

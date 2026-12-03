@@ -37,6 +37,8 @@ namespace PlankTests
 		Test.add_func ("/Drawing/Surface/gaussian_blur", drawing_docksurface_gaussian_blur);
 		Test.add_func ("/Drawing/Surface/to_pixbuf", drawing_docksurface_to_pixbuf);
 		
+		Test.add_func ("/Drawing/SurfaceCache/slow_drawing", drawing_surfacecache_slow_drawing);
+		
 		Test.add_func ("/Drawing/Easing/basics", drawing_easing);
 		
 		Test.add_func ("/Drawing/Theme/basics", drawing_theme);
@@ -410,6 +412,20 @@ namespace PlankTests
 		cr2.paint ();
 		
 		assert (pixbuf_equal (surface.to_pixbuf (), surface2.to_pixbuf ()));
+	}
+	
+	void drawing_surfacecache_slow_drawing ()
+	{
+		// A surface which takes too long to draw gets marked, as it happens on slow machines
+		var cache = new SurfaceCache<DockItem> ();
+		var model = new Surface (1, 1);
+		Surface? surface = cache.get_surface<DockItem> (64, 64, model, (width, height, model, draw_data_func) => {
+			Thread.usleep (50 * 1000);
+			return new Surface.with_surface (width, height, model);
+		}, null);
+		
+		assert (surface != null);
+		assert (surface.get_qdata<string> (quark_surface_stats) != null);
 	}
 	
 	void drawing_easing ()
