@@ -24,7 +24,7 @@ DUDES_PLANK_REQUIRE_MONITORS=1 is set.
 import argparse, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
 
 from Xlib import X, Xatom, display, error
-from Xlib.ext import composite
+from Xlib.ext import composite, xtest
 from Xlib.protocol import event
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -246,19 +246,44 @@ class Session:
         window = self.dock_window()
         return bool(window) and any(self.prop(window, "_NET_WM_STRUT") or [])
 
-    def drawn_width(self):
-        """The width of everything that is visible inside of the dock's window."""
+    def drawn_columns(self):
+        """The columns and rows of the dock's window in which something is visible."""
         window = self.dock_window()
         if not window:
-            return 0
+            return [], []
         try:
             g = window.get_geometry()
             image = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap, 0xffffffff)
         except error.XError:
-            return 0
+            return [], []
         alpha = image.data[3::4]
         columns = [x for x in range(g.width) if any(alpha[x::g.width])]
+        rows = [y for y in range(g.height) if any(alpha[y * g.width:(y + 1) * g.width])]
+        return columns, rows
+
+    def drawn_width(self):
+        """The width of everything that is visible inside of the dock's window."""
+        columns = self.drawn_columns()[0]
         return columns[-1] - columns[0] + 1 if columns else 0
+
+    def popups(self):
+        """Geometry of the dock's visible tooltip-like popups (the tooltip and the window preview)."""
+        kind = self.display.intern_atom("_NET_WM_WINDOW_TYPE_TOOLTIP")
+        found = []
+        for child in self.root.query_tree().children:
+            try:
+                if ("dudes-plank" in (child.get_wm_class() or ())
+                        and kind in (self.prop(child, "_NET_WM_WINDOW_TYPE") or [])
+                        and child.get_attributes().map_state == X.IsViewable):
+                    g = child.get_geometry()
+                    found.append((g.x, g.y, g.width, g.height))
+            except error.XError:
+                pass
+        return found
+
+    def move_pointer(self, x, y):
+        xtest.fake_input(self.display, X.MotionNotify, x=x, y=y)
+        self.display.sync()
 
 
 class XSettings:
@@ -448,7 +473,45 @@ def running_app(session, bamf):
               lambda: "dock is %ipx wide, with application %s" % (session.drawn_width(), app_width))
 
 
+def previews(session, enabled):
+    """Hovering a running application shows its windows, or only the tooltip without previews."""
+    session.allow_bamf()
+    session.set("window-previews", "true" if enabled else "false")
+    session.start_app()
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    # The running application is the last item at the end of the bottom dock
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    size = rows[-1] - rows[0]
+    icon_x, icon_y = dx + columns[-1] - size // 2, dy + rows[0] + size // 2
+    session.move_pointer(icon_x - 200, icon_y)
+    time.sleep(0.5)
+    session.move_pointer(icon_x, icon_y)
+
+    large = lambda: [p for p in session.popups() if p[3] > 80]
+    small = lambda: [p for p in session.popups() if p[3] <= 80]
+    if not enabled:
+        check(session, "only the tooltip is shown", lambda: small() and not large(),
+              lambda: "popups %s" % session.popups())
+        return
+    check(session, "window preview is shown", lambda: large() and not small(),
+          lambda: "popups %s" % session.popups())
+    if session.failures:
+        return
+    # The preview stays while the pointer moves onto it, and goes once the pointer leaves it
+    x, y, w, h = large()[0]
+    session.move_pointer(icon_x, y + h + 4)
+    session.move_pointer(x + w // 2, y + h // 2)
+    check(session, "window preview stays under the pointer", lambda: large(),
+          lambda: "popups %s" % session.popups())
+    session.move_pointer(x + w // 2, max(0, y - 150))
+    check(session, "window preview hides when the pointer leaves", lambda: not session.popups(),
+          lambda: "popups %s" % session.popups())
+
+
 SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "late", "missing")]
+SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
 SCENARIOS += [("monitors %s/%s/%s" % (p, m, h), monitors, (p, m, h), "xorg")

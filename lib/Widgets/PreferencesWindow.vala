@@ -82,6 +82,8 @@ namespace Plank
 		[GtkChild]
 		unowned Gtk.Switch sw_tooltips;
 		[GtkChild]
+		unowned Gtk.Switch sw_window_previews;
+		[GtkChild]
 		unowned Gtk.Switch sw_autostart;
 		
 		[GtkChild]
@@ -182,6 +184,9 @@ namespace Plank
 				break;
 			case "TooltipsEnabled":
 				sw_tooltips.set_active (prefs.TooltipsEnabled);
+				break;
+			case "WindowPreviews":
+				sw_window_previews.set_active (prefs.WindowPreviews);
 				break;
 			case "HideDelay":
 				adj_hide_delay.value = prefs.HideDelay;
@@ -285,6 +290,11 @@ namespace Plank
 			prefs.TooltipsEnabled = ((Gtk.Switch) widget).get_active ();
 		}
 		
+		void window_previews_toggled (GLib.Object widget, ParamSpec param)
+		{
+			prefs.WindowPreviews = ((Gtk.Switch) widget).get_active ();
+		}
+		
 		void update_autostart ()
 		{
 			unowned AbstractMain? app = (Application.get_default () as AbstractMain);
@@ -375,6 +385,7 @@ namespace Plank
 			sw_zoom_enabled.notify["active"].connect (zoom_enabled_toggled);
 			sw_auto_pinning.notify["active"].connect (auto_pinning_toggled);
 			sw_tooltips.notify["active"].connect (tooltips_toggled);
+			sw_window_previews.notify["active"].connect (window_previews_toggled);
 			sw_autostart.notify["active"].connect (autostart_toggled);
 			cb_alignment.changed.connect (alignment_changed);
 			cb_items_alignment.changed.connect (items_alignment_changed);
@@ -402,6 +413,7 @@ namespace Plank
 			sw_zoom_enabled.notify["active"].disconnect (zoom_enabled_toggled);
 			sw_auto_pinning.notify["active"].disconnect (auto_pinning_toggled);
 			sw_tooltips.notify["active"].disconnect (tooltips_toggled);
+			sw_window_previews.notify["active"].disconnect (window_previews_toggled);
 			sw_autostart.notify["active"].disconnect (autostart_toggled);
 			cb_alignment.changed.disconnect (alignment_changed);
 			cb_items_alignment.changed.disconnect (items_alignment_changed);
@@ -453,6 +465,7 @@ namespace Plank
 			sw_zoom_enabled.set_active (prefs.ZoomEnabled);
 			sw_auto_pinning.set_active (prefs.AutoPinning);
 			sw_tooltips.set_active (prefs.TooltipsEnabled);
+			sw_window_previews.set_active (prefs.WindowPreviews);
 			update_autostart ();
 			cb_alignment.active_id = ((int) prefs.Alignment).to_string ();
 			cb_items_alignment.active_id = ((int) prefs.ItemsAlignment).to_string ();

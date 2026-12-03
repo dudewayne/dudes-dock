@@ -23,7 +23,8 @@ installing, "./build.sh install" installs to /usr/local.
 
 Tests: "tests/run-unit-tests.sh" runs the unit tests, "tests/display/run-tests.py"
 runs the built dock in a nested X server and checks display changes, unplugging a
-monitor (needs xserver-xorg-video-dummy, otherwise skipped) and the start at login. GitHub runs both on every push, see .github/workflows/checks.yml.
+monitor (needs xserver-xorg-video-dummy, otherwise skipped), the start at login
+and window previews. GitHub runs both on every push, see .github/workflows/checks.yml.
 
 ------------------------------------------------------------------------------
 

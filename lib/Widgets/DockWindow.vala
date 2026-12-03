@@ -184,6 +184,7 @@ namespace Plank
 			if (ClickedItem != null && HoveredItem == ClickedItem && !menu_is_visible ()) {
 				// The user made a choice so hide tooltip to avoid obstructing anything
 				controller.hover.hide ();
+				controller.preview.hide_preview ();
 				
 				HoveredItem.clicked (PopupButton.from_event_button (event), event.state, event.time);
 			}
@@ -277,6 +278,7 @@ namespace Plank
 			if (HoveredItem != null) {
 				// The user made a choice so hide tooltip to avoid obstructing anything
 				controller.hover.hide ();
+				controller.preview.hide_preview ();
 				
 				HoveredItem.scrolled (event.direction, event.state, event.time);
 				controller.renderer.animated_draw ();
@@ -363,15 +365,44 @@ namespace Plank
 				hover_reposition_timer_id = 0U;
 			}
 			
-			if (controller.drag_manager.ExternalDragActive)
+			if (controller.drag_manager.ExternalDragActive) {
+				controller.preview.hide_preview ();
 				return;
+			}
 			
 			controller.hover.hide ();
 			
-			if (HoveredItem == null
-				|| !controller.prefs.TooltipsEnabled
-				|| controller.drag_manager.InternalDragActive)
+			unowned PreviewWindow preview = controller.preview;
+			if (controller.drag_manager.InternalDragActive) {
+				preview.hide_preview ();
 				return;
+			}
+			
+			var show_now = false;
+			if (preview.get_visible ()) {
+				// back over the item whose windows are shown
+				if (HoveredItem != null && HoveredItem == preview.Item) {
+					preview.cancel_hide ();
+					return;
+				}
+				// keep the preview while the pointer moves from the item onto it
+				if (HoveredItem == null) {
+					preview.schedule_hide ();
+					return;
+				}
+				// another item: switch the preview over without waiting
+				preview.hide_preview ();
+				show_now = preview.wants_preview (HoveredItem);
+			}
+			
+			if (HoveredItem == null
+				|| (!controller.prefs.TooltipsEnabled && !preview.wants_preview (HoveredItem)))
+				return;
+			
+			if (show_now) {
+				show_hover_popup ();
+				return;
+			}
 			
 			// don't be that demanding this delay is still fast enough
 			hover_reposition_timer_id = Gdk.threads_add_timeout (HOVER_DELAY_TIME, () => {
@@ -386,18 +417,35 @@ namespace Plank
 					return true;
 				
 				hover_reposition_timer_id = 0U;
-				unowned HoverWindow hover = controller.hover;
-				
-				int x, y;
-				hover.set_text (HoveredItem.Text);
-				controller.position_manager.get_hover_position (HoveredItem, out x, out y);
-				hover.show_at (x, y, controller.position_manager.Position);
-				
-				if (menu_is_visible ())
-					hover.hide ();
+				show_hover_popup ();
 				
 				return false;
 			});
+		}
+		
+		/**
+		 * Shows the window preview or the tooltip for the hovered item.
+		 */
+		void show_hover_popup ()
+		{
+			if (HoveredItem == null || menu_is_visible ())
+				return;
+			
+			int x, y;
+			controller.position_manager.get_hover_position (HoveredItem, out x, out y);
+			
+			unowned PreviewWindow preview = controller.preview;
+			if (preview.wants_preview (HoveredItem)) {
+				preview.show_for ((ApplicationDockItem) HoveredItem, x, y, controller.position_manager.Position);
+				return;
+			}
+			
+			if (!controller.prefs.TooltipsEnabled)
+				return;
+			
+			unowned HoverWindow hover = controller.hover;
+			hover.set_text (HoveredItem.Text);
+			hover.show_at (x, y, controller.position_manager.Position);
 		}
 		
 		/**
@@ -762,6 +810,7 @@ namespace Plank
 		{
 			update_icon_regions ();
 			controller.hover.hide ();
+			controller.preview.hide_preview ();
 			controller.renderer.animated_draw ();
 		}
 		

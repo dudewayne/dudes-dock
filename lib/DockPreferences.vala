@@ -91,6 +91,9 @@ namespace Plank
 		[Description(nick = "tooltips-enabled", blurb = "Whether to show tooltips when items are hovered.")]
 		public bool TooltipsEnabled { get; set; }
 		
+		[Description(nick = "window-previews", blurb = "Whether to show window previews when application items are hovered.")]
+		public bool WindowPreviews { get; set; }
+		
 		/**
 		 * {@inheritDoc}
 		 */

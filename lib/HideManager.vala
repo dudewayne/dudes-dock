@@ -224,8 +224,10 @@ namespace Plank
 			var dock_rect = position_manager.get_cursor_region ();
 			
 			// use the dock rect and cursor location to determine if dock is hovered
+			// the dock also counts as hovered while a window preview is open
 			var hovered = (x >= dock_rect.x && x < dock_rect.x + dock_rect.width
-				&& y >= dock_rect.y && y < dock_rect.y + dock_rect.height);
+				&& y >= dock_rect.y && y < dock_rect.y + dock_rect.height)
+				|| (controller.preview != null && controller.preview.get_visible ());
 			
 			if (Hovered != hovered) {
 				Hovered = hovered;

@@ -122,6 +122,11 @@
 			<summary>Show tooltips when items are hovered</summary>
 			<description>If true, tooltips will be shown when dock items are hovered with the cursor.</description>
 		</key>
+		<key name="window-previews" type="b">
+			<default>true</default>
+			<summary>Show window previews when application items are hovered</summary>
+			<description>If true, hovering an application with open windows shows a preview of each window instead of a tooltip.</description>
+		</key>
 		<key name="unhide-delay" type="i">
 			<range min="0"/>
 			<default>0</default>

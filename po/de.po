@@ -184,6 +184,14 @@ msgid "Pin an application when its icon is moved on the dock"
 msgstr "Eine Anwendung anheften, wenn ihr Symbol im Dock verschoben wird"
 
 #: data/ui/preferences.ui
+msgid "Window Previews:"
+msgstr "Fenstervorschau:"
+
+#: data/ui/preferences.ui
+msgid "Show a preview of each open window when the pointer is over an application"
+msgstr "Eine Vorschau jedes offenen Fensters anzeigen, wenn der Mauszeiger auf einer Anwendung ist"
+
+#: data/ui/preferences.ui
 msgid "Show Tooltips:"
 msgstr "Minihilfen anzeigen:"
 

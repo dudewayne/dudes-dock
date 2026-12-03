@@ -1,5 +1,10 @@
 Dudes Plank
 
+Unreleased
+===============================================================================
+ * Window previews: hovering an application shows its open windows, click one
+   to switch to it; can be turned off in the preferences (Behaviour)
+
 1.1.0 (2026-12-02)
 ===============================================================================
  * Preferences: start the dock at login, tooltips and automatic pinning

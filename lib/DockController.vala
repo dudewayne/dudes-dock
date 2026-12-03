@@ -41,6 +41,8 @@ namespace Plank
 		public DockWindow window { get; protected set; }
 		public HoverWindow hover { get; protected set; }
 		
+		public PreviewWindow preview { get; protected set; }
+		
 		public DockItemProvider? default_provider { get; private set; }
 		
 		DBusManager dbus_manager;
@@ -100,6 +102,7 @@ namespace Plank
 			hide_manager = new HideManager (this);
 			window = new DockWindow (this);
 			hover = new HoverWindow ();
+			preview = new PreviewWindow (this);
 			renderer = new DockRenderer (this, window);
 		}
 		

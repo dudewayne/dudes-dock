@@ -110,6 +110,7 @@ libdudesplank_la_VALASOURCES = \
 	Widgets/HoverWindow.vala \
 	Widgets/PoofWindow.vala \
 	Widgets/PreferencesWindow.vala \
+	Widgets/PreviewWindow.vala \
 	Widgets/TitledSeparatorMenuItem.vala \
 	$(NULL)
 
