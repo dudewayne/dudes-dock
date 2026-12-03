@@ -85,10 +85,17 @@ class Session:
         if not number:
             raise RuntimeError("Xephyr did not start:\n" + self.log("xephyr"))
         self.env["DISPLAY"] = ":" + number
-        try:
-            self.display = display.Display(":" + number)
-        except (error.DisplayError, error.ConnectionClosedError, OSError) as e:
-            raise RuntimeError("cannot connect to Xephyr (%s):\n%s" % (e, self.log("xephyr")))
+        # Xephyr reports its display number before it is done starting, a connection
+        # that comes too early gets closed again
+        end = time.monotonic() + 15
+        while True:
+            try:
+                self.display = display.Display(":" + number)
+                break
+            except (error.DisplayError, error.ConnectionClosedError, OSError) as e:
+                if time.monotonic() > end:
+                    raise RuntimeError("cannot connect to Xephyr (%s):\n%s" % (e, self.log("xephyr")))
+                time.sleep(0.2)
         self.root = self.display.screen().root
         self.xsettings = XSettings(self.display)
 
