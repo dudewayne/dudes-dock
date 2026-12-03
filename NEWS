@@ -1,6 +1,6 @@
 Dudes Dock (until 1.1.0: Dudes Plank)
 
-Unreleased
+1.2.0 (2026-12-03)
 ===============================================================================
  * Window previews: hovering an application shows its open windows, click one
    to switch to it; can be turned off in the preferences (Behaviour)
