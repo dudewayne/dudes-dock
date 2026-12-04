@@ -39,6 +39,9 @@ called Dudes Plank.
 - *Workspaces* docklet: your workspaces as a grid with the current one filled
   in, and the ones with windows lighter than the empty ones. Click to go to the
   next workspace, scroll to go back and forth, right-click to pick one by name.
+- *Power* docklet: a click opens a menu to lock the screen, log out, suspend,
+  restart or shut down. It asks your desktop, so its own confirmation dialogs
+  show up; *Suspend* is only offered when the computer can suspend.
 
 ### Fixed
 

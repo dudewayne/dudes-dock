@@ -15,6 +15,8 @@ docklets/MediaPlayer/MediaPlayerDockItem.c
 docklets/MediaPlayer/MediaPlayerDocklet.c
 docklets/Network/NetworkDockItem.c
 docklets/Network/NetworkDocklet.c
+docklets/Power/PowerDockItem.c
+docklets/Power/PowerDocklet.c
 docklets/Timer/TimerDockItem.c
 docklets/Timer/TimerDocklet.c
 docklets/Timer/TimerPreferences.c

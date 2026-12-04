@@ -41,6 +41,7 @@
 		<file alias="img/docklets/tile-violet.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-violet.svg</file>
 		<file alias="img/docklets/workspaces.svg" compressed="true" preprocess="xml-stripblanks">docklets/workspaces.svg</file>
 		<file alias="img/docklets/tile-gold.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-gold.svg</file>
+		<file alias="img/docklets/power.svg" compressed="true" preprocess="xml-stripblanks">docklets/power.svg</file>
 		<file alias="img/docklets/tile-coral.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-coral.svg</file>
 		<file alias="img/docklets/tile-charcoal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-charcoal.svg</file>
 		<file alias="img/docklets/tile-teal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-teal.svg</file>

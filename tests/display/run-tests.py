@@ -1184,6 +1184,59 @@ def workspaces_docklet(session):
     session.move_pointer(x, max(0, y - 300))
 
 
+def power_docklet(session):
+    """The Power docklet's menu asks the desktop to lock the screen, log out (with its
+    confirmation), suspend, restart and shut down. Everything it talks to is a fake:
+    the session services on the test's bus, logind on a "system" bus of its own."""
+    config = os.path.join(session.home, "bus.conf")
+    system_bus = subprocess.Popen(["dbus-daemon", "--config-file=" + config, "--print-address", "--nofork"],
+                                  env=session.env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    session.procs.append(system_bus)
+    session.env["DBUS_SYSTEM_BUS_ADDRESS"] = system_bus.stdout.readline().strip()
+    services = [session.spawn([sys.executable, HERE + "/session_manager.py", "--screensaver"], "manager"),
+                session.spawn([sys.executable, HERE + "/login1.py"], "login1")]
+    if not wait_for(lambda: "ready" in session.log("manager") and "ready" in session.log("login1")):
+        raise RuntimeError("the test services did not start:\n" + session.log("manager") + session.log("login1"))
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "power.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://power\n")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    check(session, "asks whether suspending works", lambda: "CanSuspend" in session.log("login1"),
+          lambda: session.log("login1") + session.log("dock", r"WARN|CRIT|Power"))
+
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+    calls = lambda: session.log("manager") + session.log("login1")
+    details = lambda: calls() + session.log("dock", r"WARN|CRIT|Power")
+
+    def choose(position):
+        """Opens the menu with a left click and picks the item at the position, counted from 1."""
+        session.move_pointer(x, y)
+        xtest.fake_input(session.display, X.ButtonPress, 1)
+        xtest.fake_input(session.display, X.ButtonRelease, 1)
+        session.display.sync()
+        time.sleep(1)
+        for key in [XK.XK_Down] * position + [XK.XK_Return]:
+            for kind in (X.KeyPress, X.KeyRelease):
+                xtest.fake_input(session.display, kind, session.display.keysym_to_keycode(key))
+            session.display.sync()
+            time.sleep(0.2)
+        time.sleep(0.5)
+
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+    # Lock Screen, Log Out, (separator), Suspend, Restart, Shut Down
+    for position, call, what in ((1, "Lock", "locks the screen"), (2, "Logout mode=0", "logs out with a confirmation"),
+                                 (3, "Suspend interactive=True", "suspends"), (4, "Reboot", "restarts"),
+                                 (5, "Shutdown", "shuts down")):
+        choose(position)
+        check(session, "the menu " + what, lambda: call in calls(), details)
+    session.move_pointer(x, max(0, y - 300))
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1388,6 +1441,7 @@ SCENARIOS += [("keep awake docklet", keep_awake_docklet, (), "xephyr")]
 SCENARIOS += [("network docklet", network_docklet, (), "xephyr")]
 SCENARIOS += [("timer docklet", timer_docklet, (), "xephyr")]
 SCENARIOS += [("workspaces docklet", workspaces_docklet, (), "xephyr")]
+SCENARIOS += [("power docklet", power_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

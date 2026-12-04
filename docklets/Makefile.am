@@ -9,6 +9,7 @@ SUBDIRS = \
 	KeepAwake \
 	MediaPlayer \
 	Network \
+	Power \
 	Timer \
 	Trash \
 	Volume \

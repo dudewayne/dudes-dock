@@ -32,6 +32,7 @@ COLORS = {
     "cyan":     ("#8ee8ff", "#1aa6d6", "#064a66", "#dcf8ff", "#033044"),
     "violet":   ("#e3a3ff", "#a43fd6", "#4a0d6e", "#f6e3ff", "#2e0645"),
     "gold":     ("#ffe27a", "#dba312", "#6e4a00", "#fff4d1", "#452e00"),
+    "crimson":  ("#ff94a6", "#c8243b", "#640a18", "#ffe0e5", "#3f0510"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -186,6 +187,10 @@ WORKSPACE_OTHERS = ('<rect x="66" y="26" width="38" height="32" rx="6" fill="#ff
                     '<rect x="24" y="62" width="38" height="32" rx="6" fill="#fff" fill-opacity=".3"/>'
                     '<rect x="66" y="62" width="38" height="32" rx="6" fill="#fff" fill-opacity=".55"/>')
 
+# The power symbol
+POWER = ('<path d="M47 37a30 30 0 1 0 34 0" fill="none" stroke-width="10" stroke-linecap="round"/>'
+         '<path d="M64 24v34" fill="none" stroke-width="10" stroke-linecap="round"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -205,6 +210,7 @@ ICONS = {
     "network": ("cyan", symbol("cyan", NETWORK_GRAPH) + accent(NETWORK_DETAILS)),
     "timer": ("violet", symbol("violet", STOPWATCH) + accent(STOPWATCH_DETAILS)),
     "workspaces": ("gold", symbol("gold", WORKSPACE_CURRENT) + accent(WORKSPACE_OTHERS)),
+    "power": ("crimson", symbol("crimson", POWER)),
     "tile-teal": ("teal", ""),
     "tile-gold": ("gold", ""),
     "tile-violet": ("violet", ""),
