@@ -4,10 +4,7 @@
 # Needs a display, without one use: xvfb-run -a tests/run-unit-tests.sh
 set -e
 
-# No spaces in the path, see build.sh
 TOP="$(cd "$(dirname "$0")/.." && pwd)"
-LINK="${XDG_CACHE_HOME:-$HOME/.cache}/dudes-dock-src"
-[ "$(readlink -f "$LINK")" = "$TOP" ] && TOP="$LINK"
 cd "$TOP"
 
 make -C tests tests

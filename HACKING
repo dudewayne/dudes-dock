@@ -6,13 +6,13 @@ Report problems and ideas here:
 
 ====== Build the code ======
 
-Use the build script; libtool breaks on spaces in the folder name, so it
-builds through a symlink:
+The path of the checkout must not contain spaces, libtool breaks on them.
+
     ./build.sh            build
     ./build.sh run        build and run it without installing
     ./build.sh install    install to /usr/local
 
-A plain autotools build works too in a folder without spaces:
+A plain autotools build works too:
     ./autogen.sh --prefix=/usr
     make -j2
     ./src/dudes-dock

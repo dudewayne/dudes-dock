@@ -1,8 +1,7 @@
 #!/bin/sh
 # Build helper for Dudes Dock.
 #
-# libtool cannot cope with spaces in absolute build paths, and this checkout
-# lives in a folder with a space, like "Dudes Dock". This script builds through a space-free symlink.
+# The path of the checkout must not contain spaces: libtool cannot cope with them.
 #
 #   ./build.sh            configure (first time) and build
 #   ./build.sh run        run the freshly built dock without installing
@@ -10,10 +9,13 @@
 set -e
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
-LINK="${XDG_CACHE_HOME:-$HOME/.cache}/dudes-dock-src"
-mkdir -p "$(dirname "$LINK")"
-ln -sfn "$SRC" "$LINK"
-cd "$LINK"
+case "$SRC" in
+	*" "*)
+		echo "The path '$SRC' contains a space, libtool cannot build there. Move or rename the folder." >&2
+		exit 1
+		;;
+esac
+cd "$SRC"
 
 if [ ! -f Makefile ]; then
 	NOCONFIGURE=1 ./autogen.sh
@@ -25,8 +27,8 @@ make -j"$(nproc)"
 case "$1" in
 	run)
 		shift
-		GSETTINGS_SCHEMA_DIR="$LINK/data" DUDES_DOCK_DOCKLET_DIRS="$LINK/docklets" \
-			exec "$LINK/src/dudes-dock" "$@"
+		GSETTINGS_SCHEMA_DIR="$SRC/data" DUDES_DOCK_DOCKLET_DIRS="$SRC/docklets" \
+			exec "$SRC/src/dudes-dock" "$@"
 		;;
 	install)
 		sudo make install
