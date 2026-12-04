@@ -181,7 +181,9 @@ namespace DudesDock
 		public static void show_error (Gtk.Window parent, string text, Error e)
 		{
 			var dialog = new Gtk.MessageDialog (parent, Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-				Gtk.MessageType.ERROR, Gtk.ButtonsType.CLOSE, "%s", text);
+				Gtk.MessageType.ERROR, Gtk.ButtonsType.NONE, "%s", text);
+			// Not GTK's button, its text follows the desktop's language, not the dock's
+			dialog.add_button (_("_Close"), Gtk.ResponseType.CLOSE);
 			dialog.secondary_text = e.message;
 			dialog.run ();
 			dialog.destroy ();
@@ -391,7 +393,9 @@ namespace DudesDock
 				() => theme.GlowPulseTime, (v) => theme.GlowPulseTime = (int) v, format_ms);
 
 			group = add_group (advanced_box, _("Hiding"));
-			add_number (group, _("Opacity when hidden"), _("Below 100% the dock fades to this opacity instead of sliding away"), 0, 1, 0.05, 2,
+			// xgettext:no-c-format
+			var fade_description = _("Below 100% the dock fades to this opacity instead of sliding away");
+			add_number (group, _("Opacity when hidden"), fade_description, 0, 1, 0.05, 2,
 				() => theme.FadeOpacity, (v) => theme.FadeOpacity = v, (v) => "%i%%".printf ((int) Math.round (v * 100)));
 			add_number (group, _("Slide time"), _("How long the dock takes to slide away or back"), 0, 2000, 25, 0,
 				() => theme.HideTime, (v) => theme.HideTime = (int) v, format_ms);

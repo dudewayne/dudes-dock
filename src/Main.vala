@@ -23,11 +23,12 @@ namespace DudesDock
 	public static int main (string[] argv)
 	{
 		Intl.setlocale (LocaleCategory.ALL, "");
-		Intl.bindtextdomain (Build.GETTEXT_PACKAGE, Build.DATADIR + "/locale");
-		Intl.bind_textdomain_codeset (Build.GETTEXT_PACKAGE, "UTF-8");
+		Languages.bind (Build.GETTEXT_PACKAGE, Build.DATADIR + "/locale");
 		Intl.textdomain (Build.GETTEXT_PACKAGE);
 		
 		var application = new DudesDock.Main ();
+		// After the class is set up, which initializes the field
+		AbstractMain.command_args = argv;
 		Factory.init (application, new ItemFactory ());
 		return application.run (argv);
 	}

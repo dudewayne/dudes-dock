@@ -47,6 +47,8 @@ namespace DudesDock
 			report.append_printf ("Desktop: %s, session %s\n",
 				Environment.get_variable ("XDG_CURRENT_DESKTOP") ?? "unknown",
 				Environment.get_variable ("XDG_SESSION_TYPE") ?? "unknown");
+			report.append_printf ("Language: %s (desktop: %s)\n", Languages.get_current () ?? "the desktop's",
+				string.joinv (", ", Intl.get_language_names ()));
 			report.append_printf ("GTK %u.%u.%u, GLib %u.%u.%u\n",
 				Gtk.get_major_version (), Gtk.get_minor_version (), Gtk.get_micro_version (),
 				GLib.Version.major, GLib.Version.minor, GLib.Version.micro);

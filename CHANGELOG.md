@@ -7,6 +7,29 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Added
+
+- *Preferences → General → Language*: show the dock in another language than
+  the desktop, e.g. German on an English desktop. The dock restarts in the new
+  language and opens the preferences again. Applications started from the dock
+  keep the desktop's language. Languages that are only partly translated show
+  how much, e.g. "Français (40% translated)".
+
+### Changed
+
+- German and Spanish are fully translated again, including the preferences
+  window, the theme editor, the newer docklets and the debug information.
+- The preferences window has a title in the window list and window switcher.
+
+### Fixed
+
+- *Preferences*, *About* and *Quit* in the menu of the dock's own item, the
+  *Website* link in the About dialog and the *Close* button of error messages
+  were always in the desktop's language. GTK's own texts, e.g. in the About
+  dialog and the colour chooser, follow the dock's language when GTK's
+  translation for it is installed (on Linux Mint and Ubuntu with the language
+  pack).
+
 ## [1.7.0] - 2026-12-04
 
 ### Added

@@ -143,6 +143,14 @@ namespace DudesDock
 		DockController? primary_dock;
 		Gee.ArrayList<DockController> docks;
 		
+		/**
+		 * The command line the dock was started with, to start it again in {@link restart}.
+		 */
+		public static string[] command_args = {};
+		
+		const string RESTART_VARIABLE = "DUDES_DOCK_RESTARTING";
+		bool preferences_on_start = false;
+		
 		construct
 		{
 			flags = ApplicationFlags.HANDLES_COMMAND_LINE;
@@ -156,8 +164,7 @@ namespace DudesDock
 #endif
 			Environment.set_prgname (exec_name);
 			
-			Intl.bindtextdomain (Build.GETTEXT_PACKAGE, Build.DATADIR + "/locale");
-			Intl.bind_textdomain_codeset (Build.GETTEXT_PACKAGE, "UTF-8");
+			Languages.bind (Build.GETTEXT_PACKAGE, Build.DATADIR + "/locale");
 			
 			add_main_option_entries (options);
 		}
@@ -196,6 +203,13 @@ namespace DudesDock
 				application_id = app_dbus;
 			}
 			
+			// Started by restart (): wait until the dock before has gone
+			if (Environment.get_variable (RESTART_VARIABLE) != null) {
+				Environment.unset_variable (RESTART_VARIABLE);
+				for (var i = 0; i < 60 && is_running (); i++)
+					Thread.usleep (50000);
+			}
+			
 			if (options.contains ("debug-info") && !is_running ()) {
 				printerr ("%s is not running. Start it first, or start it with --debug to see what goes wrong.\n", program_name);
 				return 1;
@@ -218,6 +232,38 @@ namespace DudesDock
 		}
 		
 		/**
+		 * Starts the dock again, with the same command line, and opens the
+		 * preferences in the new dock, e.g. to show them in another language.
+		 */
+		public void restart ()
+		{
+			string program;
+			try {
+				program = FileUtils.read_link ("/proc/self/exe");
+			} catch (Error e) {
+				program = (command_args.length > 0 ? command_args[0] : exec_name);
+			}
+			
+			string[] argv = { program };
+			for (var i = 1; i < command_args.length; i++)
+				if (command_args[i] != "--preferences" && command_args[i] != "--debug-info")
+					argv += command_args[i];
+			argv += "--preferences";
+			
+			var envp = Environ.set_variable (Environ.get (), RESTART_VARIABLE, "1", true);
+			
+			GLib.Settings.sync ();
+			try {
+				Process.spawn_async (null, argv, envp, SpawnFlags.SEARCH_PATH, null, null);
+			} catch (SpawnError e) {
+				critical ("Can't start the dock again: %s", e.message);
+				return;
+			}
+			
+			quit ();
+		}
+		
+		/**
 		 * Details for a bug report: versions, desktop, the docks' settings and items
 		 * and the latest warnings, see {@link DebugInfo}.
 		 */
@@ -233,8 +279,13 @@ namespace DudesDock
 		{
 			var options = command_line.get_options_dict ();
 			
-			if (options.contains ("preferences"))
-				activate_action ("preferences", null);
+			if (options.contains ("preferences")) {
+				// While the dock starts, its actions don't exist yet
+				if (lookup_action ("preferences") != null)
+					activate_action ("preferences", null);
+				else
+					preferences_on_start = true;
+			}
 			
 			if (options.contains ("debug-info"))
 				command_line.print ("%s", get_debug_info ());
@@ -258,6 +309,8 @@ namespace DudesDock
 			assert (app_dbus != null);
 			
 			base.startup ();
+			// GTK binds its texts to the desktop's language while it starts
+			Languages.bind_toolkit ();
 			
 			if (!Thread.supported ())
 				critical ("Problem initializing thread support.");
@@ -322,6 +375,9 @@ namespace DudesDock
 			initialize ();
 			create_docks ();
 			create_actions ();
+			
+			if (preferences_on_start)
+				activate_action ("preferences", null);
 		}
 		
 		/**
@@ -488,7 +544,7 @@ namespace DudesDock
 			
 			about_dlg.set_copyright ("Copyright © %s".printf (app_copyright));
 			about_dlg.set_website (main_url);
-			about_dlg.set_website_label ("Website");
+			about_dlg.set_website_label (_("Website"));
 			
 			if (about_authors != null && about_authors.length > 0)
 				about_dlg.set_authors (about_authors);

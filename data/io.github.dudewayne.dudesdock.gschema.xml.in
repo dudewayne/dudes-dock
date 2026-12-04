@@ -31,6 +31,12 @@
 			<summary>Array of names of active/enabled docks</summary>
 			<description>Contains the names of docks which are created and loaded on start up</description>
 		</key>
+
+		<key name="language" type="s">
+			<default>''</default>
+			<summary>The language of the dock</summary>
+			<description>The code of the language the dock shows its texts in, e.g. "de", "es" or "en" for English. Empty for the language of the desktop. Read when the dock starts.</description>
+		</key>
 	</schema>
 
 	<!-- Only used to read the settings Dudes Plank (the old name) left at its old path -->

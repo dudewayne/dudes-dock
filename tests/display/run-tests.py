@@ -1459,6 +1459,46 @@ def debug_info(session):
     check(session, "report has no home folder", lambda: session.home not in text, lambda: text)
 
 
+def language(session):
+    """The language setting shows the dock in another language than the desktop's, without
+    passing it on in the environment to the applications the dock starts."""
+    locale = os.path.join(session.home, "locale")
+    os.makedirs(os.path.join(locale, "de", "LC_MESSAGES"))
+    shutil.copy(TOP + "/po/de.gmo", os.path.join(locale, "de", "LC_MESSAGES", "dudes-dock.mo"))
+    # An English desktop; in the C locale gettext translates nothing at all
+    available = subprocess.run(["locale", "-a"], capture_output=True, text=True).stdout.split()
+    if "en_US.utf8" not in available:
+        check(session, "skipped: the en_US.UTF-8 locale is not installed", lambda: True, lambda: "")
+        return
+    session.env.update(DUDES_DOCK_TEST_LOCALE_DIR=locale, LANG="en_US.UTF-8")
+    subprocess.run(["gsettings", "set", "io.github.dudewayne.dudesdock", "language", "'de'"],
+                   env=session.env, check=True)
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    session.spawn([os.environ.get("DUDES_DOCK", TOP + "/src/dudes-dock"), "--preferences"], "preferences")
+
+    def titles(window=None, depth=0):
+        """The titles of the windows, also inside of the window manager's frames."""
+        names = []
+        for child in (window or session.root).query_tree().children:
+            try:
+                name = session.prop(child, "_NET_WM_NAME")
+                if name:
+                    names.append(bytes(name).decode(errors="replace"))
+                if depth < 2:
+                    names += titles(child, depth + 1)
+            except error.XError:
+                pass
+        return names
+
+    check(session, "the preferences are in German", lambda: "Dudes Dock – Einstellungen" in titles(),
+          lambda: "window titles: %s\n%s" % (titles(), session.log("dock", r"WARN|CRIT|anguage")))
+    with open("/proc/%i/environ" % session.dock.pid, "rb") as f:
+        environment = f.read().split(b"\0")
+    check(session, "the environment has no LANGUAGE", lambda: not any(v.startswith(b"LANGUAGE=") for v in environment),
+          lambda: "LANGUAGE is set")
+
+
 # Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
 OLD_ITEMS = {
     "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
@@ -1547,6 +1587,7 @@ SCENARIOS += [("power docklet", power_docklet, (), "xephyr")]
 SCENARIOS += [("temperature docklet", temperature_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("debug info", debug_info, (), "xephyr")]
+SCENARIOS += [("language", language, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

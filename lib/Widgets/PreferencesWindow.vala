@@ -139,6 +139,8 @@ namespace DudesDock
 		unowned Gtk.Button btn_about;
 		[GtkChild]
 		unowned Gtk.Button btn_debug_info;
+		[GtkChild]
+		unowned Gtk.ComboBoxText cb_language;
 		uint debug_info_timer_id = 0U;
 		[GtkChild]
 		unowned Gtk.ComboBoxText cb_hidemode;
@@ -233,7 +235,8 @@ namespace DudesDock
 		
 		construct
 		{
-			var title = _("Preferences");
+			// For the window list and window switchers; the header bar shows the same
+			title = _("Dudes Dock Preferences");
 			
 			prefs = controller.prefs;
 			
@@ -423,11 +426,43 @@ namespace DudesDock
 					application.activate_action ("about", null);
 			});
 			btn_debug_info.clicked.connect (copy_debug_info);
+			init_language ();
 			destroy.connect (() => {
 				if (debug_info_timer_id > 0U) {
 					Source.remove (debug_info_timer_id);
 					debug_info_timer_id = 0U;
 				}
+			});
+		}
+		
+		void init_language ()
+		{
+			var settings = create_settings ("io.github.dudewayne.dudesdock");
+			
+			cb_language.append ("", _("Same as the desktop"));
+			foreach (var language in Languages.list_available (Build.GETTEXT_PACKAGE, Build.DATADIR + "/locale")) {
+				var label = (language.percent >= 100 ? language.name
+					: _("%s (%i%% translated)").printf (language.name, language.percent));
+				cb_language.append (language.code, label);
+			}
+			
+			var current = settings.get_string (Languages.SETTINGS_KEY);
+			if (!cb_language.set_active_id (current))
+				cb_language.set_active_id ("");
+			
+			cb_language.changed.connect (() => {
+				var code = cb_language.get_active_id () ?? "";
+				if (code == settings.get_string (Languages.SETTINGS_KEY))
+					return;
+				settings.set_string (Languages.SETTINGS_KEY, code);
+				
+				// Start again in the new language, the preferences open again there
+				unowned AbstractMain? app = (Application.get_default () as AbstractMain);
+				if (app != null)
+					Idle.add (() => {
+						app.restart ();
+						return Source.REMOVE;
+					});
 			});
 		}
 		

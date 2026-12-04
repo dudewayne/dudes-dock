@@ -177,7 +177,9 @@ namespace DudesDock
 
 		static void show_error (string title, string message)
 		{
-			var dialog = new Gtk.MessageDialog (null, 0, Gtk.MessageType.ERROR, Gtk.ButtonsType.CLOSE, "%s", title);
+			var dialog = new Gtk.MessageDialog (null, 0, Gtk.MessageType.ERROR, Gtk.ButtonsType.NONE, "%s", title);
+			// Not GTK's button, its text follows the desktop's language, not the dock's
+			dialog.add_button (_("_Close"), Gtk.ResponseType.CLOSE);
 			dialog.secondary_text = message;
 			dialog.response.connect (() => dialog.destroy ());
 			dialog.show ();

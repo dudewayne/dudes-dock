@@ -81,11 +81,12 @@ namespace DudesDock
 			
 			items.add (new Gtk.SeparatorMenuItem ());
 			
-			item = new Gtk.ImageMenuItem.from_stock (Gtk.Stock.PREFERENCES, null);
+			// Not GTK's stock items: those follow the desktop's language, not the dock's
+			item = create_menu_item (_("_Preferences"), "preferences-system");
 			item.activate.connect (() => Application.get_default ().activate_action ("preferences", null));
 			items.add (item);
 			
-			item = new Gtk.ImageMenuItem.from_stock (Gtk.Stock.ABOUT, null);
+			item = create_menu_item (_("_About"), "help-about");
 			item.activate.connect (() => Application.get_default ().activate_action ("about", null));
 			items.add (item);
 			
@@ -93,7 +94,7 @@ namespace DudesDock
 			if (!environment_is_session_desktop (XdgSessionDesktop.PANTHEON)) {
 				items.add (new Gtk.SeparatorMenuItem ());
 			
-				item = new Gtk.ImageMenuItem.from_stock (Gtk.Stock.QUIT, null);
+				item = create_menu_item (_("_Quit"), "application-exit");
 				item.activate.connect (() => Application.get_default ().activate_action ("quit", null));
 				items.add (item);
 			}

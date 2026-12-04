@@ -101,6 +101,7 @@ libdudesdock_la_VALASOURCES = \
 	Services/DebugInfo.vala \
 	Services/Environment.vala \
 	Services/EnvironmentSettings.vala \
+	Services/Languages.vala \
 	Services/Logger.vala \
 	Services/Migration.vala \
 	Services/Paths.vala \
