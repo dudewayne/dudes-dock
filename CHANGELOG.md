@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
 ### Added
 
 - *Media Player* docklet: shows the album art of what is playing in any player
@@ -113,7 +115,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/dudewayne/dudes-dock/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/dudewayne/dudes-dock/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/dudewayne/dudes-dock/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/dudewayne/dudes-dock/compare/v1.1.0...v1.2.0

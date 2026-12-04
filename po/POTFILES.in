@@ -24,6 +24,7 @@ lib/Factories/AbstractMain.vala
 lib/Items/ApplicationDockItem.vala
 lib/Items/FileDockItem.vala
 lib/Items/PlaceholderDockItem.vala
-lib/Items/PlankDockItem.vala
+lib/Items/DudesDockItem.vala
 lib/Widgets/PreferencesWindow.vala
+lib/Widgets/PreviewWindow.vala
 src/Main.vala

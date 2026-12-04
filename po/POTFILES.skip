@@ -16,6 +16,7 @@ lib/Factories/AbstractMain.c
 lib/Items/ApplicationDockItem.c
 lib/Items/FileDockItem.c
 lib/Items/PlaceholderDockItem.c
-lib/Items/PlankDockItem.c
+lib/Items/DudesDockItem.c
 lib/Widgets/PreferencesWindow.c
+lib/Widgets/PreviewWindow.c
 src/Main.c

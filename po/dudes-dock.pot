@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dudes-dock 1.1.0\n"
-"Report-Msgid-Bugs-To: https://bugs.launchpad.net/plank\n"
-"POT-Creation-Date: 2026-12-03 20:59+0100\n"
+"Project-Id-Version: dudes-dock 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
+"POT-Creation-Date: 2026-12-04 15:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,6 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/dudes-dock.appdata.xml.in:7 data/dudes-dock.desktop.in:3
+#: data/ui/preferences.ui:101
 msgid "Dudes Dock"
 msgstr ""
 
@@ -28,22 +29,22 @@ msgstr ""
 
 #: data/dudes-dock.appdata.xml.in:10
 msgid ""
-"Plank is meant to be the simplest dock on the planet. The goal is to provide "
-"just what a dock needs and absolutely nothing more."
+"Dudes Dock is a simple, good-looking dock: it keeps your favourite "
+"applications at hand, shows the running ones with previews of their windows, "
+"and offers docklets such as a clock, a CPU monitor, a battery meter, a media "
+"player, a clipboard history and the trash."
 msgstr ""
 
-#: data/dudes-dock.appdata.xml.in:14
+#: data/dudes-dock.appdata.xml.in:15
 msgid ""
-"It is, however, a library which can be extended to create other dock "
-"programs with more advanced features. Thus, Plank is the underlying "
-"technology for Docky (starting in version 3.0.0) and aims to provide all the "
-"core features while Docky extends it to add fancier things like Docklets, "
-"painters, settings dialogs, etc."
+"It remembers the icon size and zoom for each monitor and follows you when "
+"monitors are plugged in or out."
 msgstr ""
 
 #: data/dudes-dock.appdata.xml.in:19
 msgid ""
-"Dudes Dock is a fork of Plank by Robert Dyer, Rico Tzschichholz and others."
+"Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and "
+"others."
 msgstr ""
 
 #: data/dudes-dock.appdata.xml.in:24
@@ -62,7 +63,7 @@ msgstr ""
 msgid "start"
 msgstr ""
 
-#: data/dudes-dock.appdata.xml.in:40
+#: data/dudes-dock.appdata.xml.in:44
 msgid "Dudemeister"
 msgstr ""
 
@@ -70,177 +71,336 @@ msgstr ""
 msgid "Dock"
 msgstr ""
 
-#: data/ui/preferences.ui:82
-msgid "Theme:"
+#: data/ui/preferences.ui:139 data/ui/preferences.ui:330
+#: data/ui/preferences.ui:621
+msgid "Look"
 msgstr ""
 
-#: data/ui/preferences.ui:95
-msgid "Position:"
+#: data/ui/preferences.ui:169 data/ui/preferences.ui:640
+#: data/ui/preferences.ui:1094
+msgid "Position"
 msgstr ""
 
-#: data/ui/preferences.ui:122
-msgid "Left"
+#: data/ui/preferences.ui:199 data/ui/preferences.ui:1113
+#: data/ui/preferences.ui:1129 data/ui/preferences.ui:1465
+msgid "Hiding"
 msgstr ""
 
-#: data/ui/preferences.ui:123
-msgid "Right"
+#: data/ui/preferences.ui:229 data/ui/preferences.ui:1484
+#: data/ui/preferences.ui:1912
+msgid "Apps and windows"
 msgstr ""
 
-#: data/ui/preferences.ui:124
-msgid "Top"
+#: data/ui/preferences.ui:259 data/ui/preferences.ui:1931
+#: data/ui/preferences.ui:1971
+msgid "Docklets"
 msgstr ""
 
-#: data/ui/preferences.ui:125
-msgid "Bottom"
+#: data/ui/preferences.ui:289 data/ui/preferences.ui:1990
+#: data/ui/preferences.ui:2299
+msgid "General"
 msgstr ""
 
-#: data/ui/preferences.ui:139
-msgid "Alignment:"
+#: data/ui/preferences.ui:346
+msgid "Theme"
 msgstr ""
 
-#: data/ui/preferences.ui:152
-msgid "Fill"
-msgstr ""
-
-#: data/ui/preferences.ui:153 data/ui/preferences.ui:222
-msgid "Start"
-msgstr ""
-
-#: data/ui/preferences.ui:154 data/ui/preferences.ui:223
-msgid "End"
-msgstr ""
-
-#: data/ui/preferences.ui:155 data/ui/preferences.ui:224
-msgid "Center"
-msgstr ""
-
-#: data/ui/preferences.ui:168
-msgid "On Primary Display:"
-msgstr ""
-
-#: data/ui/preferences.ui:191
-msgid "Offset in percent from the center of the screen-edge"
-msgstr ""
-
-#: data/ui/preferences.ui:208
-msgid "Icon Alignment:"
-msgstr ""
-
-#: data/ui/preferences.ui:238
-msgid "Icon Size:"
-msgstr ""
-
-#: data/ui/preferences.ui:304
-msgid "Icon Zoom:"
-msgstr ""
-
-#: data/ui/preferences.ui:328
-msgid "Appearance"
-msgstr ""
-
-#: data/ui/preferences.ui:348
-msgid "Intellihide"
-msgstr ""
-
-#: data/ui/preferences.ui:349
-msgid "Autohide"
-msgstr ""
-
-#: data/ui/preferences.ui:350
-msgid "Dodge maximized window"
-msgstr ""
-
-#: data/ui/preferences.ui:351
-msgid "Window Dodge"
-msgstr ""
-
-#: data/ui/preferences.ui:352
-msgid "Dodge active window"
-msgstr ""
-
-#: data/ui/preferences.ui:378
-msgid "Hide Dock"
-msgstr ""
-
-#: data/ui/preferences.ui:394
-msgid "Hide Delay:"
-msgstr ""
-
-#: data/ui/preferences.ui:405
-msgid "Delay in ms before hiding the dock"
+#: data/ui/preferences.ui:379
+msgid "Icons"
 msgstr ""
 
 #: data/ui/preferences.ui:421
-msgid "Unhide Delay:"
+msgid "Icon size"
 msgstr ""
 
-#: data/ui/preferences.ui:432
-msgid "Delay in ms before showing the dock"
+#: data/ui/preferences.ui:429
+msgid "The size of the icons, in pixels"
 msgstr ""
 
-#: data/ui/preferences.ui:448
-msgid "Pressure Reveal:"
+#: data/ui/preferences.ui:493
+msgid "Zoom on hover"
 msgstr ""
 
-#: data/ui/preferences.ui:472
-msgid "Item Management"
+#: data/ui/preferences.ui:501
+msgid "Icons grow under the pointer, up to the size set here"
 msgstr ""
 
-#: data/ui/preferences.ui:488
-msgid "Show Unpinned:"
+#: data/ui/preferences.ui:568
+msgid "Remember per monitor"
 msgstr ""
 
-#: data/ui/preferences.ui:512
-msgid "Restrict to Workspace:"
+#: data/ui/preferences.ui:576
+msgid ""
+"Each monitor keeps its own icon size and zoom, used again when the dock is "
+"on it"
 msgstr ""
 
-#: data/ui/preferences.ui:537
-msgid "Lock Icons:"
+#: data/ui/preferences.ui:609 data/ui/preferences.ui:1082
+#: data/ui/preferences.ui:1453 data/ui/preferences.ui:1900
+msgid "Reset to defaults"
 msgstr ""
 
-#: data/ui/preferences.ui:561
-msgid "Automatic Pinning:"
+#: data/ui/preferences.ui:613 data/ui/preferences.ui:1086
+#: data/ui/preferences.ui:1457 data/ui/preferences.ui:1904
+msgid "Use the default values for the settings on this page"
 msgstr ""
 
-#: data/ui/preferences.ui:572
-msgid "Pin an application when its icon is moved on the dock"
+#: data/ui/preferences.ui:656
+msgid "Placement"
 msgstr ""
 
-#: data/ui/preferences.ui:586
-msgid "Show Tooltips:"
+#: data/ui/preferences.ui:698
+msgid "Screen edge"
 msgstr ""
 
-#: data/ui/preferences.ui:597
+#: data/ui/preferences.ui:706
+msgid "The edge of the screen the dock sits on"
+msgstr ""
+
+#: data/ui/preferences.ui:726
+msgid "Bottom"
+msgstr ""
+
+#: data/ui/preferences.ui:727
+msgid "Top"
+msgstr ""
+
+#: data/ui/preferences.ui:728
+msgid "Left"
+msgstr ""
+
+#: data/ui/preferences.ui:729
+msgid "Right"
+msgstr ""
+
+#: data/ui/preferences.ui:761
+msgid "Follow the primary monitor"
+msgstr ""
+
+#: data/ui/preferences.ui:769
+msgid "Keep the dock on whichever monitor is the primary one"
+msgstr ""
+
+#: data/ui/preferences.ui:818
+msgid "Monitor"
+msgstr ""
+
+#: data/ui/preferences.ui:826
+msgid "The monitor for the dock when it doesn't follow the primary one"
+msgstr ""
+
+#: data/ui/preferences.ui:865 data/ui/preferences.ui:907
+msgid "Alignment"
+msgstr ""
+
+#: data/ui/preferences.ui:915
+msgid "Where the dock sits along the edge, or whether it fills it"
+msgstr ""
+
+#: data/ui/preferences.ui:935 data/ui/preferences.ui:1064
+msgid "Center"
+msgstr ""
+
+#: data/ui/preferences.ui:936 data/ui/preferences.ui:1065
+msgid "Start"
+msgstr ""
+
+#: data/ui/preferences.ui:937 data/ui/preferences.ui:1066
+msgid "End"
+msgstr ""
+
+#: data/ui/preferences.ui:938
+msgid "Fill the edge"
+msgstr ""
+
+#: data/ui/preferences.ui:970
+msgid "Offset"
+msgstr ""
+
+#: data/ui/preferences.ui:978
+msgid "Moves a centered dock away from the middle of the edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1036
+msgid "Icon alignment"
+msgstr ""
+
+#: data/ui/preferences.ui:1044
+msgid "Where the icons sit in a dock that fills the edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1171
+msgid "Hide the dock"
+msgstr ""
+
+#: data/ui/preferences.ui:1179
+msgid "Make room for windows; the dock comes back at the screen edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1228
+msgid "When to hide"
+msgstr ""
+
+#: data/ui/preferences.ui:1236
+msgid "What makes the dock step aside"
+msgstr ""
+
+#: data/ui/preferences.ui:1256
+msgid "When the current app covers it"
+msgstr ""
+
+#: data/ui/preferences.ui:1257
+msgid "When any window covers it"
+msgstr ""
+
+#: data/ui/preferences.ui:1258
+msgid "When the active window covers it"
+msgstr ""
+
+#: data/ui/preferences.ui:1259
+msgid "When a window is maximized"
+msgstr ""
+
+#: data/ui/preferences.ui:1260
+msgid "Unless the pointer is over it"
+msgstr ""
+
+#: data/ui/preferences.ui:1292
+msgid "Hide delay"
+msgstr ""
+
+#: data/ui/preferences.ui:1300
+msgid "Milliseconds before the dock hides"
+msgstr ""
+
+#: data/ui/preferences.ui:1352
+msgid "Show delay"
+msgstr ""
+
+#: data/ui/preferences.ui:1360
+msgid "Milliseconds before the dock shows again"
+msgstr ""
+
+#: data/ui/preferences.ui:1412
+msgid "Push to show"
+msgstr ""
+
+#: data/ui/preferences.ui:1420
+msgid "Show the dock only when the pointer pushes against the screen edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1500
+msgid "Apps"
+msgstr ""
+
+#: data/ui/preferences.ui:1542
+msgid "Show running apps"
+msgstr ""
+
+#: data/ui/preferences.ui:1550
+msgid "Also show apps that aren't pinned while they're open"
+msgstr ""
+
+#: data/ui/preferences.ui:1599
+msgid "Current workspace only"
+msgstr ""
+
+#: data/ui/preferences.ui:1607
+msgid "Only show unpinned apps with a window on the current workspace"
+msgstr ""
+
+#: data/ui/preferences.ui:1656
+msgid "Pin when moved"
+msgstr ""
+
+#: data/ui/preferences.ui:1664
+msgid "Pin an app when its icon is moved on the dock"
+msgstr ""
+
+#: data/ui/preferences.ui:1713
+msgid "Lock icons"
+msgstr ""
+
+#: data/ui/preferences.ui:1721
+msgid "Prevent adding, removing and moving icons"
+msgstr ""
+
+#: data/ui/preferences.ui:1760
+msgid "Under the pointer"
+msgstr ""
+
+#: data/ui/preferences.ui:1802
+msgid "Show names"
+msgstr ""
+
+#: data/ui/preferences.ui:1810
 msgid "Show the name of an item when the pointer is over it"
 msgstr ""
 
-#: data/ui/preferences.ui:611
-msgid "Window Previews:"
+#: data/ui/preferences.ui:1859
+msgid "Window previews"
 msgstr ""
 
-#: data/ui/preferences.ui:622
+#: data/ui/preferences.ui:1867
+msgid "Show a preview of each open window when the pointer is over an app"
+msgstr ""
+
+#: data/ui/preferences.ui:1942
 msgid ""
-"Show a preview of each open window when the pointer is over an application"
+"Docklets are small tools on the dock. Drag one onto the dock, or double-"
+"click it to add it."
 msgstr ""
 
-#: data/ui/preferences.ui:636
+#: data/ui/preferences.ui:2006
 msgid "Startup"
 msgstr ""
 
-#: data/ui/preferences.ui:652
-msgid "Start at Login:"
+#: data/ui/preferences.ui:2048
+msgid "Start at login"
 msgstr ""
 
-#: data/ui/preferences.ui:663
+#: data/ui/preferences.ui:2056
 msgid "Start the dock automatically when you log in"
 msgstr ""
 
-#: data/ui/preferences.ui:675
-msgid "Behaviour"
+#: data/ui/preferences.ui:2095
+msgid "About"
 msgstr ""
 
-#: data/ui/preferences.ui:695
-msgid "Docklets"
+#: data/ui/preferences.ui:2137
+msgid "Version"
+msgstr ""
+
+#: data/ui/preferences.ui:2145
+msgid "The version of Dudes Dock that is running"
+msgstr ""
+
+#: data/ui/preferences.ui:2196
+msgid "Project page"
+msgstr ""
+
+#: data/ui/preferences.ui:2204
+msgid "News, releases and a place to report problems"
+msgstr ""
+
+#: data/ui/preferences.ui:2220
+msgid "Open"
+msgstr ""
+
+#: data/ui/preferences.ui:2254
+msgid "About Dudes Dock"
+msgstr ""
+
+#: data/ui/preferences.ui:2262
+msgid "Credits and license"
+msgstr ""
+
+#: data/ui/preferences.ui:2278
+msgid "Show"
+msgstr ""
+
+#: data/ui/preferences.ui:2310
+msgid "Dudes Dock Preferences"
 msgstr ""
 
 #: docklets/Applications/ApplicationsDockItem.vala:39
@@ -252,8 +412,8 @@ msgstr ""
 msgid "No applications available"
 msgstr ""
 
-#: docklets/Battery/BatteryDockItem.vala:47
-#: docklets/Battery/BatteryDockItem.vala:126
+#: docklets/Battery/BatteryDockItem.vala:53
+#: docklets/Battery/BatteryDockItem.vala:101
 msgid "No battery"
 msgstr ""
 
@@ -281,23 +441,23 @@ msgstr ""
 msgid "Keep recent clipboard entries."
 msgstr ""
 
-#: docklets/Clock/ClockDockItem.vala:254
+#: docklets/Clock/ClockDockItem.vala:253
 msgid "Di_gital Clock"
 msgstr ""
 
-#: docklets/Clock/ClockDockItem.vala:261
+#: docklets/Clock/ClockDockItem.vala:260
 msgid "24-Hour _Clock"
 msgstr ""
 
-#: docklets/Clock/ClockDockItem.vala:268
+#: docklets/Clock/ClockDockItem.vala:267
 msgid "Show _Date"
 msgstr ""
 
-#: docklets/Clock/ClockDocklet.vala:38
+#: docklets/Clock/ClockDocklet.vala:36
 msgid "Clock"
 msgstr ""
 
-#: docklets/Clock/ClockDocklet.vala:43
+#: docklets/Clock/ClockDocklet.vala:41
 msgid "What time is it?"
 msgstr ""
 
@@ -313,12 +473,66 @@ msgstr ""
 msgid "Show Desktop"
 msgstr ""
 
-#: docklets/Desktop/DesktopDocklet.vala:38
+#: docklets/Desktop/DesktopDocklet.vala:36
 msgid "Desktop"
 msgstr ""
 
-#: docklets/Desktop/DesktopDocklet.vala:43
+#: docklets/Desktop/DesktopDocklet.vala:41
 msgid "Show your Desktop."
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:380
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:492
+msgid "No media player is running"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:396
+#, c-format
+msgid "%s (paused)"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:398
+#, c-format
+msgid "%s (stopped)"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:498
+#, c-format
+msgid "Open %s"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:518
+msgid "_Previous"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:524
+msgid "P_ause"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:526
+msgid "_Play"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:531
+msgid "_Next"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:545
+#, c-format
+msgid "%s (playing)"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:559
+#, c-format
+msgid "_Show %s"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDocklet.vala:36
+msgid "Media Player"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDocklet.vala:41
+msgid "Shows what is playing; click to play or pause, scroll to skip."
 msgstr ""
 
 #: docklets/Trash/TrashDockItem.vala:87
@@ -410,14 +624,18 @@ msgstr ""
 msgid "Drop applications or files here"
 msgstr ""
 
-#: lib/Items/PlankDockItem.vala:74
+#: lib/Items/DudesDockItem.vala:74
 msgid "Get _Help Online..."
 msgstr ""
 
-#: lib/Items/PlankDockItem.vala:78
+#: lib/Items/DudesDockItem.vala:78
 msgid "_Translate This Application..."
 msgstr ""
 
-#: lib/Widgets/PreferencesWindow.vala:99
+#: lib/Widgets/PreferencesWindow.vala:217
 msgid "Preferences"
+msgstr ""
+
+#: lib/Widgets/PreviewWindow.vala:81
+msgid "Close"
 msgstr ""
