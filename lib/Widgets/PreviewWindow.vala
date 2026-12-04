@@ -58,7 +58,6 @@ namespace DudesDock
 				GLib.Object (window: window, xid: window.get_xid (), relief: Gtk.ReliefStyle.NONE);
 				this.thumb_width = thumb_width;
 				this.thumb_height = thumb_height;
-				area.set_size_request (thumb_width, thumb_height);
 				title.max_width_chars = int.max (8, thumb_width / 8);
 				refresh ();
 			}
@@ -98,13 +97,25 @@ namespace DudesDock
 
 			/**
 			 * Updates the title and takes a new snapshot of the window.
+			 *
+			 * The thumbnail is as high as the snapshot, so a window wider than
+			 * the thumbnail leaves no empty space below its title.
+			 *
+			 * @return whether the thumbnail changed its height
 			 */
-			public void refresh ()
+			public bool refresh ()
 			{
 				title.label = window.get_name () ?? "";
 				tooltip_text = title.label;
 				snapshot = take_snapshot ();
+
+				var height = (snapshot != null ? snapshot.get_height () : thumb_height);
+				int old_width, old_height;
+				area.get_size_request (out old_width, out old_height);
+				area.set_size_request (thumb_width, height);
 				area.queue_draw ();
+
+				return (old_height != height);
 			}
 
 			Cairo.ImageSurface? take_snapshot ()
@@ -404,6 +415,8 @@ namespace DudesDock
 				thumbnail.clicked.connect (thumbnail_clicked);
 				if (window.is_active ())
 					thumbnail.get_style_context ().add_class ("active");
+				// thumbnails of different heights line up at the top
+				thumbnail.valign = Gtk.Align.START;
 				box.pack_start (thumbnail, false, false, 0);
 				thumbnail.show ();
 			}
@@ -437,8 +450,12 @@ namespace DudesDock
 				return;
 			}
 
+			var resized = false;
 			foreach (unowned Gtk.Widget child in children)
-				((Thumbnail) child).refresh ();
+				resized |= ((Thumbnail) child).refresh ();
+			// keep the preview next to the item when it got higher or lower
+			if (resized)
+				place ();
 		}
 
 		void thumbnail_clicked (Gtk.Button button)

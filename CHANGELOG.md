@@ -16,6 +16,11 @@ called Dudes Plank.
   back to the theme as it was, and your own themes can be renamed and deleted.
 - The theme previews in the preferences follow changes of the theme.
 
+### Fixed
+
+- Window previews of windows wider than the preview no longer leave empty
+  space between the window's title and its picture.
+
 ## [1.5.1] - 2026-12-04
 
 ### Changed
