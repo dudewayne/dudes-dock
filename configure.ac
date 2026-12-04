@@ -369,6 +369,7 @@ docklets/Network/Makefile
 docklets/Timer/Makefile
 docklets/Trash/Makefile
 docklets/Volume/Makefile
+docklets/Workspaces/Makefile
 docs/Makefile
 po/Makefile.in
 tests/Makefile

@@ -1129,6 +1129,61 @@ def timer_docklet(session):
     session.move_pointer(x, max(0, y - 300))
 
 
+def workspaces_docklet(session):
+    """The Workspaces docklet goes to the next workspace on a click, back and forth on
+    scrolling without wrapping around, and to the one picked in its menu."""
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "workspaces.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://workspaces\n")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    current = lambda: (session.prop(session.root, "_NET_CURRENT_DESKTOP") or [None])[0]
+    count = (session.prop(session.root, "_NET_NUMBER_OF_DESKTOPS") or [0])[0]
+    if count < 3:
+        raise RuntimeError("the window manager has %i workspaces, the test needs 3 or more" % count)
+    details = lambda: "on workspace %s of %i\n%s" % (current(), count, session.log("dock", r"WARN|CRIT|Workspace"))
+
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+
+    def press(button, times=1):
+        for _ in range(times):
+            session.move_pointer(x, y)
+            xtest.fake_input(session.display, X.ButtonPress, button)
+            xtest.fake_input(session.display, X.ButtonRelease, button)
+            session.display.sync()
+            time.sleep(0.4)
+
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+    check(session, "starts on the first workspace", lambda: current() == 0, details)
+    press(1)
+    check(session, "a click goes to the next workspace", lambda: current() == 1, details)
+    press(5)
+    check(session, "scrolling down goes further", lambda: current() == 2, details)
+    press(4, 3)
+    check(session, "scrolling up stops at the first one", lambda: current() == 0, details)
+
+    # The menu lists the workspaces in order
+    press(3)
+    time.sleep(1)
+    for _ in range(count):
+        for kind in (X.KeyPress, X.KeyRelease):
+            xtest.fake_input(session.display, kind, session.display.keysym_to_keycode(XK.XK_Down))
+        session.display.sync()
+        time.sleep(0.2)
+    for kind in (X.KeyPress, X.KeyRelease):
+        xtest.fake_input(session.display, kind, session.display.keysym_to_keycode(XK.XK_Return))
+    session.display.sync()
+    check(session, "the menu goes to the last workspace", lambda: current() == count - 1, details)
+    press(1)
+    check(session, "a click on the last one goes back to the first", lambda: current() == 0, details)
+    session.move_pointer(x, max(0, y - 300))
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1332,6 +1387,7 @@ SCENARIOS += [("drives docklet", drives_docklet, (), "xephyr")]
 SCENARIOS += [("keep awake docklet", keep_awake_docklet, (), "xephyr")]
 SCENARIOS += [("network docklet", network_docklet, (), "xephyr")]
 SCENARIOS += [("timer docklet", timer_docklet, (), "xephyr")]
+SCENARIOS += [("workspaces docklet", workspaces_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

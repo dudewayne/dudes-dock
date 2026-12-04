@@ -30,6 +30,8 @@ docklets/Trash/TrashDockItem.vala
 docklets/Trash/TrashDocklet.vala
 docklets/Volume/VolumeDockItem.vala
 docklets/Volume/VolumeDocklet.vala
+docklets/Workspaces/WorkspacesDockItem.vala
+docklets/Workspaces/WorkspacesDocklet.vala
 lib/DragManager.vala
 lib/Factories/AbstractMain.vala
 lib/Items/ApplicationDockItem.vala

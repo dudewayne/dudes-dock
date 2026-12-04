@@ -12,4 +12,5 @@ SUBDIRS = \
 	Timer \
 	Trash \
 	Volume \
+	Workspaces \
 	$(NULL)

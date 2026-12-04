@@ -36,6 +36,9 @@ called Dudes Plank.
   right-click to choose from 1 minute to 1 hour, add 5 minutes or stop it, and
   scroll to add or take away a minute. When the time is up, the icon calls for
   attention and a notification tells you. It remembers the last time you chose.
+- *Workspaces* docklet: your workspaces as a grid with the current one filled
+  in, and the ones with windows lighter than the empty ones. Click to go to the
+  next workspace, scroll to go back and forth, right-click to pick one by name.
 
 ### Fixed
 

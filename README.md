@@ -12,7 +12,8 @@ from previews.
   to switch to it.
 - **Docklets:** Applications menu, Battery, Clipboard history (Clippy), Clock,
   CPU Monitor, Desktop, Keep Awake, Media Player, Network Monitor, Removable
-  Drives, Timer, Trash and Volume, with icons that show their live state.
+  Drives, Timer, Trash, Volume and Workspaces, with icons that show their live
+  state.
 - **Media Player:** shows the album art of what is playing (Spotify, Firefox,
   Rhythmbox, VLC and most other players); click to play or pause, scroll to
   skip tracks.
@@ -29,6 +30,8 @@ from previews.
 - **Timer:** click to start a countdown, click again to pause it; right-click
   to choose 1 minute to 1 hour, scroll to add or take away a minute. When the
   time is up the icon calls for attention and a notification tells you.
+- **Workspaces:** your workspaces as a small grid with the current one lit;
+  click for the next one, scroll to go back and forth, right-click to pick one.
 - **Themes:** Dudes Style (the default), Default, Matte and Transparent, with
   previews in the preferences. A theme editor makes your own: change colours,
   spacing, effects and animations and watch the dock follow as you edit.

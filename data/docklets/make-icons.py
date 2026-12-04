@@ -9,8 +9,8 @@
 a gradient, a gloss and a rim, and a white symbol with a soft drop shadow.
 
 The tile-*.svg files have no symbol: Clock, CPU Monitor and Battery draw their
-changing part on top of them, and so do Volume, Keep Awake, Network Monitor
-and Timer. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
+changing part on top of them, and so do Volume, Keep Awake, Network Monitor,
+Timer and Workspaces. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
 """
 import os
 
@@ -31,6 +31,7 @@ COLORS = {
     "brown":    ("#e3b48a", "#a0612f", "#4c2410", "#f8e6d6", "#2f150a"),
     "cyan":     ("#8ee8ff", "#1aa6d6", "#064a66", "#dcf8ff", "#033044"),
     "violet":   ("#e3a3ff", "#a43fd6", "#4a0d6e", "#f6e3ff", "#2e0645"),
+    "gold":     ("#ffe27a", "#dba312", "#6e4a00", "#fff4d1", "#452e00"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -179,6 +180,12 @@ STOPWATCH_DETAILS = ('<path d="M64 68V40a28 28 0 0 1 28 28z" fill="#e3a3ff"/>'
                      '<path d="M64 68V44" fill="none" stroke="#4a0d6e" stroke-width="5" stroke-linecap="round"/>'
                      '<circle cx="64" cy="68" r="5" fill="#4a0d6e"/>')
 
+# Four workspaces: the current one white, the others lighter when they have windows
+WORKSPACE_CURRENT = '<rect x="24" y="26" width="38" height="32" rx="6" stroke="none"/>'
+WORKSPACE_OTHERS = ('<rect x="66" y="26" width="38" height="32" rx="6" fill="#fff" fill-opacity=".55"/>'
+                    '<rect x="24" y="62" width="38" height="32" rx="6" fill="#fff" fill-opacity=".3"/>'
+                    '<rect x="66" y="62" width="38" height="32" rx="6" fill="#fff" fill-opacity=".55"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -197,7 +204,9 @@ ICONS = {
     "keepawake": ("brown", symbol("brown", CUP + STEAM)),
     "network": ("cyan", symbol("cyan", NETWORK_GRAPH) + accent(NETWORK_DETAILS)),
     "timer": ("violet", symbol("violet", STOPWATCH) + accent(STOPWATCH_DETAILS)),
+    "workspaces": ("gold", symbol("gold", WORKSPACE_CURRENT) + accent(WORKSPACE_OTHERS)),
     "tile-teal": ("teal", ""),
+    "tile-gold": ("gold", ""),
     "tile-violet": ("violet", ""),
     "tile-cyan": ("cyan", ""),
     "tile-brown": ("brown", ""),
