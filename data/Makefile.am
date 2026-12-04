@@ -25,6 +25,8 @@ EXTRA_DIST = \
 	docklets/drives.svg \
 	docklets/keepawake.svg \
 	docklets/tile-brown.svg \
+	docklets/network.svg \
+	docklets/tile-cyan.svg \
 	docklets/tile-coral.svg \
 	docklets/tile-charcoal.svg \
 	docklets/tile-teal.svg \

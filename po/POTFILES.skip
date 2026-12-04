@@ -13,6 +13,8 @@ docklets/KeepAwake/KeepAwakeDockItem.c
 docklets/KeepAwake/KeepAwakeDocklet.c
 docklets/MediaPlayer/MediaPlayerDockItem.c
 docklets/MediaPlayer/MediaPlayerDocklet.c
+docklets/Network/NetworkDockItem.c
+docklets/Network/NetworkDocklet.c
 docklets/Trash/TrashDockItem.c
 docklets/Trash/TrashDocklet.c
 docklets/Volume/VolumeDockItem.c

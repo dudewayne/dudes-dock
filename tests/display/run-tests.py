@@ -975,6 +975,106 @@ def keep_awake_docklet(session):
     session.move_pointer(x, max(0, y - 300))
 
 
+NET_ROUTE = ("Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT\n"
+             "eth9\t00000000\t0101A8C0\t0003\t0\t0\t100\t00000000\t0\t0\t0\n"
+             "eth9\t0001A8C0\t00000000\t0001\t0\t0\t100\t00FFFFFF\t0\t0\t0\n")
+NET_DEV = ("Inter-|   Receive                                                |  Transmit\n"
+           " face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls"
+           " carrier compressed\n"
+           "    lo: 99999999 5 0 0 0 0 0 0 99999999 5 0 0 0 0 0 0\n"
+           "  eth9: %i 100 0 0 0 0 0 0 %i 100 0 0 0 0 0 0\n")
+
+
+def network_docklet(session):
+    """The Network Monitor docklet draws the traffic of the interface with the default
+    route, and is dimmed while there is none. It reads the test's own /proc/net files."""
+    proc_net = os.path.join(session.home, "proc-net")
+    os.mkdir(proc_net)
+
+    def write(name, text):
+        # replaced in one go, so the dock never reads half a file
+        with open(os.path.join(proc_net, name + ".new"), "w") as f:
+            f.write(text)
+        os.replace(os.path.join(proc_net, name + ".new"), os.path.join(proc_net, name))
+
+    counters = [1000000, 500000]
+    write("route", NET_ROUTE)
+    write("dev", NET_DEV % tuple(counters))
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "network.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://network\n")
+    session.env["DUDES_DOCK_TEST_PROC_NET"] = proc_net
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def tile():
+        """The pixels of the tile, as rows of (red, green, blue), found by its cyan."""
+        window = session.dock_window()
+        if not window:
+            return []
+        try:
+            g = window.get_geometry()
+            data = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap,
+                                                                   0xffffffff).data
+        except error.XError:
+            return []
+        pixel = lambda x, y: (data[(y * g.width + x) * 4 + 2], data[(y * g.width + x) * 4 + 1],
+                              data[(y * g.width + x) * 4])
+        cyan = [(x, y) for y in range(0, g.height, 2) for x in range(0, g.width, 2)
+                if (lambda r, gr, b: b > r + 50 and gr > r + 30)(*pixel(x, y))]
+        if not cyan:
+            return []
+        left, right = min(x for x, _ in cyan), max(x for x, _ in cyan)
+        top, bottom = min(y for _, y in cyan), max(y for _, y in cyan)
+        return [[pixel(x, y) for x in range(left, right + 1)] for y in range(top, bottom + 1)]
+
+    def upper_half(test):
+        """How many pixels in the upper half of the graph pass the test."""
+        rows = tile()
+        # the graph spans 34 to 96 of the 112 units the tile is high
+        top, bottom = len(rows) * 30 // 112, len(rows) * 62 // 112
+        return sum(1 for row in rows[top:bottom] for p in row if test(*p))
+
+    def above_baseline(test):
+        """How many pixels above the bottom line of the graph pass the test."""
+        rows = tile()
+        # the bottom line runs at 89 of the 112 units the tile is high
+        return sum(1 for row in rows[:len(rows) * 80 // 112] for p in row if test(*p))
+
+    white = lambda r, g, b: min(r, g, b) > 220
+    amber = lambda r, g, b: r > 220 and 170 < g < 230 and b < 160
+    bright = lambda: any(b > 180 and b > r + 80 for row in tile() for r, g, b in row)
+    details = lambda: "white %i amber %i bright %s\n%s" % (upper_half(white), above_baseline(amber), bright(),
+                                                          session.log("dock", r"WARN|CRIT|Network"))
+
+    check(session, "a quiet connection draws a flat graph", lambda: bright() and upper_half(white) == 0
+          and above_baseline(amber) == 0, details)
+
+    # 300 kB/s down and 120 kB/s up, written every 0.2 s
+    stop = []
+
+    def traffic():
+        while not stop:
+            counters[0] += 60000
+            counters[1] += 24000
+            write("dev", NET_DEV % tuple(counters))
+            time.sleep(0.2)
+
+    import threading
+    thread = threading.Thread(target=traffic, daemon=True)
+    thread.start()
+    try:
+        check(session, "draws the download", lambda: upper_half(white) > 20, details)
+        check(session, "draws the upload", lambda: above_baseline(amber) > 20, details)
+    finally:
+        stop.append(True)
+        thread.join()
+
+    write("route", NET_ROUTE.split("\n")[0] + "\n")
+    check(session, "is dimmed without a connection", lambda: tile() == [] or not bright(), details)
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1176,6 +1276,7 @@ SCENARIOS += [("media player docklet", media_player, (), "xephyr")]
 SCENARIOS += [("volume docklet", volume_docklet, (), "xephyr")]
 SCENARIOS += [("drives docklet", drives_docklet, (), "xephyr")]
 SCENARIOS += [("keep awake docklet", keep_awake_docklet, (), "xephyr")]
+SCENARIOS += [("network docklet", network_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

@@ -21,6 +21,8 @@ docklets/KeepAwake/KeepAwakeDockItem.vala
 docklets/KeepAwake/KeepAwakeDocklet.vala
 docklets/MediaPlayer/MediaPlayerDockItem.vala
 docklets/MediaPlayer/MediaPlayerDocklet.vala
+docklets/Network/NetworkDockItem.vala
+docklets/Network/NetworkDocklet.vala
 docklets/Trash/TrashDockItem.vala
 docklets/Trash/TrashDocklet.vala
 docklets/Volume/VolumeDockItem.vala

@@ -8,6 +8,7 @@ SUBDIRS = \
 	Drives \
 	KeepAwake \
 	MediaPlayer \
+	Network \
 	Trash \
 	Volume \
 	$(NULL)

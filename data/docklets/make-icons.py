@@ -9,7 +9,8 @@
 a gradient, a gloss and a rim, and a white symbol with a soft drop shadow.
 
 The tile-*.svg files have no symbol: Clock, CPU Monitor and Battery draw their
-changing part on top of them, and so do Volume and Keep Awake. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
+changing part on top of them, and so do Volume, Keep Awake and Network
+Monitor. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
 """
 import os
 
@@ -28,6 +29,7 @@ COLORS = {
     "green":    ("#a6f59a", "#38b24e", "#0b5a1f", "#e2ffdc", "#063a12"),
     "indigo":   ("#a9b1ff", "#4f5ad8", "#1b2078", "#e5e8ff", "#11144f"),
     "brown":    ("#e3b48a", "#a0612f", "#4c2410", "#f8e6d6", "#2f150a"),
+    "cyan":     ("#8ee8ff", "#1aa6d6", "#064a66", "#dcf8ff", "#033044"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -153,6 +155,20 @@ CUP = ('<path d="M34 54h52v22a24 24 0 0 1-24 24h-4a24 24 0 0 1-24-24z" stroke="n
 STEAM = "".join('<path d="M%i 44c-9-7 9-15 0-26" fill="none" stroke-width="6" stroke-linecap="round"/>' % x
                 for x in (48, 60, 72))
 
+# Network Monitor: the download as a white area and the upload as an amber line,
+# over the last 30 seconds; the docklet draws the same with the real traffic
+DOWNLOAD = [0.15, 0.2, 0.5, 0.8, 0.65, 0.9, 0.7, 0.4, 0.55, 0.85, 1.0, 0.75, 0.5, 0.3, 0.45, 0.6]
+UPLOAD = [0.05, 0.1, 0.15, 0.3, 0.2, 0.25, 0.15, 0.1, 0.2, 0.35, 0.3, 0.2, 0.15, 0.1, 0.15, 0.2]
+
+
+def graph_points(values):
+    return " ".join("%.1f %.1f" % (22 + 84 * i / (len(values) - 1), 96 - 62 * v) for i, v in enumerate(values))
+
+
+NETWORK_GRAPH = '<path d="M22 96L%sL106 96z" stroke="none"/>' % graph_points(DOWNLOAD).replace(" ", ",", 1)
+NETWORK_DETAILS = ('<path d="M%s" fill="none" stroke="#ffcf7a" stroke-width="5" stroke-linejoin="round" '
+                   'stroke-linecap="round"/>' % graph_points(UPLOAD))
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -169,7 +185,9 @@ ICONS = {
     "tile-charcoal": ("charcoal", ""),
     "drives": ("indigo", symbol("indigo", USB_STICK) + accent(USB_DETAILS)),
     "keepawake": ("brown", symbol("brown", CUP + STEAM)),
+    "network": ("cyan", symbol("cyan", NETWORK_GRAPH) + accent(NETWORK_DETAILS)),
     "tile-teal": ("teal", ""),
+    "tile-cyan": ("cyan", ""),
     "tile-brown": ("brown", ""),
     "tile-green": ("green", ""),
 }

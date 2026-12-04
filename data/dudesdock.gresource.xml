@@ -35,6 +35,8 @@
 		<file alias="img/docklets/drives.svg" compressed="true" preprocess="xml-stripblanks">docklets/drives.svg</file>
 		<file alias="img/docklets/keepawake.svg" compressed="true" preprocess="xml-stripblanks">docklets/keepawake.svg</file>
 		<file alias="img/docklets/tile-brown.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-brown.svg</file>
+		<file alias="img/docklets/network.svg" compressed="true" preprocess="xml-stripblanks">docklets/network.svg</file>
+		<file alias="img/docklets/tile-cyan.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-cyan.svg</file>
 		<file alias="img/docklets/tile-coral.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-coral.svg</file>
 		<file alias="img/docklets/tile-charcoal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-charcoal.svg</file>
 		<file alias="img/docklets/tile-teal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-teal.svg</file>

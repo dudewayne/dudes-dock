@@ -27,6 +27,10 @@ called Dudes Plank.
   the computer doesn't go to sleep on its own, until you click again. The cup
   on the icon steams while it is on. Right-click to keep the computer awake for
   30 minutes, 1 hour or 2 hours.
+- *Network Monitor* docklet: a graph of the download (white) and upload
+  (amber) speed of your internet connection over the last 30 seconds. Hover it
+  for the connection's name and the current speeds, click it for the network
+  settings. Without a connection the icon is dimmed.
 
 ### Fixed
 
