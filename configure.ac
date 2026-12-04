@@ -163,6 +163,13 @@ AC_SUBST(GNOMEMENU3_VALAFLAGS)
 
 PKG_CHECK_MODULES(GNOMEMENU3, $GNOMEMENU3_PKGS)
 
+# The Volume docklet talks to PulseAudio or PipeWire's PulseAudio server
+PULSE_PKGS="libpulse libpulse-mainloop-glib"
+PULSE_VALAFLAGS="--pkg libpulse --pkg libpulse-mainloop-glib"
+AC_SUBST(PULSE_VALAFLAGS)
+
+PKG_CHECK_MODULES(PULSE, $PULSE_PKGS)
+
 # -----------------------------------------------------------
 # GLib Resources
 # -----------------------------------------------------------
@@ -357,6 +364,7 @@ docklets/CPUMonitor/Makefile
 docklets/Desktop/Makefile
 docklets/MediaPlayer/Makefile
 docklets/Trash/Makefile
+docklets/Volume/Makefile
 docs/Makefile
 po/Makefile.in
 tests/Makefile

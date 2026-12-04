@@ -692,6 +692,159 @@ def media_player(session):
     check(session, "shows its own icon when the player quits", lambda: shows(pink) and not shows(blue), details)
 
 
+SOUND_SINKS = """context.objects = [
+    { factory = spa-node-factory args = { factory.name = support.node.driver node.name = Dummy-Driver
+      priority.driver = 20000 } }
+    { factory = adapter args = { factory.name = support.null-audio-sink node.name = speakers
+      node.description = "Test Speakers" media.class = Audio/Sink audio.position = [ FL FR ] } }
+    { factory = adapter args = { factory.name = support.null-audio-sink node.name = headphones
+      node.description = "Test Headphones" media.class = Audio/Sink audio.position = [ FL FR ] } }
+"""
+
+
+def start_sound(session):
+    """Starts a sound server of the session's own: PipeWire with two outputs and no sound
+    cards, its PulseAudio server and WirePlumber, which keeps the default output."""
+    missing = [p for p in ("pipewire", "pipewire-pulse", "wireplumber", "pactl") if not shutil.which(p)]
+    if missing:
+        raise RuntimeError("needs %s (packages pipewire, pipewire-pulse, wireplumber, pulseaudio-utils)"
+                           % ", ".join(missing))
+    pipewire_conf = os.path.join(session.home, "pipewire")
+    os.mkdir(pipewire_conf)
+    for name in ("client.conf", "pipewire-pulse.conf"):
+        shutil.copy("/usr/share/pipewire/" + name, pipewire_conf)
+    with open("/usr/share/pipewire/pipewire.conf") as f:
+        conf = f.read()
+    with open(os.path.join(pipewire_conf, "pipewire.conf"), "w") as f:
+        f.write(conf.replace("context.objects = [", SOUND_SINKS, 1))
+    # WirePlumber 0.4 reads one folder; without the monitors it leaves the real devices alone
+    wireplumber_conf = os.path.join(session.home, "wireplumber")
+    shutil.copytree("/usr/share/wireplumber", wireplumber_conf)
+    with open(os.path.join(wireplumber_conf, "main.lua.d/51-tests.lua"), "w") as f:
+        f.write("alsa_monitor.enabled = false\nv4l2_monitor.enabled = false\nlibcamera_monitor.enabled = false\n")
+    with open(os.path.join(wireplumber_conf, "bluetooth.lua.d/51-tests.lua"), "w") as f:
+        f.write("bluez_monitor.enabled = false\n")
+    env = dict(session.env, PIPEWIRE_CONFIG_DIR=pipewire_conf, WIREPLUMBER_CONFIG_DIR=wireplumber_conf)
+    session.spawn(["pipewire"], "pipewire", env=env)
+    session.spawn(["wireplumber"], "wireplumber", env=env)
+    pulse = session.spawn(["pipewire-pulse"], "pipewire-pulse", env=env)
+    if not wait_for(lambda: pactl(session, "get-default-sink") in ("speakers", "headphones")):
+        raise RuntimeError("the sound server did not start:\n%s%s%s" % (
+            session.log("pipewire"), session.log("wireplumber"), session.log("pipewire-pulse")))
+    return pulse, env
+
+
+def pactl(session, *args):
+    result = subprocess.run(["pactl", *args], env=session.env, capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def sink_volume(session, sink):
+    """The volume of an output in percent, or None."""
+    match = re.search(r"(\d+)%", pactl(session, "get-sink-volume", sink) or "")
+    return int(match.group(1)) if match else None
+
+
+def volume_docklet(session):
+    """The Volume docklet changes the volume of the default output on scrolling, mutes it on a
+    click, shows changes made elsewhere, follows a new default output and comes back after
+    the sound server restarts."""
+    pulse, sound_env = start_sound(session)
+    pactl(session, "set-default-sink", "speakers")
+    pactl(session, "set-sink-volume", "speakers", "40%")
+    pactl(session, "set-sink-volume", "headphones", "60%")
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "volume.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://volume\n")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def bar():
+        """The share of the volume bar that is white, from 0 to 1, or None without a bar."""
+        window = session.dock_window()
+        if not window:
+            return None
+        try:
+            g = window.get_geometry()
+            data = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap,
+                                                                   0xffffffff).data
+        except error.XError:
+            return None
+        pixel = lambda x, y: (data[(y * g.width + x) * 4 + 2], data[(y * g.width + x) * 4 + 1],
+                              data[(y * g.width + x) * 4])
+        # The tile is the only green on the dock; zoomed while hovered, so find it each time
+        green = [(x, y) for y in range(0, g.height, 2) for x in range(0, g.width, 2)
+                 if (lambda r, gr, b: gr > r + 40 and gr > b + 40)(*pixel(x, y))]
+        if not green:
+            return None
+        left, right = min(x for x, _ in green), max(x for x, _ in green)
+        top, bottom = min(y for _, y in green), max(y for _, y in green)
+        # In the 128 units of the icon the tile spans 7 to 121 across and 5 to 117 down,
+        # and the bar 30 to 98 across at 96 to 104 down
+        unit_x, unit_y = (right - left) / 114, (bottom - top) / 112
+        x0, x1 = int(left + (30 - 7 + 2) * unit_x), int(left + (98 - 7 - 2) * unit_x)
+        # the row through the middle of the bar, which is only a few pixels high when small
+        best = None
+        for y in range(int(top + 93 * unit_y), int(top + 97 * unit_y) + 1):
+            pixels = [pixel(x, y) for x in range(x0, x1)]
+            white = sum(1 for r, gr, b in pixels if min(r, gr, b) > 215)
+            track = sum(1 for r, gr, b in pixels if gr > r + 15 or min(r, gr, b) > 215)
+            if track >= len(pixels) * 0.8 and white and (best is None or white / len(pixels) > best):
+                best = white / len(pixels)
+        return best
+
+    near = lambda share: lambda: bar() is not None and abs(bar() - share) < 0.1
+    details = lambda: "bar %s, speakers %s%% muted %s, headphones %s%%, default %s\n%s" % (
+        bar(), sink_volume(session, "speakers"), pactl(session, "get-sink-mute", "speakers"),
+        sink_volume(session, "headphones"), pactl(session, "get-default-sink"),
+        session.log("dock", r"WARN|CRIT|Volume")) + "pointer %s popups %s dock %s" % (
+        (lambda q: (q.root_x, q.root_y))(session.root.query_pointer()), session.popups(), session.dock_geometry())
+
+    check(session, "shows the volume", near(0.4), details)
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+
+    def press(button, times=1):
+        for _ in range(times):
+            # the nested X server's pointer follows the real one over its window
+            session.move_pointer(x, y)
+            xtest.fake_input(session.display, X.ButtonPress, button)
+            xtest.fake_input(session.display, X.ButtonRelease, button)
+            session.display.sync()
+            time.sleep(0.2)
+
+    press(4)
+    check(session, "scrolling up raises the volume by 5%", lambda: sink_volume(session, "speakers") == 45, details)
+    press(5, 3)
+    check(session, "scrolling down lowers it", lambda: sink_volume(session, "speakers") == 30, details)
+    press(1)
+    check(session, "a click mutes", lambda: pactl(session, "get-sink-mute", "speakers") == "Mute: yes", details)
+    press(1)
+    check(session, "another click unmutes", lambda: pactl(session, "get-sink-mute", "speakers") == "Mute: no",
+          details)
+    pactl(session, "set-sink-volume", "speakers", "80%")
+    check(session, "shows a volume changed elsewhere", near(0.8), details)
+    pactl(session, "set-default-sink", "headphones")
+    check(session, "shows the new default output", near(0.6), details)
+    press(4)
+    check(session, "changes the new default output", lambda: sink_volume(session, "headphones") == 65
+          and sink_volume(session, "speakers") == 80, details)
+
+    # A restart of the sound server, e.g. after an update
+    pulse.terminate()
+    pulse.wait()
+    check(session, "shows no volume without a sound server", lambda: bar() is None, details)
+    session.spawn(["pipewire-pulse"], "pipewire-pulse-2", env=sound_env)
+    check(session, "shows the volume again after the restart", near(0.65), details)
+    press(5)
+    check(session, "changes the volume after the restart", lambda: sink_volume(session, "headphones") == 60, details)
+    session.move_pointer(x, max(0, y - 300))
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -890,6 +1043,7 @@ SCENARIOS += [("Gtk+ theme dropped", gtk_theme_dropped, (), "xephyr")]
 SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
 SCENARIOS += [("theme editor", theme_editor, (), "xephyr")]
 SCENARIOS += [("media player docklet", media_player, (), "xephyr")]
+SCENARIOS += [("volume docklet", volume_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

@@ -9,7 +9,7 @@
 a gradient, a gloss and a rim, and a white symbol with a soft drop shadow.
 
 The tile-*.svg files have no symbol: Clock, CPU Monitor and Battery draw their
-changing part on top of them. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
+changing part on top of them, and so does Volume. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
 """
 import os
 
@@ -25,6 +25,7 @@ COLORS = {
     "charcoal": ("#7c848f", "#3a4048", "#15181c", "#dfe3e8", "#0a0c0e"),
     "teal":     ("#7ff0dc", "#17a897", "#054d45", "#dcfff8", "#033530"),
     "pink":     ("#ffa3d8", "#e0389a", "#7a0a4a", "#ffe0f1", "#4d0530"),
+    "green":    ("#a6f59a", "#38b24e", "#0b5a1f", "#e2ffdc", "#063a12"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -126,6 +127,15 @@ NOTES = ('<ellipse cx="46" cy="88" rx="14" ry="10.5" transform="rotate(-22 46 88
          '<rect x="93" y="26" width="7" height="51" stroke="none"/>'
          '<path d="M53 35L100 24v15L53 50z" stroke="none"/>')
 
+# A speaker with three sound waves, and the volume as a bar below; the Volume
+# docklet draws the same shapes with the current level
+SPEAKER = ('<rect x="26" y="44" width="18" height="24" rx="4" stroke="none"/>'
+           '<path d="M40 44L62 27a2 2 0 0 1 3 1.6v54.8a2 2 0 0 1-3 1.6L40 68z" stroke="none"/>')
+WAVES = "".join('<path d="M%.1f %.1fA%i %i 0 0 1 %.1f %.1f" fill="none" stroke-width="8" stroke-linecap="round"/>'
+                % (58 + r * 0.7071, 56 - r * 0.7071, r, r, 58 + r * 0.7071, 56 + r * 0.7071) for r in (18, 30, 42))
+VOLUME_BAR = ('<rect x="30" y="96" width="68" height="8" rx="4" fill="#fff" fill-opacity=".22"/>'
+              '<rect x="30" y="96" width="48" height="8" rx="4" fill="#fff"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -137,9 +147,11 @@ ICONS = {
     "cpumonitor": ("charcoal", accent(CPU_DETAILS)),
     "battery": ("teal", symbol("teal", BATTERY) + accent(BATTERY_DETAILS)),
     "mediaplayer": ("pink", symbol("pink", NOTES)),
+    "volume": ("green", symbol("green", SPEAKER + WAVES) + accent(VOLUME_BAR)),
     "tile-coral": ("coral", ""),
     "tile-charcoal": ("charcoal", ""),
     "tile-teal": ("teal", ""),
+    "tile-green": ("green", ""),
 }
 
 for name, (color, content) in ICONS.items():

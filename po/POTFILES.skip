@@ -11,6 +11,8 @@ docklets/MediaPlayer/MediaPlayerDockItem.c
 docklets/MediaPlayer/MediaPlayerDocklet.c
 docklets/Trash/TrashDockItem.c
 docklets/Trash/TrashDocklet.c
+docklets/Volume/VolumeDockItem.c
+docklets/Volume/VolumeDocklet.c
 lib/DragManager.c
 lib/Factories/AbstractMain.c
 lib/Items/ApplicationDockItem.c

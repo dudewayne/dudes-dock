@@ -7,7 +7,7 @@ Report problems and ideas at <https://github.com/dudewayne/dudes-dock/issues>.
 On Linux Mint 22 or Ubuntu 24.04, install the build dependencies:
 
 ```bash
-sudo apt install autoconf automake autopoint build-essential gettext libtool libxml2-utils valac libbamf3-dev libdbusmenu-glib-dev libdbusmenu-gtk3-dev libgee-0.8-dev libgnome-menu-3-dev libgtk-3-dev libwnck-3-dev libxfixes-dev libxi-dev
+sudo apt install autoconf automake autopoint build-essential gettext libtool libxml2-utils valac libbamf3-dev libdbusmenu-glib-dev libdbusmenu-gtk3-dev libgee-0.8-dev libgnome-menu-3-dev libgtk-3-dev libwnck-3-dev libxfixes-dev libxi-dev libpulse-dev
 ```
 
 The path of the checkout must not contain spaces; libtool breaks on them.
@@ -32,11 +32,13 @@ make -j"$(nproc)"
 | Command | Does |
 | --- | --- |
 | `tests/run-unit-tests.sh` | the unit tests |
-| `tests/display/run-tests.py` | runs the built dock in nested X servers and checks display changes, monitors, the start at login, window previews, themes, the preferences window and the Media Player docklet (with a fake player); `-k TEXT` runs only the matching scenarios |
+| `tests/display/run-tests.py` | runs the built dock in nested X servers and checks display changes, monitors, the start at login, window previews, themes, the preferences window, the Media Player docklet (with a fake player) and the Volume docklet (with a sound server of its own); `-k TEXT` runs only the matching scenarios |
 
 The display tests need `xserver-xephyr`, `python3-xlib` and `python3-gi`; the
 monitor scenarios also need `xserver-xorg-video-dummy` and are skipped without
-it. GitHub runs both on every push, see
+it. The Volume scenario needs `pipewire`, `pipewire-pulse`, `wireplumber` and
+`pulseaudio-utils`; it starts its own sound server without sound cards. GitHub
+runs both on every push, see
 [.github/workflows/checks.yml](.github/workflows/checks.yml), and also builds
 the `.deb` and starts the dock from it.
 
@@ -54,7 +56,7 @@ libtool --mode=execute gdb --args src/dudes-dock -d
 | --- | --- |
 | `lib/` | the dock itself (namespace `DudesDock`, library `libdudesdock`) |
 | `src/` | the `dudes-dock` program |
-| `docklets/` | Applications, Battery, Clippy, Clock, CPU Monitor, Desktop, Media Player, Trash |
+| `docklets/` | Applications, Battery, Clippy, Clock, CPU Monitor, Desktop, Media Player, Trash, Volume |
 | `data/` | settings schema, themes, icons, the preferences window |
 | `tests/` | unit tests and display tests |
 

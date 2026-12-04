@@ -7,4 +7,5 @@ SUBDIRS = \
 	Desktop \
 	MediaPlayer \
 	Trash \
+	Volume \
 	$(NULL)

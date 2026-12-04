@@ -21,9 +21,11 @@ EXTRA_DIST = \
 	docklets/cpumonitor.svg \
 	docklets/battery.svg \
 	docklets/mediaplayer.svg \
+	docklets/volume.svg \
 	docklets/tile-coral.svg \
 	docklets/tile-charcoal.svg \
 	docklets/tile-teal.svg \
+	docklets/tile-green.svg \
 	docklets/make-icons.py \
 	ui/preferences.ui \
 	$(NULL)

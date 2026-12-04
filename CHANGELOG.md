@@ -15,6 +15,10 @@ called Dudes Plank.
   with Dudes Dock is copied first under a name you choose. *Undo Changes* goes
   back to the theme as it was, and your own themes can be renamed and deleted.
 - The theme previews in the preferences follow changes of the theme.
+- *Volume* docklet: shows the volume of your speakers or headphones. Scroll
+  over it to change the volume, click to mute, middle-click for the sound
+  settings. Right-click to switch to another output. Works with PipeWire and
+  PulseAudio.
 
 ### Fixed
 

@@ -19,6 +19,8 @@ docklets/MediaPlayer/MediaPlayerDockItem.vala
 docklets/MediaPlayer/MediaPlayerDocklet.vala
 docklets/Trash/TrashDockItem.vala
 docklets/Trash/TrashDocklet.vala
+docklets/Volume/VolumeDockItem.vala
+docklets/Volume/VolumeDocklet.vala
 lib/DragManager.vala
 lib/Factories/AbstractMain.vala
 lib/Items/ApplicationDockItem.vala
