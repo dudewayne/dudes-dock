@@ -114,6 +114,7 @@ libdudesdock_la_VALASOURCES = \
 	Widgets/PoofWindow.vala \
 	Widgets/PreferencesWindow.vala \
 	Widgets/PreviewWindow.vala \
+	Widgets/ThemeEditor.vala \
 	Widgets/TitledSeparatorMenuItem.vala \
 	$(NULL)
 

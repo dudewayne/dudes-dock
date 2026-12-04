@@ -43,6 +43,18 @@ namespace DudesDock
 			set_size_request (104, 54);
 			theme = new DockTheme (theme_name);
 			theme.load ("dock");
+			// Follows the changes of the theme editor
+			theme.notify.connect (theme_changed);
+		}
+		
+		~ThemePreview ()
+		{
+			theme.notify.disconnect (theme_changed);
+		}
+		
+		void theme_changed ()
+		{
+			queue_draw ();
 		}
 		
 		public override bool draw (Cairo.Context cr)
@@ -103,6 +115,10 @@ namespace DudesDock
 		
 		[GtkChild]
 		unowned Gtk.FlowBox fb_theme;
+		[GtkChild]
+		unowned Gtk.Button btn_edit_theme;
+		
+		ThemeEditor? theme_editor;
 		[GtkChild]
 		unowned Gtk.ListBox lb_pages;
 		[GtkChild]
@@ -563,6 +579,7 @@ namespace DudesDock
 			prefs.notify.connect (prefs_changed);
 			
 			fb_theme.child_activated.connect (theme_activated);
+			btn_edit_theme.clicked.connect (edit_theme);
 			cb_hidemode.changed.connect (hidemode_changed);
 			cb_position.changed.connect (position_changed);
 			adj_hide_delay.value_changed.connect (hide_delay_changed);
@@ -592,6 +609,7 @@ namespace DudesDock
 			prefs.notify.disconnect (prefs_changed);
 			
 			fb_theme.child_activated.disconnect (theme_activated);
+			btn_edit_theme.clicked.disconnect (edit_theme);
 			cb_hidemode.changed.disconnect (hidemode_changed);
 			cb_position.changed.disconnect (position_changed);
 			adj_hide_delay.value_changed.disconnect (hide_delay_changed);
@@ -616,7 +634,39 @@ namespace DudesDock
 			cb_items_alignment.changed.disconnect (items_alignment_changed);
 		}
 		
-		void init_dock_tab ()
+		/**
+		 * Opens the theme editor for the dock's theme, after making a copy of it
+		 * unless it is one of the user's own.
+		 */
+		void edit_theme ()
+		{
+			var name = prefs.Theme;
+			if (!UserThemes.is_user_theme (name)) {
+				var new_name = UserThemes.ask_name (this, _("Copy Theme"),
+					_("“%s” comes with Dudes Dock and stays as it is. Name your own copy to edit:").printf (DudesDock.Theme.get_display_name (name)),
+					_("_Copy and Edit"), UserThemes.suggest_copy_name (name));
+				if (new_name == null)
+					return;
+				try {
+					UserThemes.copy (name, new_name);
+				} catch (Error e) {
+					UserThemes.show_error (this, _("The theme could not be copied."), e);
+					return;
+				}
+				name = new_name;
+				prefs.Theme = name;
+				fill_themes ();
+			}
+			
+			if (theme_editor != null)
+				theme_editor.destroy ();
+			theme_editor = new ThemeEditor (prefs, name, this);
+			theme_editor.themes_changed.connect (fill_themes);
+			theme_editor.destroy.connect (() => theme_editor = null);
+			theme_editor.present ();
+		}
+		
+		void fill_themes ()
 		{
 			foreach (unowned Gtk.Widget widget in fb_theme.get_children ())
 				widget.destroy ();
@@ -633,6 +683,11 @@ namespace DudesDock
 				fb_theme.add (child);
 			}
 			select_theme ();
+		}
+		
+		void init_dock_tab ()
+		{
+			fill_themes ();
 
 			cb_hidemode.active_id = ((int) prefs.HideMode).to_string ();
 			cb_hidemode.sensitive = (prefs.HideMode != HideType.NONE);

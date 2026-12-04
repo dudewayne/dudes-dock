@@ -19,4 +19,5 @@ lib/Items/PlaceholderDockItem.c
 lib/Items/DudesDockItem.c
 lib/Widgets/PreferencesWindow.c
 lib/Widgets/PreviewWindow.c
+lib/Widgets/ThemeEditor.c
 src/Main.c

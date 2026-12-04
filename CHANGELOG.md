@@ -7,6 +7,15 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Added
+
+- Theme editor: *Preferences → Look → Edit Theme…* changes the colours, corner
+  roundness, spacing, indicators, effects, zoom, animations and hiding of a
+  theme, and the dock shows every change while you edit. A theme that comes
+  with Dudes Dock is copied first under a name you choose. *Undo Changes* goes
+  back to the theme as it was, and your own themes can be renamed and deleted.
+- The theme previews in the preferences follow changes of the theme.
+
 ## [1.5.1] - 2026-12-04
 
 ### Changed

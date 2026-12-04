@@ -17,8 +17,8 @@ from previews.
   Rhythmbox, VLC and most other players); click to play or pause, scroll to
   skip tracks.
 - **Themes:** Dudes Style (the default), Default, Matte and Transparent, with
-  previews in the preferences. You can add your own themes, and a theme can set
-  the icon zoom.
+  previews in the preferences. A theme editor makes your own: change colours,
+  spacing, effects and animations and watch the dock follow as you edit.
 - **Fits your desktop:** tooltips and previews follow light and dark mode, and
   the dock stays in place when the resolution, scale or monitors change.
 - **Per-monitor sizes:** optionally remember the icon size and zoom for each
@@ -62,10 +62,12 @@ install the new `.deb` the same way, then quit the dock and start it again.
 | Your themes | `~/.local/share/dudes-dock/themes` |
 | Built-in themes | `/usr/share/dudes-dock/themes` |
 
-To make your own theme, copy a theme folder from `/usr/share/dudes-dock/themes`
-into `~/.local/share/dudes-dock/themes` under a new name and edit its
-`dock.theme`; each setting there has a comment. An underscore in the folder name
-is shown as a space.
+To make your own theme, pick a theme in *Preferences → Look* and click *Edit
+Theme…*. A theme that comes with Dudes Dock is copied first under a name you
+choose; your themes can also be renamed and deleted there. Every change is saved
+right away and the dock shows it while you edit. Themes are plain files too:
+`dock.theme` in the theme's folder, with a comment for each setting. An
+underscore in the folder name is shown as a space.
 
 Dudes Dock can be installed next to Plank: it uses its own program name,
 settings, files and library (`libdudesdock`).

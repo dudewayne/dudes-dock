@@ -27,4 +27,5 @@ lib/Items/PlaceholderDockItem.vala
 lib/Items/DudesDockItem.vala
 lib/Widgets/PreferencesWindow.vala
 lib/Widgets/PreviewWindow.vala
+lib/Widgets/ThemeEditor.vala
 src/Main.vala

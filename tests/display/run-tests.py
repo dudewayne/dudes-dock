@@ -25,7 +25,7 @@ DUDES_DOCK_REQUIRE_MONITORS=1 is set.
 import argparse, contextlib, io, multiprocessing, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
 import traceback
 
-from Xlib import X, Xatom, display, error
+from Xlib import X, XK, Xatom, display, error
 from Xlib.ext import composite, xtest
 from Xlib.protocol import event
 
@@ -692,6 +692,78 @@ def media_player(session):
     check(session, "shows its own icon when the player quits", lambda: shows(pink) and not shows(blue), details)
 
 
+def theme_editor(session):
+    """Editing a shipped theme makes a copy, the dock shows the changes while editing,
+    undoing them goes back, and the shipped theme stays as it is."""
+    themes = os.path.join(session.home, ".local/share/dudes-dock/themes")
+    shipped = os.path.join(themes, "Dudes_Style")
+    shutil.copytree(TOP + "/data/themes/Dudes_Style", shipped)
+    with open(os.path.join(shipped, "dock.theme")) as f:
+        original = f.read()
+    # Read-only like the themes in /usr/share
+    os.chmod(os.path.join(shipped, "dock.theme"), 0o444)
+    os.chmod(shipped, 0o555)
+    copy = os.path.join(themes, "Dudes_Style_Custom", "dock.theme")
+    try:
+        session.set("theme", "'Dudes_Style'")
+        session.start_dock()
+        check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+        height = lambda: len(session.drawn_columns()[1])
+        start_height = height()
+        session.spawn([os.environ.get("DUDES_DOCK", TOP + "/src/dudes-dock"), "--preferences"], "preferences")
+        time.sleep(3)
+
+        def key(name, modifier=None):
+            code = session.display.keysym_to_keycode(XK.string_to_keysym(name))
+            if modifier:
+                mod = session.display.keysym_to_keycode(XK.string_to_keysym(modifier))
+                xtest.fake_input(session.display, X.KeyPress, mod)
+            xtest.fake_input(session.display, X.KeyPress, code)
+            xtest.fake_input(session.display, X.KeyRelease, code)
+            if modifier:
+                xtest.fake_input(session.display, X.KeyRelease, mod)
+            session.display.sync()
+            time.sleep(0.4)
+
+        def read(path):
+            try:
+                with open(path) as f:
+                    return f.read()
+            except OSError:
+                return ""
+
+        key("e", "Alt_L")
+        time.sleep(1)
+        key("Return")
+        check(session, "editing a shipped theme makes a copy", lambda: "LineWidth=0" in read(copy)
+              and session.get("theme") == "'Dudes_Style_Custom'",
+              lambda: "theme %s, copy:\n%s" % (session.get("theme"), read(copy)[:300]))
+        if session.failures:
+            return
+        time.sleep(1)
+        # Tab stops at each row and at its control: past the menu button, the four colours
+        # and three sliders of the background and two of the spacing to "Below the icons",
+        # then four steps up
+        for _ in range(19):
+            key("Tab")
+        for _ in range(4):
+            key("Right")
+        check(session, "a change is saved to the copy", lambda: "BottomPadding=3\n" in read(copy),
+              lambda: [l for l in read(copy).splitlines() if "Padding=" in l])
+        # The icons move up by 2 tenths of the icon size
+        check(session, "the dock shows the change", lambda: height() > start_height + 5,
+              lambda: "dock is %i rows high, was %i" % (height(), start_height))
+        key("u", "Alt_L")
+        check(session, "undoing the changes restores the theme", lambda: "BottomPadding=1\n" in read(copy),
+              lambda: [l for l in read(copy).splitlines() if "Padding=" in l])
+        check(session, "the dock shows the theme as it was", lambda: height() == start_height,
+              lambda: "dock is %i rows high, was %i" % (height(), start_height))
+        check(session, "the shipped theme stays as it is", lambda: read(os.path.join(shipped, "dock.theme")) == original,
+              lambda: read(os.path.join(shipped, "dock.theme"))[:400])
+    finally:
+        os.chmod(shipped, 0o755)
+
+
 def theme_zoom(session):
     """Picking a theme takes over its zoom; starting the dock keeps the dock's own zoom."""
     themes = os.path.join(session.home, ".local/share/dudes-dock/themes")
@@ -816,6 +888,7 @@ SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
 SCENARIOS += [("Gtk+ theme dropped", gtk_theme_dropped, (), "xephyr")]
 SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
+SCENARIOS += [("theme editor", theme_editor, (), "xephyr")]
 SCENARIOS += [("media player docklet", media_player, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
