@@ -295,10 +295,11 @@ class Session:
 
 
 class XSettings:
-    """Minimal XSETTINGS manager which provides the scale factor."""
+    """Minimal XSETTINGS manager which provides the scale factor and the theme."""
 
     def __init__(self, dpy):
         self.display, self.serial = dpy, 0
+        self.settings = {}
         root = dpy.screen().root
         self.window = root.create_window(0, 0, 1, 1, 0, X.CopyFromParent)
         self.set_scale(1)
@@ -309,12 +310,24 @@ class XSettings:
         dpy.sync()
 
     def set_scale(self, scale):
+        self.settings[b"Gdk/WindowScalingFactor"] = scale
+        self.publish()
+
+    def set_theme(self, name):
+        self.settings[b"Net/ThemeName"] = name.encode()
+        self.publish()
+
+    def publish(self):
         self.serial += 1
-        name = b"Gdk/WindowScalingFactor"
+        data = b""
+        for name, value in self.settings.items():
+            header = lambda kind: struct.pack("<BxH", kind, len(name)) + name + b"\0" * (-len(name) % 4)
+            if isinstance(value, int):
+                data += header(0) + struct.pack("<Ii", self.serial, value)
+            else:
+                data += header(1) + struct.pack("<II", self.serial, len(value)) + value + b"\0" * (-len(value) % 4)
         prop = self.display.intern_atom("_XSETTINGS_SETTINGS")
-        self.window.change_property(prop, prop, 8, struct.pack("<B3xII", 0, self.serial, 1)
-                                    + struct.pack("<BxH", 0, len(name)) + name + b"\0" * (-len(name) % 4)
-                                    + struct.pack("<Ii", self.serial, scale))
+        self.window.change_property(prop, prop, 8, struct.pack("<B3xII", 0, self.serial, len(self.settings)) + data)
         self.display.sync()
 
 
@@ -545,6 +558,51 @@ def previews(session, enabled):
           lambda: "popups %s" % session.popups())
 
 
+def popup_brightness(session, popup):
+    """The brightness (0-255) of a popup's background, next to its left edge in the middle."""
+    x, y, w, h = popup
+    pixel = session.root.get_image(x + 4, y + h // 2, 1, 1, X.ZPixmap, 0xffffffff).data
+    return (pixel[0] + pixel[1] + pixel[2]) // 3
+
+
+def popup_style(session):
+    """The tooltip is dark with a dark theme and light with a light one, also after switching."""
+    # A dark theme of our own: Adwaita-dark is an extra package
+    theme = os.path.join(session.home, ".themes/TestDark/gtk-3.0")
+    os.makedirs(theme)
+    with open(os.path.join(theme, "gtk.css"), "w") as f:
+        f.write('@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");\n')
+    session.xsettings.set_theme("Adwaita")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    size = rows[-1] - rows[0]
+    x, y = dx + columns[0] + size // 2, dy + rows[0] + size // 2
+
+    def hover():
+        session.move_pointer(x - 200, y)
+        time.sleep(0.5)
+        session.move_pointer(x, y)
+
+    def brightness():
+        return popup_brightness(session, session.popups()[0]) if session.popups() else -1
+
+    hover()
+    check(session, "tooltip is light with a light theme", lambda: brightness() > 200,
+          lambda: "brightness %i, popups %s" % (brightness(), session.popups()))
+    session.xsettings.set_theme("TestDark")
+    time.sleep(1)
+    hover()
+    check(session, "tooltip is dark after switching to a dark theme", lambda: 0 <= brightness() < 120,
+          lambda: "brightness %i, popups %s" % (brightness(), session.popups()))
+    session.xsettings.set_theme("Adwaita")
+    time.sleep(1)
+    hover()
+    check(session, "tooltip is light again after switching back", lambda: brightness() > 200,
+          lambda: "brightness %i, popups %s" % (brightness(), session.popups()))
+
+
 # Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
 OLD_ITEMS = {
     "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
@@ -615,6 +673,7 @@ def upgrade(session):
 
 SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "late", "missing")]
 SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
+SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

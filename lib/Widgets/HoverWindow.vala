@@ -29,19 +29,21 @@ namespace DudesDock
 		
 		const string POPUP_CLASS = "dudes-dock-popup";
 		
-		// A dark, semi-transparent look for the dock's popups, the same with every theme
+		// A semi-transparent look for the dock's popups, the same with every theme; dark or
+		// light following the theme. The @...@ names are filled in by load_popup_style.
 		const string POPUP_CSS = """
 			tooltip.dudes-dock-popup.background {
-				background-color: rgba(28, 30, 34, 0.8);
+				background-color: @background@;
 				background-image: none;
-				border: 1px solid rgba(255, 255, 255, 0.14);
+				border: 1px solid @edge@;
 				border-radius: 10px;
 				box-shadow: none;
-				color: #ffffff;
 			}
-			tooltip.dudes-dock-popup label {
-				color: #ffffff;
+			tooltip.dudes-dock-popup,
+			tooltip.dudes-dock-popup * {
+				color: @text@;
 				text-shadow: none;
+				-gtk-icon-shadow: none;
 			}
 			tooltip.dudes-dock-popup button {
 				background-color: transparent;
@@ -49,41 +51,113 @@ namespace DudesDock
 				border: none;
 				border-radius: 6px;
 				box-shadow: none;
-				color: #ffffff;
 			}
 			tooltip.dudes-dock-popup button:hover {
-				background-color: rgba(255, 255, 255, 0.12);
+				background-color: @hover@;
 			}
 			tooltip.dudes-dock-popup button.active {
-				background-color: rgba(255, 255, 255, 0.07);
+				background-color: @active@;
 			}
 			tooltip.dudes-dock-popup button.active:hover {
-				background-color: rgba(255, 255, 255, 0.16);
+				background-color: @active_hover@;
 			}
 		""";
 		
 		static Gtk.CssProvider? popup_provider = null;
+		static bool popup_dark = false;
+		static uint popup_update_id = 0U;
 		
 		/**
 		 * Gives a popup window of the dock, like this one or the window preview,
-		 * the dock's own dark, semi-transparent look instead of the theme's tooltip colours.
+		 * the dock's own semi-transparent look instead of the theme's tooltip colours.
+		 * It is dark with a dark theme and light with a light one, and changes
+		 * when the theme changes.
 		 *
 		 * @param window the popup window, with the css name "tooltip"
 		 */
 		public static void apply_popup_style (Gtk.Window window)
 		{
 			if (popup_provider == null) {
+				unowned Gdk.Screen screen = window.get_screen ();
 				popup_provider = new Gtk.CssProvider ();
-				try {
-					popup_provider.load_from_data (POPUP_CSS, -1);
-				} catch (Error e) {
-					warning ("Unable to load the popup style: %s", e.message);
-				}
-				Gtk.StyleContext.add_provider_for_screen (window.get_screen (), popup_provider,
+				load_popup_style (screen);
+				Gtk.StyleContext.add_provider_for_screen (screen, popup_provider,
 					Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+				
+				unowned Gtk.Settings settings = Gtk.Settings.get_for_screen (screen);
+				settings.notify["gtk-theme-name"].connect (schedule_popup_style_update);
+				settings.notify["gtk-application-prefer-dark-theme"].connect (schedule_popup_style_update);
 			}
 			
 			window.get_style_context ().add_class (POPUP_CLASS);
+		}
+		
+		static void schedule_popup_style_update ()
+		{
+			// The new theme is loaded after the setting changed
+			if (popup_update_id == 0U)
+				popup_update_id = Gdk.threads_add_idle (() => {
+					popup_update_id = 0U;
+					var dark = theme_is_dark (Gdk.Screen.get_default ());
+					if (dark != popup_dark)
+						load_popup_style (Gdk.Screen.get_default ());
+					return false;
+				});
+		}
+		
+		static void load_popup_style (Gdk.Screen screen)
+		{
+			popup_dark = theme_is_dark (screen);
+			string[,] colors;
+			if (popup_dark)
+				colors = {
+					{"@background@", "rgba(28, 30, 34, 0.8)"},
+					{"@edge@", "rgba(255, 255, 255, 0.14)"},
+					{"@text@", "#ffffff"},
+					{"@hover@", "rgba(255, 255, 255, 0.12)"},
+					{"@active@", "rgba(255, 255, 255, 0.07)"},
+					{"@active_hover@", "rgba(255, 255, 255, 0.16)"}
+				};
+			else
+				colors = {
+					{"@background@", "rgba(250, 250, 252, 0.85)"},
+					{"@edge@", "rgba(0, 0, 0, 0.14)"},
+					{"@text@", "#1e1f22"},
+					{"@hover@", "rgba(0, 0, 0, 0.08)"},
+					{"@active@", "rgba(0, 0, 0, 0.05)"},
+					{"@active_hover@", "rgba(0, 0, 0, 0.12)"}
+				};
+			
+			var css = POPUP_CSS;
+			for (var i = 0; i < colors.length[0]; i++)
+				css = css.replace (colors[i,0], colors[i,1]);
+			
+			Logger.verbose ("HoverWindow: using the %s popup style", popup_dark ? "dark" : "light");
+			try {
+				popup_provider.load_from_data (css, -1);
+			} catch (Error e) {
+				warning ("Unable to load the popup style: %s", e.message);
+			}
+		}
+		
+		/**
+		 * Whether the current theme is a dark one, judged by the background colour of its windows.
+		 */
+		static bool theme_is_dark (Gdk.Screen screen)
+		{
+			var path = new Gtk.WidgetPath ();
+			path.append_type (typeof (Gtk.Window));
+			var context = new Gtk.StyleContext ();
+			context.set_screen (screen);
+			context.set_path (path);
+			
+			Gdk.RGBA color;
+			if (context.lookup_color ("theme_bg_color", out color))
+				return 0.2126 * color.red + 0.7152 * color.green + 0.0722 * color.blue < 0.5;
+			
+			unowned Gtk.Settings settings = Gtk.Settings.get_for_screen (screen);
+			return settings.gtk_application_prefer_dark_theme
+				|| (settings.gtk_theme_name ?? "").down ().contains ("dark");
 		}
 		
 		static construct

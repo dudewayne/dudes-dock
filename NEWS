@@ -2,8 +2,9 @@ Dudes Dock (until 1.1.0: Dudes Plank)
 
 Unreleased
 ===============================================================================
- * The name tooltips and window previews have a dark, semi-transparent
-   background with rounded corners, the same with every theme
+ * The name tooltips and window previews have a semi-transparent background
+   with rounded corners: dark with a dark theme, light with a light one, and
+   they follow when you switch between light and dark mode
 
 1.3.0 (2026-12-03)
 ===============================================================================
