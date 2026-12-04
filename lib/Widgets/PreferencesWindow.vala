@@ -138,6 +138,9 @@ namespace DudesDock
 		[GtkChild]
 		unowned Gtk.Button btn_about;
 		[GtkChild]
+		unowned Gtk.Button btn_debug_info;
+		uint debug_info_timer_id = 0U;
+		[GtkChild]
 		unowned Gtk.ComboBoxText cb_hidemode;
 		[GtkChild]
 		unowned Gtk.ComboBoxText cb_display_plug;
@@ -418,6 +421,29 @@ namespace DudesDock
 				unowned GLib.Application? application = Application.get_default ();
 				if (application != null)
 					application.activate_action ("about", null);
+			});
+			btn_debug_info.clicked.connect (copy_debug_info);
+			destroy.connect (() => {
+				if (debug_info_timer_id > 0U) {
+					Source.remove (debug_info_timer_id);
+					debug_info_timer_id = 0U;
+				}
+			});
+		}
+		
+		void copy_debug_info ()
+		{
+			unowned AbstractMain? app = (Application.get_default () as AbstractMain);
+			var report = (app != null ? app.get_debug_info () : DebugInfo.collect (l_version.label, null));
+			Gtk.Clipboard.get_for_display (get_display (), Gdk.SELECTION_CLIPBOARD).set_text (report, -1);
+			
+			btn_debug_info.label = _("Copied");
+			if (debug_info_timer_id > 0U)
+				Source.remove (debug_info_timer_id);
+			debug_info_timer_id = Timeout.add_seconds (2, () => {
+				debug_info_timer_id = 0U;
+				btn_debug_info.label = _("Copy");
+				return Source.REMOVE;
 			});
 		}
 		

@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in Dudes Dock doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! The details below help to find the cause quickly.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What goes wrong, and what did you expect instead? A screenshot helps if it is about how the dock looks.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: The steps that lead to the problem, as far as you know them.
+      placeholder: |
+        1. Open the preferences
+        2. Move the dock to the left
+        3. …
+  - type: textarea
+    id: debug-info
+    attributes:
+      label: Debug information
+      description: |
+        In Dudes Dock, open *Preferences → General* and click *Copy* next to *Debug information*, then paste it here.
+        Or run `dudes-dock --debug-info` in a terminal while the dock is running. It holds the version, your desktop,
+        the dock's settings and the latest warnings, but no personal files.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: |
+        If the dock crashes or doesn't start, quit it and start it from a terminal with debug output:
+        `pkill -x dudes-dock; dudes-dock --debug 2>&1 | tee ~/dudes-dock.log`
+        Make the problem happen, press Ctrl+C and attach `dudes-dock.log` or paste the end of it here.
+      render: text

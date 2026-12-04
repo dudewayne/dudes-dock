@@ -98,6 +98,7 @@ libdudesdock_la_VALASOURCES = \
 	Items/DudesDockItem.vala \
 	Items/TransientDockItem.vala \
 	Services/Autostart.vala \
+	Services/DebugInfo.vala \
 	Services/Environment.vala \
 	Services/EnvironmentSettings.vala \
 	Services/Logger.vala \

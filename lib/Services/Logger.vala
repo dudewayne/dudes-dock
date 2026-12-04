@@ -87,8 +87,14 @@ namespace DudesDock
 		 */
 		public static LogLevel DisplayLevel { get; set; default = LogLevel.WARN; }
 		
+		/**
+		 * How many of the latest warnings and errors are kept for {@link get_recent_problems}.
+		 */
+		public const int RECENT_PROBLEMS = 30;
+		
 		static string app_domain;
 		static Mutex write_mutex;
+		static string[] recent_problems = {};
 		static Regex message_regex;
 		
 		Logger ()
@@ -146,8 +152,31 @@ namespace DudesDock
 			return "%.2d:%.2d:%.2d.%.6d".printf (now.get_hour (), now.get_minute (), now.get_second (), now.get_microsecond ());
 		}
 		
+		/**
+		 * The latest warnings and errors of this run, oldest first, with their time,
+		 * also the ones that were not shown because of {@link DisplayLevel}.
+		 *
+		 * @return the messages, at most {@link RECENT_PROBLEMS}
+		 */
+		public static string[] get_recent_problems ()
+		{
+			write_mutex.lock ();
+			var result = recent_problems;
+			write_mutex.unlock ();
+			return result;
+		}
+		
 		static void write (LogLevel level, owned string msg)
 		{
+			if (level >= LogLevel.WARN) {
+				write_mutex.lock ();
+				var line = "[%s %s] %s".printf (LOG_LEVEL_TO_STRING[level], get_time (), msg);
+				if (recent_problems.length >= RECENT_PROBLEMS)
+					recent_problems = recent_problems[recent_problems.length - RECENT_PROBLEMS + 1:recent_problems.length];
+				recent_problems += line;
+				write_mutex.unlock ();
+			}
+			
 			if (level < DisplayLevel)
 				return;
 
@@ -158,6 +187,8 @@ namespace DudesDock
 			
 			reset_color ();
 			stdout.printf (" %s\n", msg);
+			// Written to a file or a pipe, e.g. "| tee", lines would otherwise wait in a buffer and get lost in a crash
+			stdout.flush ();
 			
 			write_mutex.unlock ();
 		}

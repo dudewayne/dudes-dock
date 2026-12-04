@@ -112,7 +112,22 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Bugs and ideas
 
-Report them at <https://github.com/dudewayne/dudes-dock/issues>.
+Report them at <https://github.com/dudewayne/dudes-dock/issues>. For a bug,
+please add the debug information: open *Preferences → General* and click
+*Copy* next to *Debug information*, or run this while the dock is running:
+
+```bash
+dudes-dock --debug-info
+```
+
+It holds the version, your desktop, the dock's settings and its latest
+warnings; your home folder shows as `~`. If the dock crashes or doesn't start,
+start it from a terminal with debug output, make the problem happen, press
+Ctrl+C and attach `~/dudes-dock.log`:
+
+```bash
+pkill -x dudes-dock; dudes-dock --debug 2>&1 | tee ~/dudes-dock.log
+```
 
 ## Credits and license
 

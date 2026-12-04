@@ -1423,6 +1423,42 @@ def preferences_window(session):
           lambda: "no window\n" + session.log("dock", r"WARN|CRIT|rror"))
 
 
+def debug_info(session):
+    """dudes-dock --debug-info prints a report from the running dock: versions, settings,
+    items and the latest warnings, with the home folder written as "~". Without a running
+    dock it says so."""
+    dock = os.environ.get("DUDES_DOCK", TOP + "/src/dudes-dock")
+
+    def report(name):
+        proc = session.spawn([dock, "--debug-info"], name)
+        proc.wait(20)
+        with open(os.path.join(session.home, name + ".log"), errors="replace") as f:
+            return proc.returncode, f.read()
+
+    code, text = report("not-running")
+    check(session, "without a dock it says it is not running", lambda: code == 1 and "not running" in text,
+          lambda: "exit %s:\n%s" % (code, text))
+
+    # A theme that doesn't exist makes a warning, a theme folder in the home folder a path there
+    theme = os.path.join(session.home, ".local/share/dudes-dock/themes/Mine")
+    os.makedirs(theme)
+    shutil.copy(TOP + "/data/themes/Dudes_Style/dock.theme", theme)
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    session.set("theme", "'Missing'")
+    time.sleep(1)
+    session.set("theme", "'Mine'")
+    time.sleep(1)
+
+    code, text = report("info")
+    for part in ("Dudes Dock ", "System: ", "GTK ", "Monitor 1: ", 'Dock "dock1"', "  theme: 'Mine'",
+                 "  icon-size: ", "theme folder: ~/.local/share/dudes-dock/themes/Mine",
+                 "Recent warnings and errors:", "Missing not found, falling back to Dudes_Style"):
+        check(session, "report has %r" % part, lambda: code == 0 and part in text,
+              lambda: "exit %s:\n%s" % (code, text))
+    check(session, "report has no home folder", lambda: session.home not in text, lambda: text)
+
+
 # Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
 OLD_ITEMS = {
     "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
@@ -1510,6 +1546,7 @@ SCENARIOS += [("workspaces docklet", workspaces_docklet, (), "xephyr")]
 SCENARIOS += [("power docklet", power_docklet, (), "xephyr")]
 SCENARIOS += [("temperature docklet", temperature_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
+SCENARIOS += [("debug info", debug_info, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

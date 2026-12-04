@@ -7,6 +7,19 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Added
+
+- *Preferences → General → Debug information*: *Copy* puts details for a bug
+  report on the clipboard: the version, your desktop and monitors, the dock's
+  settings and items and its latest warnings. Your home folder shows as `~`.
+  `dudes-dock --debug-info` prints the same in a terminal.
+- A bug report form on GitHub that asks for these details.
+
+### Changed
+
+- The log is written line by line, so `dudes-dock --debug | tee` keeps the last
+  lines before a crash.
+
 ### Removed
 
 - The *Default* theme. Dudes Style is the default theme and the one Dudes Dock

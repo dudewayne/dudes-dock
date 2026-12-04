@@ -39,6 +39,7 @@ namespace DudesDock
 			{ "name", 'n', 0, OptionArg.STRING, null, "The name of this dock. Defaults to \"dock1\".", null },
 			{ "preferences", 0, 0, OptionArg.NONE, null, "Show preferences dialog of the just started or already running instance", null },
 			{ "version", 'V', 0, OptionArg.NONE, null, "Show the application's version", null },
+			{ "debug-info", 0, 0, OptionArg.NONE, null, "Print details for a bug report from the running dock", null },
 			{ null }
 		};
 
@@ -195,7 +196,34 @@ namespace DudesDock
 				application_id = app_dbus;
 			}
 			
+			if (options.contains ("debug-info") && !is_running ()) {
+				printerr ("%s is not running. Start it first, or start it with --debug to see what goes wrong.\n", program_name);
+				return 1;
+			}
+			
 			return -1;
+		}
+		
+		bool is_running ()
+		{
+			try {
+				var bus = Bus.get_sync (BusType.SESSION);
+				var reply = bus.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+					"NameHasOwner", new Variant ("(s)", application_id), new VariantType ("(b)"),
+					DBusCallFlags.NONE, -1);
+				return reply.get_child_value (0).get_boolean ();
+			} catch (Error e) {
+				return false;
+			}
+		}
+		
+		/**
+		 * Details for a bug report: versions, desktop, the docks' settings and items
+		 * and the latest warnings, see {@link DebugInfo}.
+		 */
+		public string get_debug_info ()
+		{
+			return DebugInfo.collect (build_version, docks);
 		}
 		
 		/**
@@ -207,6 +235,9 @@ namespace DudesDock
 			
 			if (options.contains ("preferences"))
 				activate_action ("preferences", null);
+			
+			if (options.contains ("debug-info"))
+				command_line.print ("%s", get_debug_info ());
 			
 			return 0;
 		}
