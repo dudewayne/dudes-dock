@@ -27,6 +27,65 @@ namespace DudesDock
 	{
 		const int PADDING = 10;
 		
+		const string POPUP_CLASS = "dudes-dock-popup";
+		
+		// A dark, semi-transparent look for the dock's popups, the same with every theme
+		const string POPUP_CSS = """
+			tooltip.dudes-dock-popup.background {
+				background-color: rgba(28, 30, 34, 0.8);
+				background-image: none;
+				border: 1px solid rgba(255, 255, 255, 0.14);
+				border-radius: 10px;
+				box-shadow: none;
+				color: #ffffff;
+			}
+			tooltip.dudes-dock-popup label {
+				color: #ffffff;
+				text-shadow: none;
+			}
+			tooltip.dudes-dock-popup button {
+				background-color: transparent;
+				background-image: none;
+				border: none;
+				border-radius: 6px;
+				box-shadow: none;
+				color: #ffffff;
+			}
+			tooltip.dudes-dock-popup button:hover {
+				background-color: rgba(255, 255, 255, 0.12);
+			}
+			tooltip.dudes-dock-popup button.active {
+				background-color: rgba(255, 255, 255, 0.07);
+			}
+			tooltip.dudes-dock-popup button.active:hover {
+				background-color: rgba(255, 255, 255, 0.16);
+			}
+		""";
+		
+		static Gtk.CssProvider? popup_provider = null;
+		
+		/**
+		 * Gives a popup window of the dock, like this one or the window preview,
+		 * the dock's own dark, semi-transparent look instead of the theme's tooltip colours.
+		 *
+		 * @param window the popup window, with the css name "tooltip"
+		 */
+		public static void apply_popup_style (Gtk.Window window)
+		{
+			if (popup_provider == null) {
+				popup_provider = new Gtk.CssProvider ();
+				try {
+					popup_provider.load_from_data (POPUP_CSS, -1);
+				} catch (Error e) {
+					warning ("Unable to load the popup style: %s", e.message);
+				}
+				Gtk.StyleContext.add_provider_for_screen (window.get_screen (), popup_provider,
+					Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+			}
+			
+			window.get_style_context ().add_class (POPUP_CLASS);
+		}
+		
 		static construct
 		{
 			set_accessible_role (Atk.Role.TOOL_TIP);
@@ -50,6 +109,7 @@ namespace DudesDock
 			set_visual (screen.get_rgba_visual () ?? screen.get_system_visual ());
 			
 			get_style_context ().add_class (Gtk.STYLE_CLASS_TOOLTIP);
+			apply_popup_style (this);
 			
 			box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
 			box.set_margin_left (6);

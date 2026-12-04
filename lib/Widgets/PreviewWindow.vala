@@ -223,6 +223,7 @@ namespace DudesDock
 			set_visual (screen.get_rgba_visual () ?? screen.get_system_visual ());
 
 			get_style_context ().add_class (Gtk.STYLE_CLASS_TOOLTIP);
+			HoverWindow.apply_popup_style (this);
 			add_events (Gdk.EventMask.ENTER_NOTIFY_MASK | Gdk.EventMask.LEAVE_NOTIFY_MASK);
 
 			box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, SPACING);
