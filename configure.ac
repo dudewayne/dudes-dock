@@ -6,7 +6,7 @@ m4_define([dudes_dock_released], [1])
 
 m4_define([dudes_dock_major_version], [1])
 m4_define([dudes_dock_minor_version], [5])
-m4_define([dudes_dock_micro_version], [0])
+m4_define([dudes_dock_micro_version], [1])
 m4_define([dudes_dock_nano_version], [0])
 
 # If library source has changed since last release, increment revision

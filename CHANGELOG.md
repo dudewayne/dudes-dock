@@ -7,6 +7,14 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-04
+
+### Changed
+
+- The translations are updated to the current texts. The newer texts, such as
+  the Media Player and the preferences window, are not translated yet and show
+  in English.
+
 ### Fixed
 
 - With *Hide the dock* turned off, a dock on the left or right edge now follows
@@ -122,7 +130,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/dudewayne/dudes-dock/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/dudewayne/dudes-dock/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/dudewayne/dudes-dock/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/dudewayne/dudes-dock/compare/v1.2.0...v1.3.0

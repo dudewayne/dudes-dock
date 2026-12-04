@@ -6,177 +6,626 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
-"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2017-03-29 08:30+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
+"POT-Creation-Date: 2026-12-04 16:26+0100\n"
 "PO-Revision-Date: 2018-02-24 14:34+0000\n"
 "Last-Translator: Shushi Kurose <md81bird@hitaki.net>\n"
 "Language-Team: Japanese <ja@li.org>\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Launchpad-Export-Date: 2018-02-25 05:24+0000\n"
 "X-Generator: Launchpad (build 18561)\n"
 
-#: ../data/plank.appdata.xml.in.h:1 ../data/plank.desktop.in.h:1
-msgid "Stupidly simple."
-msgstr "超シンプル"
-
-#: ../data/plank.appdata.xml.in.h:2
-msgid ""
-"Plank is meant to be the simplest dock on the planet. The goal is to provide "
-"just what a dock needs and absolutely nothing more."
-msgstr "\"Plank\"は地球上で最もシンプルなドックです。他に必要とする物が無いドックを提供することが目標です。"
-
-#: ../data/plank.appdata.xml.in.h:3
-msgid ""
-"It is, however, a library which can be extended to create other dock "
-"programs with more advanced features. Thus, Plank is the underlying "
-"technology for Docky (starting in version 3.0.0) and aims to provide all the "
-"core features while Docky extends it to add fancier things like Docklets, "
-"painters, settings dialogs, etc."
-msgstr ""
-
-#: ../data/ui/preferences.ui.h:1
-msgid "Theme:"
-msgstr "テーマ:"
-
-#: ../data/ui/preferences.ui.h:2
-msgid "Position:"
-msgstr "位置:"
-
-#: ../data/ui/preferences.ui.h:3
-msgid "Left"
-msgstr "左端"
-
-#: ../data/ui/preferences.ui.h:4
-msgid "Right"
-msgstr "右端"
-
-#: ../data/ui/preferences.ui.h:5
-msgid "Top"
-msgstr "上部"
-
-#: ../data/ui/preferences.ui.h:6
-msgid "Bottom"
-msgstr "下部"
-
-#: ../data/ui/preferences.ui.h:7
-msgid "Alignment:"
-msgstr "配置:"
-
-#: ../data/ui/preferences.ui.h:8
-msgid "Fill"
-msgstr "全幅"
-
-#: ../data/ui/preferences.ui.h:9
-msgid "Start"
-msgstr "上/左寄せ"
-
-#: ../data/ui/preferences.ui.h:10
-msgid "End"
-msgstr "下/右寄せ"
-
-#: ../data/ui/preferences.ui.h:11
-msgid "Center"
-msgstr "中央"
-
-#: ../data/ui/preferences.ui.h:12
-msgid "On Primary Display:"
-msgstr "プライマリディスプレイに表示:"
-
-#: ../data/ui/preferences.ui.h:13
-msgid "Offset in percent from the center of the screen-edge"
-msgstr "スクリーン中央からの相対位置"
-
-#: ../data/ui/preferences.ui.h:14
-msgid "Icon Alignment:"
-msgstr "アイコンの配置:"
-
-#: ../data/ui/preferences.ui.h:15
-msgid "Icon Size:"
-msgstr "アイコンサイズ:"
-
-#: ../data/ui/preferences.ui.h:16
-msgid "Icon Zoom:"
-msgstr "アイコンの拡大:"
-
-#: ../data/ui/preferences.ui.h:17
-msgid "Appearance"
-msgstr "外観"
-
-#: ../data/ui/preferences.ui.h:18
-msgid "Intellihide"
-msgstr "賢く隠す"
-
-#: ../data/ui/preferences.ui.h:19
-msgid "Autohide"
-msgstr "自動的に隠す"
-
-#: ../data/ui/preferences.ui.h:20
-msgid "Dodge maximized window"
-msgstr "最大化されたウィンドウの上に表示しない"
-
-#: ../data/ui/preferences.ui.h:21
-msgid "Window Dodge"
-msgstr "ウィンドウの上に表示しない"
-
-#: ../data/ui/preferences.ui.h:22
-msgid "Dodge active window"
-msgstr "アクティブなウィンドウの上に表示しない"
-
-#: ../data/ui/preferences.ui.h:23
-msgid "Hide Dock"
+#: data/dudes-dock.appdata.xml.in:7 data/dudes-dock.desktop.in:3
+#: data/ui/preferences.ui:101
+#, fuzzy
+#| msgid "Hide Dock"
+msgid "Dudes Dock"
 msgstr "ドックを隠す"
 
-#: ../data/ui/preferences.ui.h:24
-msgid "Hide Delay:"
-msgstr "隠すまでの時間:"
+#: data/dudes-dock.appdata.xml.in:8 data/dudes-dock.desktop.in:5
+msgid "A simple dock for your desktop"
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:25
-msgid "Delay in ms before hiding the dock"
-msgstr "ドックを隠すまでの時間(ミリ秒)"
+#: data/dudes-dock.appdata.xml.in:10
+msgid ""
+"Dudes Dock is a simple, good-looking dock: it keeps your favourite "
+"applications at hand, shows the running ones with previews of their windows, "
+"and offers docklets such as a clock, a CPU monitor, a battery meter, a media "
+"player, a clipboard history and the trash."
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:26
-msgid "Unhide Delay:"
-msgstr "復帰までの時間:"
+#: data/dudes-dock.appdata.xml.in:15
+msgid ""
+"It remembers the icon size and zoom for each monitor and follows you when "
+"monitors are plugged in or out."
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:27
-msgid "Delay in ms before showing the dock"
-msgstr "ドックの復帰までの時間(ミリ秒)"
+#: data/dudes-dock.appdata.xml.in:19
+msgid ""
+"Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and "
+"others."
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:28
-msgid "Pressure Reveal:"
-msgstr "押し込んで表示:"
+#: data/dudes-dock.appdata.xml.in:24
+msgid "dock"
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:29
-msgid "Item Management"
-msgstr "アイテム管理"
+#: data/dudes-dock.appdata.xml.in:25
+msgid "launch"
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:30
-msgid "Show Unpinned:"
-msgstr "固定していないアイテムも表示:"
+#: data/dudes-dock.appdata.xml.in:26
+msgid "panel"
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:31
-msgid "Restrict to Workspace:"
-msgstr "現在のワークスペースのみ表示:"
+#: data/dudes-dock.appdata.xml.in:27
+#, fuzzy
+#| msgid "Start"
+msgid "start"
+msgstr "上/左寄せ"
 
-#: ../data/ui/preferences.ui.h:32
-msgid "Lock Icons:"
-msgstr "アイコンをロック:"
+#: data/dudes-dock.appdata.xml.in:45
+msgid "Dudemeister"
+msgstr ""
 
-#: ../data/ui/preferences.ui.h:33
-msgid "Behaviour"
-msgstr "挙動"
+#: data/dudes-dock.desktop.in:4
+#, fuzzy
+#| msgid "Docklets"
+msgid "Dock"
+msgstr "ドックレット"
 
-#: ../data/ui/preferences.ui.h:34
+#: data/ui/preferences.ui:139 data/ui/preferences.ui:330
+#: data/ui/preferences.ui:621
+msgid "Look"
+msgstr ""
+
+#: data/ui/preferences.ui:169 data/ui/preferences.ui:640
+#: data/ui/preferences.ui:1094
+#, fuzzy
+#| msgid "Position:"
+msgid "Position"
+msgstr "位置:"
+
+#: data/ui/preferences.ui:199 data/ui/preferences.ui:1113
+#: data/ui/preferences.ui:1129 data/ui/preferences.ui:1465
+msgid "Hiding"
+msgstr ""
+
+#: data/ui/preferences.ui:229 data/ui/preferences.ui:1484
+#: data/ui/preferences.ui:1912
+msgid "Apps and windows"
+msgstr ""
+
+#: data/ui/preferences.ui:259 data/ui/preferences.ui:1931
+#: data/ui/preferences.ui:1971
 msgid "Docklets"
 msgstr "ドックレット"
 
-#: ../lib/DragManager.vala:477 ../lib/Items/PlaceholderDockItem.vala:51
+#: data/ui/preferences.ui:289 data/ui/preferences.ui:1990
+#: data/ui/preferences.ui:2299
+msgid "General"
+msgstr ""
+
+#: data/ui/preferences.ui:346
+#, fuzzy
+#| msgid "Theme:"
+msgid "Theme"
+msgstr "テーマ:"
+
+#: data/ui/preferences.ui:379
+#, fuzzy
+#| msgid "Lock Icons:"
+msgid "Icons"
+msgstr "アイコンをロック:"
+
+#: data/ui/preferences.ui:421
+#, fuzzy
+#| msgid "Icon Size:"
+msgid "Icon size"
+msgstr "アイコンサイズ:"
+
+#: data/ui/preferences.ui:429
+msgid "The size of the icons, in pixels"
+msgstr ""
+
+#: data/ui/preferences.ui:493
+msgid "Zoom on hover"
+msgstr ""
+
+#: data/ui/preferences.ui:501
+msgid "Icons grow under the pointer, up to the size set here"
+msgstr ""
+
+#: data/ui/preferences.ui:568
+msgid "Remember per monitor"
+msgstr ""
+
+#: data/ui/preferences.ui:576
+msgid ""
+"Each monitor keeps its own icon size and zoom, used again when the dock is "
+"on it"
+msgstr ""
+
+#: data/ui/preferences.ui:609 data/ui/preferences.ui:1082
+#: data/ui/preferences.ui:1453 data/ui/preferences.ui:1900
+msgid "Reset to defaults"
+msgstr ""
+
+#: data/ui/preferences.ui:613 data/ui/preferences.ui:1086
+#: data/ui/preferences.ui:1457 data/ui/preferences.ui:1904
+msgid "Use the default values for the settings on this page"
+msgstr ""
+
+#: data/ui/preferences.ui:656
+msgid "Placement"
+msgstr ""
+
+#: data/ui/preferences.ui:698
+msgid "Screen edge"
+msgstr ""
+
+#: data/ui/preferences.ui:706
+msgid "The edge of the screen the dock sits on"
+msgstr ""
+
+#: data/ui/preferences.ui:726
+msgid "Bottom"
+msgstr "下部"
+
+#: data/ui/preferences.ui:727
+msgid "Top"
+msgstr "上部"
+
+#: data/ui/preferences.ui:728
+msgid "Left"
+msgstr "左端"
+
+#: data/ui/preferences.ui:729
+msgid "Right"
+msgstr "右端"
+
+#: data/ui/preferences.ui:761
+msgid "Follow the primary monitor"
+msgstr ""
+
+#: data/ui/preferences.ui:769
+msgid "Keep the dock on whichever monitor is the primary one"
+msgstr ""
+
+#: data/ui/preferences.ui:818
+msgid "Monitor"
+msgstr ""
+
+#: data/ui/preferences.ui:826
+msgid "The monitor for the dock when it doesn't follow the primary one"
+msgstr ""
+
+#: data/ui/preferences.ui:865 data/ui/preferences.ui:907
+#, fuzzy
+#| msgid "Alignment:"
+msgid "Alignment"
+msgstr "配置:"
+
+#: data/ui/preferences.ui:915
+msgid "Where the dock sits along the edge, or whether it fills it"
+msgstr ""
+
+#: data/ui/preferences.ui:935 data/ui/preferences.ui:1064
+msgid "Center"
+msgstr "中央"
+
+#: data/ui/preferences.ui:936 data/ui/preferences.ui:1065
+msgid "Start"
+msgstr "上/左寄せ"
+
+#: data/ui/preferences.ui:937 data/ui/preferences.ui:1066
+msgid "End"
+msgstr "下/右寄せ"
+
+#: data/ui/preferences.ui:938
+msgid "Fill the edge"
+msgstr ""
+
+#: data/ui/preferences.ui:970
+msgid "Offset"
+msgstr ""
+
+#: data/ui/preferences.ui:978
+msgid "Moves a centered dock away from the middle of the edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1036
+#, fuzzy
+#| msgid "Icon Alignment:"
+msgid "Icon alignment"
+msgstr "アイコンの配置:"
+
+#: data/ui/preferences.ui:1044
+msgid "Where the icons sit in a dock that fills the edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1171
+#, fuzzy
+#| msgid "Hide Dock"
+msgid "Hide the dock"
+msgstr "ドックを隠す"
+
+#: data/ui/preferences.ui:1179
+msgid "Make room for windows; the dock comes back at the screen edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1228
+#, fuzzy
+#| msgid "Autohide"
+msgid "When to hide"
+msgstr "自動的に隠す"
+
+#: data/ui/preferences.ui:1236
+msgid "What makes the dock step aside"
+msgstr ""
+
+#: data/ui/preferences.ui:1256
+msgid "When the current app covers it"
+msgstr ""
+
+#: data/ui/preferences.ui:1257
+msgid "When any window covers it"
+msgstr ""
+
+#: data/ui/preferences.ui:1258
+msgid "When the active window covers it"
+msgstr ""
+
+#: data/ui/preferences.ui:1259
+msgid "When a window is maximized"
+msgstr ""
+
+#: data/ui/preferences.ui:1260
+msgid "Unless the pointer is over it"
+msgstr ""
+
+#: data/ui/preferences.ui:1292
+#, fuzzy
+#| msgid "Hide Delay:"
+msgid "Hide delay"
+msgstr "隠すまでの時間:"
+
+#: data/ui/preferences.ui:1300
+msgid "Milliseconds before the dock hides"
+msgstr ""
+
+#: data/ui/preferences.ui:1352
+msgid "Show delay"
+msgstr ""
+
+#: data/ui/preferences.ui:1360
+msgid "Milliseconds before the dock shows again"
+msgstr ""
+
+#: data/ui/preferences.ui:1412
+msgid "Push to show"
+msgstr ""
+
+#: data/ui/preferences.ui:1420
+msgid "Show the dock only when the pointer pushes against the screen edge"
+msgstr ""
+
+#: data/ui/preferences.ui:1500
+msgid "Apps"
+msgstr ""
+
+#: data/ui/preferences.ui:1542
+msgid "Show running apps"
+msgstr ""
+
+#: data/ui/preferences.ui:1550
+msgid "Also show apps that aren't pinned while they're open"
+msgstr ""
+
+#: data/ui/preferences.ui:1599
+msgid "Current workspace only"
+msgstr ""
+
+#: data/ui/preferences.ui:1607
+msgid "Only show unpinned apps with a window on the current workspace"
+msgstr ""
+
+#: data/ui/preferences.ui:1656
+msgid "Pin when moved"
+msgstr ""
+
+#: data/ui/preferences.ui:1664
+msgid "Pin an app when its icon is moved on the dock"
+msgstr ""
+
+#: data/ui/preferences.ui:1713
+#, fuzzy
+#| msgid "Lock Icons:"
+msgid "Lock icons"
+msgstr "アイコンをロック:"
+
+#: data/ui/preferences.ui:1721
+msgid "Prevent adding, removing and moving icons"
+msgstr ""
+
+#: data/ui/preferences.ui:1760
+msgid "Under the pointer"
+msgstr ""
+
+#: data/ui/preferences.ui:1802
+msgid "Show names"
+msgstr ""
+
+#: data/ui/preferences.ui:1810
+msgid "Show the name of an item when the pointer is over it"
+msgstr ""
+
+#: data/ui/preferences.ui:1859
+msgid "Window previews"
+msgstr ""
+
+#: data/ui/preferences.ui:1867
+msgid "Show a preview of each open window when the pointer is over an app"
+msgstr ""
+
+#: data/ui/preferences.ui:1942
+msgid ""
+"Docklets are small tools on the dock. Drag one onto the dock, or double-"
+"click it to add it."
+msgstr ""
+
+#: data/ui/preferences.ui:2006
+#, fuzzy
+#| msgid "Start"
+msgid "Startup"
+msgstr "上/左寄せ"
+
+#: data/ui/preferences.ui:2048
+msgid "Start at login"
+msgstr ""
+
+#: data/ui/preferences.ui:2056
+msgid "Start the dock automatically when you log in"
+msgstr ""
+
+#: data/ui/preferences.ui:2095
+msgid "About"
+msgstr ""
+
+#: data/ui/preferences.ui:2137
+msgid "Version"
+msgstr ""
+
+#: data/ui/preferences.ui:2145
+msgid "The version of Dudes Dock that is running"
+msgstr ""
+
+#: data/ui/preferences.ui:2196
+msgid "Project page"
+msgstr ""
+
+#: data/ui/preferences.ui:2204
+msgid "News, releases and a place to report problems"
+msgstr ""
+
+#: data/ui/preferences.ui:2220
+#, fuzzy
+#| msgid "_Open"
+msgid "Open"
+msgstr "開く(_O)"
+
+#: data/ui/preferences.ui:2254
+msgid "About Dudes Dock"
+msgstr ""
+
+#: data/ui/preferences.ui:2262
+msgid "Credits and license"
+msgstr ""
+
+#: data/ui/preferences.ui:2278
+msgid "Show"
+msgstr ""
+
+#: data/ui/preferences.ui:2310
+#, fuzzy
+#| msgid "Preferences"
+msgid "Dudes Dock Preferences"
+msgstr "設定"
+
+#: docklets/Applications/ApplicationsDockItem.vala:39
+#: docklets/Applications/ApplicationsDocklet.vala:34
+msgid "Applications"
+msgstr ""
+
+#: docklets/Applications/ApplicationsDockItem.vala:83
+#, fuzzy
+#| msgid "Drop applications or files here"
+msgid "No applications available"
+msgstr "アプリケーションあるいはファイルをマウスでドロップする"
+
+#: docklets/Battery/BatteryDockItem.vala:53
+#: docklets/Battery/BatteryDockItem.vala:101
+msgid "No battery"
+msgstr ""
+
+#: docklets/Battery/BatteryDocklet.vala:36
+msgid "Battery"
+msgstr ""
+
+#: docklets/Battery/BatteryDocklet.vala:41
+msgid "Displays battery information"
+msgstr ""
+
+#: docklets/Clippy/ClippyDockItem.vala:89
+msgid "Clipboard is currently empty."
+msgstr ""
+
+#: docklets/Clippy/ClippyDockItem.vala:174
+msgid "_Clear"
+msgstr ""
+
+#: docklets/Clippy/ClippyDocklet.vala:36
+msgid "Clippy"
+msgstr ""
+
+#: docklets/Clippy/ClippyDocklet.vala:41
+msgid "Keep recent clipboard entries."
+msgstr ""
+
+#: docklets/Clock/ClockDockItem.vala:253
+msgid "Di_gital Clock"
+msgstr ""
+
+#: docklets/Clock/ClockDockItem.vala:260
+msgid "24-Hour _Clock"
+msgstr ""
+
+#: docklets/Clock/ClockDockItem.vala:267
+msgid "Show _Date"
+msgstr ""
+
+#: docklets/Clock/ClockDocklet.vala:36
+msgid "Clock"
+msgstr ""
+
+#: docklets/Clock/ClockDocklet.vala:41
+msgid "What time is it?"
+msgstr ""
+
+#: docklets/CPUMonitor/CPUMonitorDocklet.vala:36
+msgid "CPU Monitor"
+msgstr ""
+
+#: docklets/CPUMonitor/CPUMonitorDocklet.vala:41
+msgid "Keep an eye on that CPU. And when it gets out of line..."
+msgstr ""
+
+#: docklets/Desktop/DesktopDockItem.vala:37
+msgid "Show Desktop"
+msgstr ""
+
+#: docklets/Desktop/DesktopDocklet.vala:36
+msgid "Desktop"
+msgstr ""
+
+#: docklets/Desktop/DesktopDocklet.vala:41
+msgid "Show your Desktop."
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:380
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:492
+msgid "No media player is running"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:396
+#, c-format
+msgid "%s (paused)"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:398
+#, c-format
+msgid "%s (stopped)"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:498
+#, fuzzy, c-format
+#| msgid "_Open"
+msgid "Open %s"
+msgstr "開く(_O)"
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:518
+msgid "_Previous"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:524
+msgid "P_ause"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:526
+msgid "_Play"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:531
+msgid "_Next"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:545
+#, c-format
+msgid "%s (playing)"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDockItem.vala:559
+#, c-format
+msgid "_Show %s"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDocklet.vala:36
+msgid "Media Player"
+msgstr ""
+
+#: docklets/MediaPlayer/MediaPlayerDocklet.vala:41
+msgid "Shows what is playing; click to play or pause, scroll to skip."
+msgstr ""
+
+#: docklets/Trash/TrashDockItem.vala:87
+msgid "No items in Trash"
+msgstr ""
+
+#: docklets/Trash/TrashDockItem.vala:89
+#, c-format
+msgid "%u item in Trash"
+msgid_plural "%u items in Trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: docklets/Trash/TrashDockItem.vala:117
+#, fuzzy
+#| msgid "Drop to open with %s"
+msgid "Drop to move to Trash"
+msgstr "ドロップして %s で開く"
+
+#: docklets/Trash/TrashDockItem.vala:176
+msgid "Restore Files"
+msgstr ""
+
+#: docklets/Trash/TrashDockItem.vala:197
+#, fuzzy
+#| msgid "_Open"
+msgid "_Open Trash"
+msgstr "開く(_O)"
+
+#: docklets/Trash/TrashDockItem.vala:201 docklets/Trash/TrashDockItem.vala:282
+msgid "Empty _Trash"
+msgstr ""
+
+#: docklets/Trash/TrashDockItem.vala:279
+msgid "Empty all items from Trash?"
+msgstr ""
+
+#: docklets/Trash/TrashDockItem.vala:280
+msgid "All items in the Trash will be permanently deleted."
+msgstr ""
+
+#: docklets/Trash/TrashDockItem.vala:281
+msgid "_Cancel"
+msgstr ""
+
+#: docklets/Trash/TrashDocklet.vala:36
+msgid "Trash"
+msgstr ""
+
+#: docklets/Trash/TrashDocklet.vala:41
+msgid "Have a look at your trash!"
+msgstr ""
+
+#: lib/DragManager.vala:465 lib/Items/PlaceholderDockItem.vala:51
 msgid "Drop to add to dock"
 msgstr "ドロップしてドックに追加"
 
-#: ../lib/Factories/AbstractMain.vala:422 ../src/Main.vala:75
+#: lib/Factories/AbstractMain.vala:471 src/Main.vala:73
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -191,48 +640,115 @@ msgstr ""
 "  night1ynx https://launchpad.net/~night1ynx\n"
 "  smp https://launchpad.net/~cheat-hc0-ms"
 
-#: ../lib/Items/ApplicationDockItem.vala:412 ../lib/Items/FileDockItem.vala:317
-#: ../lib/Items/FileDockItem.vala:339
+#: lib/Items/ApplicationDockItem.vala:412 lib/Items/FileDockItem.vala:315
+#: lib/Items/FileDockItem.vala:337
 msgid "_Keep in Dock"
 msgstr "ドックに追加(_K)"
 
-#: ../lib/Items/ApplicationDockItem.vala:420
+#: lib/Items/ApplicationDockItem.vala:420
 msgid "_Close All"
 msgstr "すべて閉じる(_C)"
 
-#: ../lib/Items/ApplicationDockItem.vala:420
+#: lib/Items/ApplicationDockItem.vala:420
 msgid "_Close"
 msgstr "閉じる(_C)"
 
-#: ../lib/Items/ApplicationDockItem.vala:492
+#: lib/Items/ApplicationDockItem.vala:492
 #, c-format
 msgid "Drop to open with %s"
 msgstr "ドロップして %s で開く"
 
-#: ../lib/Items/FileDockItem.vala:323
+#: lib/Items/FileDockItem.vala:321
 msgid "_Open in File Browser"
 msgstr "ファイルブラウザーで開く(_O)"
 
-#: ../lib/Items/FileDockItem.vala:345
+#: lib/Items/FileDockItem.vala:343
 msgid "_Open"
 msgstr "開く(_O)"
 
-#: ../lib/Items/FileDockItem.vala:349
+#: lib/Items/FileDockItem.vala:347
 msgid "Open Containing _Folder"
 msgstr "親フォルダーを開く(_F)"
 
-#: ../lib/Items/PlaceholderDockItem.vala:37
+#: lib/Items/PlaceholderDockItem.vala:37
 msgid "Drop applications or files here"
 msgstr "アプリケーションあるいはファイルをマウスでドロップする"
 
-#: ../lib/Items/PlankDockItem.vala:73
+#: lib/Items/DudesDockItem.vala:74
 msgid "Get _Help Online..."
 msgstr "オンラインでヘルプを表示(_H)..."
 
-#: ../lib/Items/PlankDockItem.vala:77
+#: lib/Items/DudesDockItem.vala:78
 msgid "_Translate This Application..."
 msgstr "このアプリケーションを翻訳する(_T)..."
 
-#: ../lib/Widgets/PreferencesWindow.vala:90
+#: lib/Widgets/PreferencesWindow.vala:217
 msgid "Preferences"
 msgstr "設定"
+
+#: lib/Widgets/PreviewWindow.vala:81
+#, fuzzy
+#| msgid "_Close"
+msgid "Close"
+msgstr "閉じる(_C)"
+
+#~ msgid "Stupidly simple."
+#~ msgstr "超シンプル"
+
+#~ msgid ""
+#~ "Plank is meant to be the simplest dock on the planet. The goal is to "
+#~ "provide just what a dock needs and absolutely nothing more."
+#~ msgstr ""
+#~ "\"Plank\"は地球上で最もシンプルなドックです。他に必要とする物が無いドック"
+#~ "を提供することが目標です。"
+
+#~ msgid "Fill"
+#~ msgstr "全幅"
+
+#~ msgid "On Primary Display:"
+#~ msgstr "プライマリディスプレイに表示:"
+
+#~ msgid "Offset in percent from the center of the screen-edge"
+#~ msgstr "スクリーン中央からの相対位置"
+
+#~ msgid "Icon Zoom:"
+#~ msgstr "アイコンの拡大:"
+
+#~ msgid "Appearance"
+#~ msgstr "外観"
+
+#~ msgid "Intellihide"
+#~ msgstr "賢く隠す"
+
+#~ msgid "Dodge maximized window"
+#~ msgstr "最大化されたウィンドウの上に表示しない"
+
+#~ msgid "Window Dodge"
+#~ msgstr "ウィンドウの上に表示しない"
+
+#~ msgid "Dodge active window"
+#~ msgstr "アクティブなウィンドウの上に表示しない"
+
+#~ msgid "Delay in ms before hiding the dock"
+#~ msgstr "ドックを隠すまでの時間(ミリ秒)"
+
+#~ msgid "Unhide Delay:"
+#~ msgstr "復帰までの時間:"
+
+#~ msgid "Delay in ms before showing the dock"
+#~ msgstr "ドックの復帰までの時間(ミリ秒)"
+
+#~ msgid "Pressure Reveal:"
+#~ msgstr "押し込んで表示:"
+
+#~ msgid "Item Management"
+#~ msgstr "アイテム管理"
+
+#~ msgid "Show Unpinned:"
+#~ msgstr "固定していないアイテムも表示:"
+
+#~ msgid "Restrict to Workspace:"
+#~ msgstr "現在のワークスペースのみ表示:"
+
+#~ msgid "Behaviour"
+#~ msgstr "挙動"
