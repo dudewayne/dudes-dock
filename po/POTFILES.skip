@@ -7,6 +7,8 @@ docklets/CPUMonitor/CPUMonitorDockItem.c
 docklets/CPUMonitor/CPUMonitorDocklet.c
 docklets/Desktop/DesktopDockItem.c
 docklets/Desktop/DesktopDocklet.c
+docklets/MediaPlayer/MediaPlayerDockItem.c
+docklets/MediaPlayer/MediaPlayerDocklet.c
 docklets/Trash/TrashDockItem.c
 docklets/Trash/TrashDocklet.c
 lib/DragManager.c

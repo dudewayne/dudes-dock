@@ -9,7 +9,7 @@
 a gradient, a gloss and a rim, and a white symbol with a soft drop shadow.
 
 The tile-*.svg files have no symbol: Clock, CPU Monitor and Battery draw their
-changing part on top of them. Run this after changing a colour or a symbol.
+changing part on top of them. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
 """
 import os
 
@@ -24,6 +24,7 @@ COLORS = {
     "coral":    ("#ff9a8a", "#e5483b", "#7d1610", "#ffe3de", "#4f0b07"),
     "charcoal": ("#7c848f", "#3a4048", "#15181c", "#dfe3e8", "#0a0c0e"),
     "teal":     ("#7ff0dc", "#17a897", "#054d45", "#dcfff8", "#033530"),
+    "pink":     ("#ffa3d8", "#e0389a", "#7a0a4a", "#ffe0f1", "#4d0530"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -119,6 +120,12 @@ BATTERY = ('<rect x="54" y="19" width="20" height="10" rx="3" stroke="none"/>'
 BATTERY_DETAILS = ('<rect x="46" y="34" width="36" height="60" rx="6" fill="#054d45" fill-opacity=".85"/>'
                    '<rect x="46" y="58" width="36" height="36" rx="6" fill="#7ff0dc"/>')
 
+NOTES = ('<ellipse cx="46" cy="88" rx="14" ry="10.5" transform="rotate(-22 46 88)" stroke="none"/>'
+         '<ellipse cx="86" cy="79" rx="14" ry="10.5" transform="rotate(-22 86 79)" stroke="none"/>'
+         '<rect x="53" y="35" width="7" height="51" stroke="none"/>'
+         '<rect x="93" y="26" width="7" height="51" stroke="none"/>'
+         '<path d="M53 35L100 24v15L53 50z" stroke="none"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -129,6 +136,7 @@ ICONS = {
     "clock": ("coral", symbol("coral", CLOCK_FACE) + accent(CLOCK_DETAILS)),
     "cpumonitor": ("charcoal", accent(CPU_DETAILS)),
     "battery": ("teal", symbol("teal", BATTERY) + accent(BATTERY_DETAILS)),
+    "mediaplayer": ("pink", symbol("pink", NOTES)),
     "tile-coral": ("coral", ""),
     "tile-charcoal": ("charcoal", ""),
     "tile-teal": ("teal", ""),

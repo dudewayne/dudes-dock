@@ -355,6 +355,7 @@ docklets/Clippy/Makefile
 docklets/Clock/Makefile
 docklets/CPUMonitor/Makefile
 docklets/Desktop/Makefile
+docklets/MediaPlayer/Makefile
 docklets/Trash/Makefile
 docs/Makefile
 po/Makefile.in

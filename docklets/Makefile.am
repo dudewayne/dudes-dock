@@ -5,5 +5,6 @@ SUBDIRS = \
 	Clock \
 	CPUMonitor \
 	Desktop \
+	MediaPlayer \
 	Trash \
 	$(NULL)

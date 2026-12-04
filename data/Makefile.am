@@ -20,6 +20,7 @@ EXTRA_DIST = \
 	docklets/clock.svg \
 	docklets/cpumonitor.svg \
 	docklets/battery.svg \
+	docklets/mediaplayer.svg \
 	docklets/tile-coral.svg \
 	docklets/tile-charcoal.svg \
 	docklets/tile-teal.svg \

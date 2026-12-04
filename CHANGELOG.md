@@ -7,6 +7,15 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Added
+
+- *Media Player* docklet: shows the album art of what is playing in any player
+  that supports MPRIS (most do, e.g. Spotify, Firefox, Rhythmbox, VLC). Click to
+  play or pause, middle-click or scroll down for the next track, scroll up for
+  the previous one. Right-click for the controls, to pick a player when several
+  are running, and to bring the player to the front. With no player running, a
+  click starts your default music player.
+
 ### Changed
 
 - The *Zoom on hover* and *Offset* sliders in the preferences show their value,

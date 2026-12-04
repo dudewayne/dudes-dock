@@ -621,6 +621,65 @@ def gtk_theme_dropped(session):
           lambda: "theme is %s" % session.get("theme"))
 
 
+def media_player(session):
+    """The Media Player docklet shows the album art, pauses on a click, skips on scrolling
+    and shows its own icon again when the player quits."""
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "mediaplayer.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://mediaplayer\n")
+    player = session.spawn([sys.executable, HERE + "/mpris_player.py", session.home], "player")
+    if not wait_for(lambda: "ready" in session.log("player")):
+        raise RuntimeError("the test player did not start:\n" + session.log("player"))
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def colors():
+        """The colours down the middle of the docklet, as (red, green, blue)."""
+        window = session.dock_window()
+        columns, rows = session.drawn_columns()
+        if not window or not columns:
+            return []
+        x = (columns[0] + columns[-1]) // 2
+        try:
+            data = window.composite_name_window_pixmap().get_image(x, rows[0], 1, rows[-1] - rows[0] + 1,
+                                                                   X.ZPixmap, 0xffffffff).data
+        except error.XError:
+            return []
+        return [(data[i + 2], data[i + 1], data[i]) for i in range(0, len(data), 4)]
+
+    def shows(test):
+        return any(test(r, g, b) for r, g, b in colors())
+
+    # Below the gloss the art is plain: green (0, 192, 0), dimmed to (0, 105, 0) while paused
+    green = lambda r, g, b: g > 170 and r < 30 and b < 30
+    dim_green = lambda r, g, b: 80 < g < 130 and r < 30 and b < 30
+    # Still paused: blue (0, 64, 255) dimmed to (0, 35, 140)
+    blue = lambda r, g, b: 110 < b < 170 and r < 30 and g < 60
+    pink = lambda r, g, b: r > 180 and 60 < b < 200 and g < 100
+    details = lambda: "colours %s\n%s%s" % (sorted(set(colors()), key=lambda c: c[1])[-8:], session.log("player"),
+                                            session.log("dock", r"WARN|CRIT|Media"))
+
+    check(session, "shows the album art", lambda: shows(green), details)
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+    for button in (1, 5):
+        xtest.fake_input(session.display, X.ButtonPress, button)
+        xtest.fake_input(session.display, X.ButtonRelease, button)
+        session.display.sync()
+        if button == 1:
+            check(session, "a click pauses", lambda: "PlayPause" in session.log("player"), details)
+            check(session, "paused art is dimmed", lambda: shows(dim_green) and not shows(green), details)
+    check(session, "scrolling skips to the next track", lambda: "Next" in session.log("player"), details)
+    check(session, "shows the art of the next track", lambda: shows(blue), details)
+    session.move_pointer(x, max(0, y - 300))
+    player.terminate()
+    check(session, "shows its own icon when the player quits", lambda: shows(pink) and not shows(blue), details)
+
+
 def theme_zoom(session):
     """Picking a theme takes over its zoom; starting the dock keeps the dock's own zoom."""
     themes = os.path.join(session.home, ".local/share/dudes-dock/themes")
@@ -745,6 +804,7 @@ SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
 SCENARIOS += [("Gtk+ theme dropped", gtk_theme_dropped, (), "xephyr")]
 SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
+SCENARIOS += [("media player docklet", media_player, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
