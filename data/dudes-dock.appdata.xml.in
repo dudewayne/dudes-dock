@@ -5,16 +5,17 @@
   <id>dudes-dock.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <name>Dudes Dock</name>
-  <summary>A simple dock for your desktop</summary>
+  <summary>A dock for your desktop, with docklets and themes</summary>
   <description>
     <p>
-      Dudes Dock is a simple, good-looking dock: it keeps your favourite applications at hand, shows
-      the running ones with previews of their windows, and offers docklets such as a clock, a CPU
-      monitor, a battery meter, a media player, a clipboard history and the trash.
+      Dudes Dock keeps your favourite applications at hand, shows the running ones with previews of
+      their windows, and offers docklets such as a clock, volume control, media player, timer,
+      network monitor, clipboard history and the trash.
     </p>
     <p>
-      It remembers the icon size and zoom for each monitor and follows you when monitors are
-      plugged in or out.
+      The preferences let you set how it looks, where it sits and when it hides, and the theme
+      editor lets you make a theme of your own while the dock shows every change. It remembers the
+      icon size and zoom for each monitor and stays in place when monitors are plugged in or out.
     </p>
     <p>
       Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and others.

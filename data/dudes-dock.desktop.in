@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Dudes Dock
 GenericName=Dock
-Comment=A simple dock for your desktop
+Comment=A dock for your desktop, with docklets and themes
 Categories=Utility;
 Type=Application
 Exec=dudes-dock

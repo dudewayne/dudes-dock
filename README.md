@@ -1,8 +1,13 @@
 # Dudes Dock
 
-A simple dock for the Linux desktop. It keeps your favourite applications at
-hand, shows which ones are running, and lets you switch between their windows
-from previews.
+A dock for the Linux desktop. It keeps your favourite applications at hand,
+shows which ones are running, and lets you switch between their windows from
+previews. Docklets add small helpers such as a clock, volume control, timer or
+network monitor, and the preferences and the theme editor let you make the dock
+look and behave the way you like.
+
+It started out as a fork of Plank and has grown a bit since then, while trying
+to stay easy to use.
 
 ## Features
 
