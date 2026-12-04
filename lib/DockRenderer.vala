@@ -141,11 +141,24 @@ namespace DudesDock
 				break;
 			case "Theme":
 				load_theme ();
+				apply_theme_zoom ();
 				break;
 			default:
 				// Nothing important for us changed
 				break;
 			}
+		}
+		
+		/**
+		 * Takes over the zoom of a newly picked theme, which can be changed afterwards.
+		 * Only done when the theme is switched, not when it is loaded at start.
+		 */
+		void apply_theme_zoom ()
+		{
+			Logger.verbose ("DockRenderer: using the zoom of theme '%s': %s at %i%%", controller.prefs.Theme,
+				theme.ZoomEnabled.to_string (), theme.ZoomPercent);
+			controller.prefs.ZoomEnabled = theme.ZoomEnabled;
+			controller.prefs.ZoomPercent = (uint) theme.ZoomPercent;
 		}
 		
 		void theme_changed ()

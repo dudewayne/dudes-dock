@@ -7,6 +7,9 @@ Unreleased
    they follow when you switch between light and dark mode
  * The default theme is called "Dudes Style"; theme names show underscores in
    their folder name as spaces, e.g. a folder "My_Theme" as "My Theme"
+ * Themes can set the icon zoom (ZoomEnabled, ZoomPercent in dock.theme):
+   picking a theme takes over its zoom, which can still be changed afterwards
+ * Icon zoom is on by default, as in the Dudes Style theme
 
 1.3.0 (2026-12-03)
 ===============================================================================

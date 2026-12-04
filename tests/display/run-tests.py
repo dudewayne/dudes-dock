@@ -612,6 +612,35 @@ def old_theme_name(session):
           lambda: "theme is %s" % session.get("theme"))
 
 
+def theme_zoom(session):
+    """Picking a theme takes over its zoom; starting the dock keeps the dock's own zoom."""
+    themes = os.path.join(session.home, ".local/share/dudes-dock/themes")
+    for name, enabled, percent in (("Zoom_On", "true", 170), ("Zoom_Off", "false", 130)):
+        os.makedirs(os.path.join(themes, name))
+        with open(os.path.join(themes, name, "dock.theme"), "w") as f:
+            f.write("[DudesDockTheme]\nTopRoundness=4\n\n[DudesDockDockTheme]\nZoomEnabled=%s\nZoomPercent=%i\n"
+                    % (enabled, percent))
+    session.set("theme", "'Zoom_Off'")
+    session.set("zoom-enabled", "true")
+    session.set("zoom-percent", "120")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def zoom():
+        return session.get("zoom-enabled"), session.get("zoom-percent")
+
+    check(session, "starting keeps the dock's zoom", lambda: zoom() == ("true", "120"), lambda: "zoom %s" % (zoom(),))
+    session.set("theme", "'Zoom_On'")
+    check(session, "picking a theme takes over its zoom", lambda: zoom() == ("true", "170"),
+          lambda: "zoom %s" % (zoom(),))
+    session.set("theme", "'Zoom_Off'")
+    check(session, "picking another theme takes over its zoom", lambda: zoom() == ("false", "130"),
+          lambda: "zoom %s" % (zoom(),))
+    session.set("zoom-percent", "180")
+    check(session, "zoom can still be changed afterwards", lambda: zoom() == ("false", "180"),
+          lambda: "zoom %s" % (zoom(),))
+
+
 # Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
 OLD_ITEMS = {
     "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
@@ -684,6 +713,7 @@ SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "
 SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
 SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
+SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

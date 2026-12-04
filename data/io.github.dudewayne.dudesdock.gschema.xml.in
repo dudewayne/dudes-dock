@@ -153,7 +153,7 @@
 			<description>Length of the delay before unhiding the dock, in milliseconds.</description>
 		</key>
 		<key name="zoom-enabled" type="b">
-			<default>false</default>
+			<default>true</default>
 			<summary>Zoom dock items when hovered</summary>
 			<description>If true, zoom dock items when hovered with the cursor.</description>
 		</key>

@@ -7,3 +7,7 @@ LineWidth=0
 [DudesDockDockTheme]
 TopPadding=-12
 BottomPadding=2
+#Whether icons zoom when hovered; applied to the dock when this theme is picked.
+ZoomEnabled=false
+#How far (100 to 200 percent) icons zoom when hovered; applied to the dock when this theme is picked.
+ZoomPercent=150

@@ -96,6 +96,12 @@ namespace DudesDock
 		
 		[Description(nick = "badge-color", blurb = "The color (RGBA) of the badge displaying urgent count")]
 		public Color BadgeColor { get; set; }
+		
+		[Description(nick = "zoom-enabled", blurb = "Whether icons zoom when hovered; applied to the dock when this theme is picked.")]
+		public bool ZoomEnabled { get; set; }
+		
+		[Description(nick = "zoom-percent", blurb = "How far (100 to 200 percent) icons zoom when hovered; applied to the dock when this theme is picked.")]
+		public int ZoomPercent { get; set; }
 
 		public DockTheme (string name)
 		{
@@ -133,6 +139,8 @@ namespace DudesDock
 			ItemMoveTime = 450;
 			CascadeHide = true;
 			BadgeColor = { 0.0, 0.0, 0.0, 0.0 };
+			ZoomEnabled = false;
+			ZoomPercent = 150;
 		}
 		
 		/**
@@ -647,6 +655,13 @@ namespace DudesDock
 				break;
 
 			case "BadgeColor":
+				break;
+			
+			case "ZoomPercent":
+				if (ZoomPercent < DockPreferences.MIN_ICON_ZOOM)
+					ZoomPercent = DockPreferences.MIN_ICON_ZOOM;
+				else if (ZoomPercent > DockPreferences.MAX_ICON_ZOOM)
+					ZoomPercent = DockPreferences.MAX_ICON_ZOOM;
 				break;
 			}
 		}

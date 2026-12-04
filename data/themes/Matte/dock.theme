@@ -7,3 +7,7 @@ TopPadding=1.5
 BottomPadding=2
 IconShadowSize=0
 CascadeHide=false
+#Whether icons zoom when hovered; applied to the dock when this theme is picked.
+ZoomEnabled=false
+#How far (100 to 200 percent) icons zoom when hovered; applied to the dock when this theme is picked.
+ZoomPercent=150
