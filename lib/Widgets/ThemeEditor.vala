@@ -34,8 +34,6 @@ namespace DudesDock
 		 */
 		public static bool is_user_theme (string name)
 		{
-			if (name == Theme.DEFAULT_NAME)
-				return false;
 			var folder = Paths.AppThemeFolder.get_child (name);
 			try {
 				var info = folder.query_info (FileAttribute.STANDARD_TYPE + "," + FileAttribute.ACCESS_CAN_WRITE,

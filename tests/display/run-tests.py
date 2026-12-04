@@ -625,11 +625,26 @@ def old_theme_name(session):
 
 
 def gtk_theme_dropped(session):
-    """The "Gtk+" theme was dropped in 1.5, the setting moves to "Default"."""
+    """The "Gtk+" theme was dropped in 1.5, the setting moves to "Dudes_Style"."""
     session.set("theme", "'Gtk+'")
     session.start_dock()
     check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
-    check(session, "theme setting moves to Default", lambda: session.get("theme") == "'Default'",
+    check(session, "theme setting moves to Dudes_Style", lambda: session.get("theme") == "'Dudes_Style'",
+          lambda: "theme is %s" % session.get("theme"))
+
+
+def default_theme_dropped(session, own):
+    """The "Default" theme was dropped in 1.7, the setting moves to "Dudes_Style",
+    unless the user has a theme of their own called "Default"."""
+    if own:
+        folder = os.path.join(session.home, ".local/share/dudes-dock/themes/Default")
+        os.makedirs(folder)
+        shutil.copy(TOP + "/data/themes/Matte/dock.theme", folder)
+    session.set("theme", "'Default'")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    expected = "'Default'" if own else "'Dudes_Style'"
+    check(session, "theme setting is %s" % expected, lambda: session.get("theme") == expected,
           lambda: "theme is %s" % session.get("theme"))
 
 
@@ -1481,6 +1496,8 @@ SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
 SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
 SCENARIOS += [("Gtk+ theme dropped", gtk_theme_dropped, (), "xephyr")]
+SCENARIOS += [("Default theme dropped", default_theme_dropped, (False,), "xephyr")]
+SCENARIOS += [("own Default theme kept", default_theme_dropped, (True,), "xephyr")]
 SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
 SCENARIOS += [("theme editor", theme_editor, (), "xephyr")]
 SCENARIOS += [("media player docklet", media_player, (), "xephyr")]

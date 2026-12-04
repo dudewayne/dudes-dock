@@ -7,6 +7,12 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Removed
+
+- The *Default* theme. Dudes Style is the default theme and the one Dudes Dock
+  falls back to when a theme is missing. A dock set to *Default* switches to
+  Dudes Style, unless you have a theme of your own called *Default*.
+
 ## [1.6.0] - 2026-12-04
 
 ### Added

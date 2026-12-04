@@ -156,9 +156,10 @@ namespace DudesDock
 				// "DudesStyle" was the folder of the default theme up to Dudes Dock 1.3
 				if (Theme == "" || Theme == "DudesStyle")
 					Theme = DudesDock.Theme.PREFERRED_NAME;
-				// "Gtk+" (a dock theme shipped inside the GTK theme) was dropped in Dudes Dock 1.5
-				else if (Theme == "Gtk+")
-					Theme = DudesDock.Theme.DEFAULT_NAME;
+				// "Gtk+" (a dock theme shipped inside the GTK theme) was dropped in Dudes Dock 1.5,
+				// "Default" in 1.7, unless it is a theme of the user's own of that name
+				else if (Theme == "Gtk+" || (Theme == "Default" && !Paths.AppThemeFolder.get_child ("Default").query_exists ()))
+					Theme = DudesDock.Theme.PREFERRED_NAME;
 				else if (Theme.contains ("/"))
 					Theme = Theme.replace ("/", "");
 				break;

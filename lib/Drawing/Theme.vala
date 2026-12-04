@@ -25,9 +25,9 @@ namespace DudesDock
 	 */
 	public abstract class Theme : Preferences
 	{
-		public const string DEFAULT_NAME = "Default";
 		/**
-		 * The theme Dudes Dock uses unless the user picks another one.
+		 * The theme Dudes Dock uses unless the user picks another one, and
+		 * the one it falls back to when a theme is missing.
 		 */
 		public const string PREFERRED_NAME = "Dudes_Style";
 		
@@ -100,7 +100,7 @@ namespace DudesDock
 		
 		protected Theme ()
 		{
-			theme_folder = get_theme_folder (DEFAULT_NAME);
+			theme_folder = get_theme_folder (PREFERRED_NAME);
 		}
 		
 		protected Theme.with_name (string name)
@@ -394,7 +394,7 @@ namespace DudesDock
 		{
 			var list = new Gee.HashSet<string> ();
 			
-			list.add (DEFAULT_NAME);
+			list.add (PREFERRED_NAME);
 			
 			// Look in user's themes-folder
 			try {
@@ -436,7 +436,7 @@ namespace DudesDock
 		/**
 		 * Try to get an already existing folder located in the
 		 * themes folder while prefering the user's themes folder.
-		 * If there is no folder found we fallback to the "Default" theme.
+		 * If there is no folder found we fall back to {@link PREFERRED_NAME}.
 		 * If even that folder doesn't exist return NULL (and use built-in defaults)
 		 *
 		 * @param name the basename of the folder
@@ -444,9 +444,6 @@ namespace DudesDock
 		 */
 		public static File? get_theme_folder (string name)
 		{
-			if (name == DEFAULT_NAME)
-				return get_default_theme_folder ();
-			
 			File folder;
 			
 			// Look in user's themes-folder
@@ -461,24 +458,14 @@ namespace DudesDock
 				&& folder.query_file_type (FileQueryInfoFlags.NONE, null) == FileType.DIRECTORY)
 				return folder;
 			
-			warning ("%s not found, falling back to %s.", name, DEFAULT_NAME);
+			if (name == PREFERRED_NAME) {
+				warning ("%s not found, using the built-in defaults.", name);
+				return null;
+			}
 			
-			return get_default_theme_folder ();
-		}
-		
-		static File? get_default_theme_folder ()
-		{
-			File folder;
+			warning ("%s not found, falling back to %s.", name, PREFERRED_NAME);
 			
-			// "Default" folder located in system's themes-folder
-			folder = Paths.ThemeFolder.get_child (DEFAULT_NAME);
-			if (folder.query_exists ()
-				&& folder.query_file_type (FileQueryInfoFlags.NONE, null) == FileType.DIRECTORY)
-				return folder;
-			
-			warning ("%s is not a folder fallback to the built-in defaults!", folder.get_path ());
-			
-			return null;
+			return get_theme_folder (PREFERRED_NAME);
 		}
 	}
 }

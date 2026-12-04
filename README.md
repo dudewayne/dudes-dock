@@ -36,7 +36,7 @@ from previews.
   down, with your desktop's own confirmation.
 - **CPU Temperature:** the processor's temperature as a gauge from green to
   red; hover it for the temperature and the fan speed.
-- **Themes:** Dudes Style (the default), Default, Matte and Transparent, with
+- **Themes:** Dudes Style (the default), Matte and Transparent, with
   previews in the preferences. A theme editor makes your own: change colours,
   spacing, effects and animations and watch the dock follow as you edit.
 - **Fits your desktop:** tooltips and previews follow light and dark mode, and
