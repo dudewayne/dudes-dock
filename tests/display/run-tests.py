@@ -1075,6 +1075,60 @@ def network_docklet(session):
     check(session, "is dimmed without a connection", lambda: tile() == [] or not bright(), details)
 
 
+def timer_docklet(session):
+    """The Timer docklet counts down, stands still while paused, sends a notification when
+    the time is up and takes it back when dismissed. A minute lasts a second here."""
+    notifications = session.spawn([sys.executable, HERE + "/notifications.py"], "notifications")
+    if not wait_for(lambda: "ready" in session.log("notifications")):
+        raise RuntimeError("the test notification server did not start:\n" + session.log("notifications"))
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "timer.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://timer\n")
+    session.env["DUDES_DOCK_TEST_TIMER_SECONDS"] = "1"
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+    log = lambda: session.log("notifications")
+    details = lambda: log() + session.log("dock", r"WARN|CRIT|Timer")
+
+    def press(button):
+        session.move_pointer(x, y)
+        xtest.fake_input(session.display, X.ButtonPress, button)
+        xtest.fake_input(session.display, X.ButtonRelease, button)
+        session.display.sync()
+        time.sleep(0.3)
+
+    def keys(*names):
+        for name in names:
+            code = session.display.keysym_to_keycode(XK.string_to_keysym(name))
+            xtest.fake_input(session.display, X.KeyPress, code)
+            xtest.fake_input(session.display, X.KeyRelease, code)
+            session.display.sync()
+            time.sleep(0.3)
+
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+    # The menu of an idle timer: "1 Minute", then "5 Minutes"
+    press(3)
+    time.sleep(1)
+    keys("Down", "Down", "Return")
+    started = time.monotonic()
+    press(1)
+    time.sleep(7)
+    check(session, "a paused timer doesn't run out", lambda: "Notify" not in log() and time.monotonic() - started > 8,
+          details)
+    press(1)
+    check(session, "the resumed timer runs out", lambda: "Notify id=1 summary=Time is up" in log(), details)
+    check(session, "the notification says how long it ran", lambda: "5 minutes" in log(), details)
+    press(1)
+    check(session, "a click dismisses it", lambda: "Close id=1" in log(), details)
+    session.move_pointer(x, max(0, y - 300))
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1277,6 +1331,7 @@ SCENARIOS += [("volume docklet", volume_docklet, (), "xephyr")]
 SCENARIOS += [("drives docklet", drives_docklet, (), "xephyr")]
 SCENARIOS += [("keep awake docklet", keep_awake_docklet, (), "xephyr")]
 SCENARIOS += [("network docklet", network_docklet, (), "xephyr")]
+SCENARIOS += [("timer docklet", timer_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

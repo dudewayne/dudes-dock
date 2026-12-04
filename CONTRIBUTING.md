@@ -32,7 +32,7 @@ make -j"$(nproc)"
 | Command | Does |
 | --- | --- |
 | `tests/run-unit-tests.sh` | the unit tests |
-| `tests/display/run-tests.py` | runs the built dock in nested X servers and checks display changes, monitors, the start at login, window previews, themes, the preferences window and the docklets (with a fake media player, a fake session manager, fake network counters and a sound server of their own); `-k TEXT` runs only the matching scenarios |
+| `tests/display/run-tests.py` | runs the built dock in nested X servers and checks display changes, monitors, the start at login, window previews, themes, the preferences window and the docklets (with a fake media player, a fake session manager, a fake notification server, fake network counters and a sound server of their own); `-k TEXT` runs only the matching scenarios |
 
 The display tests need `xserver-xephyr`, `python3-xlib` and `python3-gi`; the
 monitor scenarios also need `xserver-xorg-video-dummy` and are skipped without
@@ -56,7 +56,7 @@ libtool --mode=execute gdb --args src/dudes-dock -d
 | --- | --- |
 | `lib/` | the dock itself (namespace `DudesDock`, library `libdudesdock`) |
 | `src/` | the `dudes-dock` program |
-| `docklets/` | Applications, Battery, Clippy, Clock, CPU Monitor, Desktop, Drives, Keep Awake, Media Player, Network, Trash, Volume |
+| `docklets/` | Applications, Battery, Clippy, Clock, CPU Monitor, Desktop, Drives, Keep Awake, Media Player, Network, Timer, Trash, Volume |
 | `data/` | settings schema, themes, icons, the preferences window |
 | `tests/` | unit tests and display tests |
 

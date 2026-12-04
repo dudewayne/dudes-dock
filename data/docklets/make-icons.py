@@ -9,8 +9,8 @@
 a gradient, a gloss and a rim, and a white symbol with a soft drop shadow.
 
 The tile-*.svg files have no symbol: Clock, CPU Monitor and Battery draw their
-changing part on top of them, and so do Volume, Keep Awake and Network
-Monitor. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
+changing part on top of them, and so do Volume, Keep Awake, Network Monitor
+and Timer. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
 """
 import os
 
@@ -30,6 +30,7 @@ COLORS = {
     "indigo":   ("#a9b1ff", "#4f5ad8", "#1b2078", "#e5e8ff", "#11144f"),
     "brown":    ("#e3b48a", "#a0612f", "#4c2410", "#f8e6d6", "#2f150a"),
     "cyan":     ("#8ee8ff", "#1aa6d6", "#064a66", "#dcf8ff", "#033044"),
+    "violet":   ("#e3a3ff", "#a43fd6", "#4a0d6e", "#f6e3ff", "#2e0645"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -169,6 +170,15 @@ NETWORK_GRAPH = '<path d="M22 96L%sL106 96z" stroke="none"/>' % graph_points(DOW
 NETWORK_DETAILS = ('<path d="M%s" fill="none" stroke="#ffcf7a" stroke-width="5" stroke-linejoin="round" '
                    'stroke-linecap="round"/>' % graph_points(UPLOAD))
 
+# A stopwatch with a quarter of the time gone; the running Timer draws the time
+# left as a ring instead
+STOPWATCH = ('<circle cx="64" cy="68" r="38" stroke="none"/>'
+             '<rect x="54" y="18" width="20" height="9" rx="3" stroke="none"/>'
+             '<rect x="60" y="25" width="8" height="8" stroke="none"/>')
+STOPWATCH_DETAILS = ('<path d="M64 68V40a28 28 0 0 1 28 28z" fill="#e3a3ff"/>'
+                     '<path d="M64 68V44" fill="none" stroke="#4a0d6e" stroke-width="5" stroke-linecap="round"/>'
+                     '<circle cx="64" cy="68" r="5" fill="#4a0d6e"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -186,7 +196,9 @@ ICONS = {
     "drives": ("indigo", symbol("indigo", USB_STICK) + accent(USB_DETAILS)),
     "keepawake": ("brown", symbol("brown", CUP + STEAM)),
     "network": ("cyan", symbol("cyan", NETWORK_GRAPH) + accent(NETWORK_DETAILS)),
+    "timer": ("violet", symbol("violet", STOPWATCH) + accent(STOPWATCH_DETAILS)),
     "tile-teal": ("teal", ""),
+    "tile-violet": ("violet", ""),
     "tile-cyan": ("cyan", ""),
     "tile-brown": ("brown", ""),
     "tile-green": ("green", ""),

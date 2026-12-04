@@ -15,6 +15,9 @@ docklets/MediaPlayer/MediaPlayerDockItem.c
 docklets/MediaPlayer/MediaPlayerDocklet.c
 docklets/Network/NetworkDockItem.c
 docklets/Network/NetworkDocklet.c
+docklets/Timer/TimerDockItem.c
+docklets/Timer/TimerDocklet.c
+docklets/Timer/TimerPreferences.c
 docklets/Trash/TrashDockItem.c
 docklets/Trash/TrashDocklet.c
 docklets/Volume/VolumeDockItem.c

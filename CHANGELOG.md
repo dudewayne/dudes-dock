@@ -31,6 +31,11 @@ called Dudes Plank.
   (amber) speed of your internet connection over the last 30 seconds. Hover it
   for the connection's name and the current speeds, click it for the network
   settings. Without a connection the icon is dimmed.
+- *Timer* docklet: a countdown with the time left as a ring and the minutes in
+  the middle of the icon. Click to start it, to pause it and to go on;
+  right-click to choose from 1 minute to 1 hour, add 5 minutes or stop it, and
+  scroll to add or take away a minute. When the time is up, the icon calls for
+  attention and a notification tells you. It remembers the last time you chose.
 
 ### Fixed
 

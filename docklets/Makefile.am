@@ -9,6 +9,7 @@ SUBDIRS = \
 	KeepAwake \
 	MediaPlayer \
 	Network \
+	Timer \
 	Trash \
 	Volume \
 	$(NULL)
