@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-04
+
 ### Added
 
 - Theme editor: *Preferences → Look → Edit Theme…* changes the colours, corner
@@ -46,6 +48,13 @@ called Dudes Plank.
   sensors (Intel and AMD), as a gauge from green to red with the degrees in the
   middle. Hover it for the temperature and, if the computer reports it, the fan
   speed. Without a sensor, e.g. in a virtual machine, the icon is dimmed.
+
+### Changed
+
+- Building Dudes Dock needs `libpulse-dev` (for the Volume docklet); the
+  `.deb` depends on `libpulse0` and `libpulse-mainloop-glib0`.
+- The texts of the theme editor and the new docklets are not translated yet
+  and show in English.
 
 ### Fixed
 
@@ -175,7 +184,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/dudewayne/dudes-dock/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/dudewayne/dudes-dock/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/dudewayne/dudes-dock/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/dudewayne/dudes-dock/compare/v1.3.0...v1.4.0
