@@ -641,6 +641,27 @@ def theme_zoom(session):
           lambda: "zoom %s" % (zoom(),))
 
 
+def preferences_window(session):
+    """The preferences window opens (its layout is only checked when it is built) and the dock keeps running."""
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    session.spawn([os.environ.get("DUDES_DOCK", TOP + "/src/dudes-dock"), "--preferences"], "preferences")
+
+    def window():
+        for child in session.root.query_tree().children:
+            try:
+                g = child.get_geometry()
+                if ("dudes-dock" in (child.get_wm_class() or ()) and g.width > 600 and g.height > 400
+                        and child.get_attributes().map_state == X.IsViewable):
+                    return g.width, g.height
+            except error.XError:
+                pass
+        return None
+
+    check(session, "preferences window is shown", lambda: window() is not None,
+          lambda: "no window\n" + session.log("dock", r"WARN|CRIT|rror"))
+
+
 # Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
 OLD_ITEMS = {
     "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
@@ -714,6 +735,7 @@ SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
 SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
 SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
+SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

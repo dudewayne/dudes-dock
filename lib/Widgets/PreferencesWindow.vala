@@ -20,6 +20,77 @@
 
 namespace DudesDock
 {
+	/**
+	 * A small picture of a dock in a theme, on a desktop backdrop, for picking themes.
+	 */
+	class ThemePreview : Gtk.DrawingArea
+	{
+		const int ICON_SIZE = 48;
+		const int ITEMS = 4;
+		const string[] ICON_COLORS = { "#2b7fe0", "#e5483b", "#17a897", "#f28b1d" };
+		
+		public string theme_name { get; construct; }
+		
+		DockTheme theme;
+		
+		public ThemePreview (string theme_name)
+		{
+			Object (theme_name: theme_name);
+		}
+		
+		construct
+		{
+			set_size_request (104, 54);
+			theme = new DockTheme (theme_name);
+			theme.load ("dock");
+		}
+		
+		public override bool draw (Cairo.Context cr)
+		{
+			var width = get_allocated_width ();
+			var height = get_allocated_height ();
+			
+			// the desktop
+			DockletIcon.rounded_rectangle (cr, 0, 0, width, height, 8);
+			DockletIcon.set_source_hex (cr, "#5d6d82");
+			cr.fill ();
+			
+			// the dock as it is laid out for four icons, see PositionManager.update_caches ()
+			var scaled_icon_size = ICON_SIZE / 10.0;
+			var horiz_padding = (int) (theme.HorizPadding * scaled_icon_size);
+			var item_padding = (int) (theme.ItemPadding * scaled_icon_size);
+			var top_offset = theme.get_top_offset () + (int) (theme.TopPadding * scaled_icon_size);
+			var bottom_offset = theme.get_bottom_offset () + (int) (theme.BottomPadding * scaled_icon_size);
+			var line_width = theme.LineWidth;
+			
+			var dock_width = ITEMS * (item_padding + ICON_SIZE) + 2 * horiz_padding + 4 * line_width;
+			var background_height = int.max (1, ICON_SIZE + top_offset + bottom_offset);
+			var dock_height = ICON_SIZE + top_offset + bottom_offset - int.min (0, top_offset);
+			
+			var scale = double.min ((width - 24.0) / dock_width, (height - 8.0) / dock_height);
+			cr.save ();
+			cr.translate ((width - dock_width * scale) / 2.0, height - dock_height * scale - 4);
+			cr.scale (scale, scale);
+			
+			var model = new Surface.with_cairo_surface (1, 1, cr.get_target ());
+			var background = theme.create_background (dock_width, background_height, Gtk.PositionType.BOTTOM, model);
+			cr.set_source_surface (background.Internal, 0, dock_height - background_height);
+			cr.paint ();
+			
+			var items_offset = 2 * line_width + int.max (0, horiz_padding);
+			var icon_top = int.max (0, top_offset);
+			for (var i = 0; i < ITEMS; i++) {
+				var x = items_offset + item_padding / 2.0 + i * (item_padding + ICON_SIZE);
+				DockletIcon.rounded_rectangle (cr, x + 2, icon_top + 2, ICON_SIZE - 4, ICON_SIZE - 4, 11);
+				DockletIcon.set_source_hex (cr, ICON_COLORS[i]);
+				cr.fill ();
+			}
+			cr.restore ();
+			
+			return Gdk.EVENT_STOP;
+		}
+	}
+	
 	[GtkTemplate (ui = "/io/github/dudewayne/dudesdock/ui/preferences.ui")]
 	public class PreferencesWindow : Gtk.Window
 	{
@@ -31,7 +102,25 @@ namespace DudesDock
 		DockPreferences prefs;
 		
 		[GtkChild]
-		unowned Gtk.ComboBoxText cb_theme;
+		unowned Gtk.FlowBox fb_theme;
+		[GtkChild]
+		unowned Gtk.ListBox lb_pages;
+		[GtkChild]
+		unowned Gtk.Stack dock_preferences;
+		[GtkChild]
+		unowned Gtk.Button btn_reset_look;
+		[GtkChild]
+		unowned Gtk.Button btn_reset_position;
+		[GtkChild]
+		unowned Gtk.Button btn_reset_hiding;
+		[GtkChild]
+		unowned Gtk.Button btn_reset_apps;
+		[GtkChild]
+		unowned Gtk.Label l_version;
+		[GtkChild]
+		unowned Gtk.LinkButton btn_website;
+		[GtkChild]
+		unowned Gtk.Button btn_about;
 		[GtkChild]
 		unowned Gtk.ComboBoxText cb_hidemode;
 		[GtkChild]
@@ -91,6 +180,33 @@ namespace DudesDock
 		[GtkChild]
 		unowned Gtk.IconView view_docklets;
 		
+		// The sidebar's list blends into the sidebar, with rounded rows
+		const string CSS = """
+			.dudes-dock-sidebar list {
+				background-color: transparent;
+			}
+			.dudes-dock-sidebar list row {
+				border-radius: 6px;
+				margin-bottom: 2px;
+			}
+			.dudes-dock-preferences flowboxchild {
+				border-radius: 8px;
+				padding: 4px;
+			}
+		""";
+		
+		static construct
+		{
+			var provider = new Gtk.CssProvider ();
+			try {
+				provider.load_from_data (CSS, -1);
+				Gtk.StyleContext.add_provider_for_screen (Gdk.Screen.get_default (), provider,
+					Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+			} catch (Error e) {
+				warning ("Unable to load the style of the preferences: %s", e.message);
+			}
+		}
+		
 		public PreferencesWindow (DockController controller)
 		{
 			Object (controller: controller);
@@ -102,8 +218,10 @@ namespace DudesDock
 			
 			prefs = controller.prefs;
 			
+			init_pages ();
 			init_dock_tab ();
 			init_docklets_tab ();
+			init_general_tab ();
 			connect_signals ();
 			
 			notify["controller"].connect (controller_changed);
@@ -177,7 +295,7 @@ namespace DudesDock
 				sw_pressure_reveal.set_active (prefs.PressureReveal);
 				break;
 			case "Theme":
-				cb_theme.active_id = prefs.Theme;
+				select_theme ();
 				break;
 			case "TooltipsEnabled":
 				sw_tooltips.set_active (prefs.TooltipsEnabled);
@@ -210,12 +328,73 @@ namespace DudesDock
 			
 		}
 		
-		void theme_changed (Gtk.ComboBox widget)
+		void theme_activated (Gtk.FlowBox box, Gtk.FlowBoxChild child)
 		{
-			// the id is the name of the theme's folder, the text its display name
-			unowned string? theme = widget.get_active_id ();
-			if (theme != null)
-				prefs.Theme = theme;
+			// the child's name is the name of the theme's folder
+			prefs.Theme = child.name;
+		}
+		
+		void select_theme ()
+		{
+			foreach (unowned Gtk.Widget widget in fb_theme.get_children ()) {
+				unowned Gtk.FlowBoxChild child = (Gtk.FlowBoxChild) widget;
+				if (child.name == prefs.Theme) {
+					fb_theme.select_child (child);
+					return;
+				}
+			}
+			fb_theme.unselect_all ();
+		}
+		
+		/**
+		 * Shows the page of the row picked in the sidebar.
+		 */
+		void page_selected (Gtk.ListBoxRow? row)
+		{
+			if (row != null)
+				dock_preferences.visible_child_name = row.name;
+		}
+		
+		void init_pages ()
+		{
+			lb_pages.row_selected.connect (page_selected);
+			lb_pages.select_row (lb_pages.get_row_at_index (0));
+			
+			btn_reset_look.clicked.connect (() => {
+				// the theme first: picking it sets the zoom, which is reset afterwards
+				reset_settings ({ "theme", "icon-size", "zoom-enabled", "zoom-percent",
+					"per-monitor-settings", "monitor-settings" });
+			});
+			btn_reset_position.clicked.connect (() => {
+				reset_settings ({ "position", "monitor", "alignment", "offset", "items-alignment" });
+			});
+			btn_reset_hiding.clicked.connect (() => {
+				reset_settings ({ "hide-mode", "hide-delay", "unhide-delay", "pressure-reveal" });
+			});
+			btn_reset_apps.clicked.connect (() => {
+				reset_settings ({ "pinned-only", "current-workspace-only", "auto-pinning", "lock-items",
+					"tooltips-enabled", "window-previews" });
+			});
+		}
+		
+		void reset_settings (string[] keys)
+		{
+			foreach (unowned string key in keys)
+				prefs.settings.reset (key);
+		}
+		
+		void init_general_tab ()
+		{
+			unowned AbstractMain? app = (Application.get_default () as AbstractMain);
+			l_version.label = (app != null ? app.build_version
+				: "%u.%u.%u".printf (get_major_version (), get_minor_version (), get_micro_version ()));
+			btn_website.uri = (app != null ? app.main_url : "https://github.com/dudewayne/dudes-dock");
+			btn_website.tooltip_text = btn_website.uri;
+			btn_about.clicked.connect (() => {
+				unowned GLib.Application? application = Application.get_default ();
+				if (application != null)
+					application.activate_action ("about", null);
+			});
 		}
 		
 		void hidemode_changed (Gtk.ComboBox widget)
@@ -375,7 +554,7 @@ namespace DudesDock
 		{
 			prefs.notify.connect (prefs_changed);
 			
-			cb_theme.changed.connect (theme_changed);
+			fb_theme.child_activated.connect (theme_activated);
 			cb_hidemode.changed.connect (hidemode_changed);
 			cb_position.changed.connect (position_changed);
 			adj_hide_delay.value_changed.connect (hide_delay_changed);
@@ -404,7 +583,7 @@ namespace DudesDock
 		{
 			prefs.notify.disconnect (prefs_changed);
 			
-			cb_theme.changed.disconnect (theme_changed);
+			fb_theme.child_activated.disconnect (theme_activated);
 			cb_hidemode.changed.disconnect (hidemode_changed);
 			cb_position.changed.disconnect (position_changed);
 			adj_hide_delay.value_changed.disconnect (hide_delay_changed);
@@ -431,10 +610,21 @@ namespace DudesDock
 		
 		void init_dock_tab ()
 		{
-			cb_theme.remove_all ();
-			foreach (unowned string theme in DudesDock.Theme.get_theme_list ())
-				cb_theme.append (theme, DudesDock.Theme.get_display_name (theme));
-			cb_theme.active_id = prefs.Theme;
+			foreach (unowned Gtk.Widget widget in fb_theme.get_children ())
+				widget.destroy ();
+			foreach (unowned string theme in DudesDock.Theme.get_theme_list ()) {
+				var preview = new Gtk.Box (Gtk.Orientation.VERTICAL, 6);
+				preview.margin = 2;
+				preview.add (new ThemePreview (theme));
+				preview.add (new Gtk.Label (DudesDock.Theme.get_display_name (theme)));
+				var child = new Gtk.FlowBoxChild ();
+				child.name = theme;
+				child.tooltip_text = DudesDock.Theme.get_display_name (theme);
+				child.add (preview);
+				child.show_all ();
+				fb_theme.add (child);
+			}
+			select_theme ();
 
 			cb_hidemode.active_id = ((int) prefs.HideMode).to_string ();
 			cb_hidemode.sensitive = (prefs.HideMode != HideType.NONE);

@@ -10,6 +10,10 @@ Unreleased
  * Themes can set the icon zoom (ZoomEnabled, ZoomPercent in dock.theme):
    picking a theme takes over its zoom, which can still be changed afterwards
  * Icon zoom is on by default, as in the Dudes Style theme
+ * New preferences window: a sidebar with the pages Look, Position, Hiding,
+   Apps and windows, Docklets and General; settings in grouped cards with a
+   short explanation each, clearer names, a theme picker with previews, a
+   reset button per page and the version and project page under General
 
 1.3.0 (2026-12-03)
 ===============================================================================
