@@ -355,10 +355,18 @@ namespace DudesDock
 				dock_preferences.visible_child_name = row.name;
 		}
 		
+		static string format_percent (Gtk.Scale scale, double value)
+		{
+			return "%i%%".printf ((int) Math.round (value));
+		}
+
 		void init_pages ()
 		{
 			lb_pages.row_selected.connect (page_selected);
 			lb_pages.select_row (lb_pages.get_row_at_index (0));
+
+			s_zoom_percent.format_value.connect (format_percent);
+			s_offset.format_value.connect (format_percent);
 			
 			btn_reset_look.clicked.connect (() => {
 				// the theme first: picking it sets the zoom, which is reset afterwards
