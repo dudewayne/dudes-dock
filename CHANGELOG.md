@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-04
+
 ### Added
 
 - *Preferences → General → Debug information*: *Copy* puts details for a bug
@@ -19,6 +21,9 @@ called Dudes Plank.
 
 - The log is written line by line, so `dudes-dock --debug | tee` keeps the last
   lines before a crash.
+- The descriptions in the README, the menu entry and the app info no longer
+  call the dock "simple". The new short description is not translated yet and
+  shows in English.
 
 ### Removed
 
@@ -203,7 +208,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/dudewayne/dudes-dock/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/dudewayne/dudes-dock/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/dudewayne/dudes-dock/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/dudewayne/dudes-dock/compare/v1.4.0...v1.5.0
