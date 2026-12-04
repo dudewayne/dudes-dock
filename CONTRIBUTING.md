@@ -56,7 +56,7 @@ libtool --mode=execute gdb --args src/dudes-dock -d
 | --- | --- |
 | `lib/` | the dock itself (namespace `DudesDock`, library `libdudesdock`) |
 | `src/` | the `dudes-dock` program |
-| `docklets/` | Applications, Battery, Clippy, Clock, CPU Monitor, Desktop, Media Player, Trash, Volume |
+| `docklets/` | Applications, Battery, Clippy, Clock, CPU Monitor, Desktop, Drives, Media Player, Trash, Volume |
 | `data/` | settings schema, themes, icons, the preferences window |
 | `tests/` | unit tests and display tests |
 

@@ -26,6 +26,7 @@ COLORS = {
     "teal":     ("#7ff0dc", "#17a897", "#054d45", "#dcfff8", "#033530"),
     "pink":     ("#ffa3d8", "#e0389a", "#7a0a4a", "#ffe0f1", "#4d0530"),
     "green":    ("#a6f59a", "#38b24e", "#0b5a1f", "#e2ffdc", "#063a12"),
+    "indigo":   ("#a9b1ff", "#4f5ad8", "#1b2078", "#e5e8ff", "#11144f"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -136,6 +137,14 @@ WAVES = "".join('<path d="M%.1f %.1fA%i %i 0 0 1 %.1f %.1f" fill="none" stroke-w
 VOLUME_BAR = ('<rect x="30" y="96" width="68" height="8" rx="4" fill="#fff" fill-opacity=".22"/>'
               '<rect x="30" y="96" width="48" height="8" rx="4" fill="#fff"/>')
 
+# A USB stick: the plug at the top with its two contacts, and a light on the body
+USB_STICK = ('<rect x="51" y="18" width="26" height="30" rx="3" stroke="none"/>'
+             '<rect x="40" y="44" width="48" height="62" rx="10" stroke="none"/>')
+USB_DETAILS = ('<rect x="56" y="25" width="6" height="6" rx="1" fill="#1b2078"/>'
+               '<rect x="66" y="25" width="6" height="6" rx="1" fill="#1b2078"/>'
+               '<rect x="40" y="44" width="48" height="8" fill="#4f5ad8" fill-opacity=".45"/>'
+               '<circle cx="64" cy="90" r="5" fill="#4f5ad8"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -150,6 +159,7 @@ ICONS = {
     "volume": ("green", symbol("green", SPEAKER + WAVES) + accent(VOLUME_BAR)),
     "tile-coral": ("coral", ""),
     "tile-charcoal": ("charcoal", ""),
+    "drives": ("indigo", symbol("indigo", USB_STICK) + accent(USB_DETAILS)),
     "tile-teal": ("teal", ""),
     "tile-green": ("green", ""),
 }

@@ -22,6 +22,7 @@ EXTRA_DIST = \
 	docklets/battery.svg \
 	docklets/mediaplayer.svg \
 	docklets/volume.svg \
+	docklets/drives.svg \
 	docklets/tile-coral.svg \
 	docklets/tile-charcoal.svg \
 	docklets/tile-teal.svg \

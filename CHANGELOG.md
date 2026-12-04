@@ -19,6 +19,10 @@ called Dudes Plank.
   over it to change the volume, click to mute, middle-click for the sound
   settings. Right-click to switch to another output. Works with PipeWire and
   PulseAudio.
+- *Removable Drives* docklet: shows USB sticks, memory cards, external disks
+  and discs, with their number when there are several. Click to open a drive
+  (it is mounted first if needed), or to choose one when there are several.
+  Right-click to eject them. Without a drive the icon is dimmed.
 
 ### Fixed
 

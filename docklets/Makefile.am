@@ -5,6 +5,7 @@ SUBDIRS = \
 	Clock \
 	CPUMonitor \
 	Desktop \
+	Drives \
 	MediaPlayer \
 	Trash \
 	Volume \

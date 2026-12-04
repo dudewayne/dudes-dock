@@ -845,6 +845,60 @@ def volume_docklet(session):
     session.move_pointer(x, max(0, y - 300))
 
 
+def drives_docklet(session):
+    """Without a removable drive the Drives docklet is dimmed, and a click shows its menu
+    instead of opening anything."""
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "drives.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://drives\n")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def colors():
+        window = session.dock_window()
+        if not window:
+            return []
+        try:
+            g = window.get_geometry()
+            data = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap,
+                                                                   0xffffffff).data
+        except error.XError:
+            return []
+        return [(data[i + 2], data[i + 1], data[i]) for i in range(0, len(data), 16)]
+
+    # The indigo tile is (79, 90, 216) in the middle, dimmed it stays below 130 blue
+    bright = lambda: any(b > 170 and r < 140 and b > r + 60 for r, g, b in colors())
+    dimmed = lambda: any(b > r + 30 and b < 130 for r, g, b in colors())
+    check(session, "is dimmed without drives", lambda: dimmed() and not bright(),
+          lambda: "colours %s" % sorted(set(colors()), key=lambda c: c[2])[-8:])
+
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+    session.move_pointer(x, y)
+    xtest.fake_input(session.display, X.ButtonPress, 1)
+    xtest.fake_input(session.display, X.ButtonRelease, 1)
+    session.display.sync()
+    def menu_shown():
+        kind = session.display.intern_atom("_NET_WM_WINDOW_TYPE_POPUP_MENU")
+        for child in session.root.query_tree().children:
+            try:
+                if (kind in (session.prop(child, "_NET_WM_WINDOW_TYPE") or [])
+                        and child.get_attributes().map_state == X.IsViewable):
+                    return True
+            except error.XError:
+                pass
+        return False
+
+    check(session, "a click shows the menu", menu_shown, lambda: session.log("dock", r"WARN|CRIT|Drives"))
+    xtest.fake_input(session.display, X.KeyPress, session.display.keysym_to_keycode(XK.XK_Escape))
+    xtest.fake_input(session.display, X.KeyRelease, session.display.keysym_to_keycode(XK.XK_Escape))
+    session.display.sync()
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1044,6 +1098,7 @@ SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
 SCENARIOS += [("theme editor", theme_editor, (), "xephyr")]
 SCENARIOS += [("media player docklet", media_player, (), "xephyr")]
 SCENARIOS += [("volume docklet", volume_docklet, (), "xephyr")]
+SCENARIOS += [("drives docklet", drives_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

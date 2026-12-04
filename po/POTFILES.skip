@@ -7,6 +7,8 @@ docklets/CPUMonitor/CPUMonitorDockItem.c
 docklets/CPUMonitor/CPUMonitorDocklet.c
 docklets/Desktop/DesktopDockItem.c
 docklets/Desktop/DesktopDocklet.c
+docklets/Drives/DrivesDockItem.c
+docklets/Drives/DrivesDocklet.c
 docklets/MediaPlayer/MediaPlayerDockItem.c
 docklets/MediaPlayer/MediaPlayerDocklet.c
 docklets/Trash/TrashDockItem.c
