@@ -612,6 +612,15 @@ def old_theme_name(session):
           lambda: "theme is %s" % session.get("theme"))
 
 
+def gtk_theme_dropped(session):
+    """The "Gtk+" theme was dropped in 1.5, the setting moves to "Default"."""
+    session.set("theme", "'Gtk+'")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    check(session, "theme setting moves to Default", lambda: session.get("theme") == "'Default'",
+          lambda: "theme is %s" % session.get("theme"))
+
+
 def theme_zoom(session):
     """Picking a theme takes over its zoom; starting the dock keeps the dock's own zoom."""
     themes = os.path.join(session.home, ".local/share/dudes-dock/themes")
@@ -734,6 +743,7 @@ SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "
 SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
 SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
 SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
+SCENARIOS += [("Gtk+ theme dropped", gtk_theme_dropped, (), "xephyr")]
 SCENARIOS += [("theme sets the zoom", theme_zoom, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]

@@ -447,7 +447,6 @@ namespace DudesDockTests
 		
 		themes = Theme.get_theme_list ();
 		theme_folder = Theme.get_theme_folder (Theme.DEFAULT_NAME);
-		theme_folder = Theme.get_theme_folder (Theme.GTK_THEME_NAME);
 		theme_folder = Theme.get_theme_folder ("Test");
 	}
 	

@@ -73,8 +73,6 @@ namespace DudesDock
 		bool is_first_frame = true;
 		bool zoom_changed = false;
 		
-		ulong gtk_theme_name_changed_handler_id = 0UL;
-		
 		double dynamic_animation_offset = 0.0;
 		
 		Gee.ArrayList<unowned DockItem> current_items;
@@ -193,13 +191,6 @@ namespace DudesDock
 				theme.notify.disconnect (theme_changed);
 			
 			unowned string name = controller.prefs.Theme;
-			if (name == Theme.GTK_THEME_NAME) {
-				if (gtk_theme_name_changed_handler_id == 0UL)
-					gtk_theme_name_changed_handler_id = Gtk.Settings.get_default ().notify["gtk-theme-name"].connect (load_theme);
-			} else if (gtk_theme_name_changed_handler_id > 0UL) {
-				SignalHandler.disconnect (Gtk.Settings.get_default (), gtk_theme_name_changed_handler_id);
-				gtk_theme_name_changed_handler_id = 0UL;
-			}
 			
 			theme = new DockTheme (name);
 			theme.load ("dock");

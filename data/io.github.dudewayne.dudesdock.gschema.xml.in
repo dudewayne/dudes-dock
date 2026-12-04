@@ -124,7 +124,7 @@
 		<key name="theme" type="s">
 			<default>'Dudes_Style'</default>
 			<summary>The name of the dock theme to use</summary>
-			<description>The name of the theme's folder; an underscore is shown as a space. Built-in values include "Dudes_Style", "Default", "Matte", "Transparent", and "Gtk+".</description>
+			<description>The name of the theme's folder; an underscore is shown as a space. Built-in values include "Dudes_Style", "Default", "Matte", and "Transparent".</description>
 		</key>
 		<key name="tooltips-enabled" type="b">
 			<default>true</default>
