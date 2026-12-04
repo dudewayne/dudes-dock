@@ -308,6 +308,14 @@ namespace DudesDock
 			assert (exec_name != null);
 			assert (app_dbus != null);
 			
+			// The dock places itself, reserves space and watches windows with X11, which
+			// Wayland compositors don't offer to clients; there it runs through XWayland
+			if (environment_has_wayland_compositor ()) {
+				Gdk.set_allowed_backends ("x11");
+				if (Environment.get_variable ("DISPLAY") == null)
+					critical ("This Wayland session has no XWayland, which Dudes Dock needs to run.");
+			}
+			
 			base.startup ();
 			// GTK binds its texts to the desktop's language while it starts
 			Languages.bind_toolkit ();
@@ -339,12 +347,14 @@ namespace DudesDock
 			internal_quarks_initialize ();
 			environment_initialize ();
 			
-			// Make sure we are not doing silly things like trying to run in a wayland-session!
-			if (!environment_is_session_type (XdgSessionType.X11)) {
-				critical ("Only X11 environments are supported.");
+			if (!(Gdk.Display.get_default () is Gdk.X11.Display)) {
+				critical ("Only X11 displays are supported.");
 				quit ();
 				return;
 			}
+			
+			if (environment_has_wayland_compositor ())
+				message ("+ Running through XWayland, only X11 windows are visible");
 			
 			Migration.take_over_dudes_plank (exec_name, program_name, app_icon);
 			Paths.initialize (exec_name, build_pkg_data_dir);
@@ -392,7 +402,11 @@ namespace DudesDock
 		static bool start_bamf ()
 		{
 			try {
-				Bus.get_sync (BusType.SESSION).call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus",
+				var bus = Bus.get_sync (BusType.SESSION);
+				if (environment_has_wayland_compositor ())
+					start_x11_bamf (bus);
+				
+				bus.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus",
 					"org.freedesktop.DBus", "StartServiceByName", new Variant ("(su)", "org.ayatana.bamf", 0U),
 					null, DBusCallFlags.NONE, -1);
 			} catch (DBusError.SERVICE_UNKNOWN e) {
@@ -403,6 +417,48 @@ namespace DudesDock
 			}
 			
 			return true;
+		}
+		
+		static bool x11_bamf_started = false;
+		
+		/**
+		 * Starts bamfdaemon as an X11 client, unless one runs already.
+		 *
+		 * When D-Bus starts it in a Wayland session it picks the Wayland backend,
+		 * where libwnck finds no windows and bamfdaemon crashes.
+		 */
+		static void start_x11_bamf (DBusConnection bus) throws Error
+		{
+			if (x11_bamf_started || bamf_running (bus))
+				return;
+			
+			string? daemon = null;
+			foreach (unowned string path in new string[] {
+				"/usr/lib/%s-linux-gnu/bamf/bamfdaemon".printf (Posix.utsname ().machine),
+				"/usr/libexec/bamf/bamfdaemon", "/usr/lib/bamf/bamfdaemon" })
+				if (FileUtils.test (path, FileTest.IS_EXECUTABLE)) {
+					daemon = path;
+					break;
+				}
+			if (daemon == null)
+				return;
+			
+			x11_bamf_started = true;
+			Process.spawn_async (null, { daemon }, Environ.set_variable (Environ.get (), "GDK_BACKEND", "x11"),
+				SpawnFlags.STDOUT_TO_DEV_NULL, null, null);
+			message ("Started %s for XWayland", daemon);
+			
+			// Give it a moment to take its name, so D-Bus doesn't start another one
+			for (var i = 0; i < 30 && !bamf_running (bus); i++)
+				Thread.usleep (100000);
+		}
+		
+		static bool bamf_running (DBusConnection bus) throws Error
+		{
+			var reply = bus.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+				"NameHasOwner", new Variant ("(s)", "org.ayatana.bamf"), new VariantType ("(b)"),
+				DBusCallFlags.NONE, -1);
+			return reply.get_child_value (0).get_boolean ();
 		}
 		
 		/**

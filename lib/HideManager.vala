@@ -607,8 +607,12 @@ namespace DudesDock
 			int error_base, first_event_return;
 			
 			gdk_window_remove_filter (null, (Gdk.FilterFunc)xevent_filter);
-			
-			if (!display.query_extension ("XInputExtension", out opcode, out first_event_return, out error_base)) {
+
+			// XWayland only sees the pointer above X11 windows, so a barrier at the edge wouldn't be hit
+			if (environment_has_wayland_compositor ()) {
+				debug ("Barriers disabled (XWayland)");
+				barriers_supported = false;
+			} else if (!display.query_extension ("XInputExtension", out opcode, out first_event_return, out error_base)) {
 				debug ("Barriers disabled (XInput needed)");
 				barriers_supported = false;
 			} else {

@@ -14,6 +14,10 @@ called Dudes Plank.
   language and opens the preferences again. Applications started from the dock
   keep the desktop's language. Languages that are only partly translated show
   how much, e.g. "Français (40% translated)".
+- The dock runs on Wayland sessions through XWayland, e.g. *Cinnamon on
+  Wayland*, instead of refusing to start. It only sees X11 applications there;
+  see the README. It starts bamfdaemon as an X11 client itself, which crashes
+  when D-Bus starts it in a Wayland session.
 
 ### Changed
 

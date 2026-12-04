@@ -55,7 +55,14 @@ to stay easy to use.
 ## Install
 
 Dudes Dock is made and tested on Linux Mint 22 (Cinnamon) and should work on
-Ubuntu 24.04 and other X11 desktops based on it. Wayland is not supported.
+Ubuntu 24.04 and other X11 desktops based on it.
+
+On a Wayland session (e.g. *Cinnamon on Wayland*) the dock runs through
+XWayland. It is placed and reserves its space as on X11, but it only sees X11
+applications: apps that run natively on Wayland, which are most apps there, get
+no running indicator, window list or previews, and don't make the dock hide.
+Launchers work for all apps. The pressure to reveal a hidden dock is off there;
+pointing at the screen edge still reveals it.
 
 Download the `.deb` from the
 [latest release](https://github.com/dudewayne/dudes-dock/releases/latest) and

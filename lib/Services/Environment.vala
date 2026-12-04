@@ -161,6 +161,21 @@ namespace DudesDock
 	{
 		return (type == session_type);
 	}
+
+	/**
+	 * Whether a Wayland compositor runs the session.
+	 *
+	 * The dock is an X11 client; there it runs through XWayland and only sees X11 windows.
+	 * This works before GTK opens a display.
+	 */
+	public static bool environment_has_wayland_compositor ()
+	{
+		if (Environment.get_variable ("WAYLAND_DISPLAY") != null)
+			return true;
+
+		unowned string? type = Environment.get_variable ("XDG_SESSION_TYPE");
+		return (type != null && XdgSessionType.from_string (type) == XdgSessionType.WAYLAND);
+	}
 	
 	static XdgSessionClass get_xdg_session_class ()
 	{
