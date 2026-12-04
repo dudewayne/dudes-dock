@@ -603,6 +603,15 @@ def popup_style(session):
           lambda: "brightness %i, popups %s" % (brightness(), session.popups()))
 
 
+def old_theme_name(session):
+    """The default theme's folder was "DudesStyle" up to 1.3, the setting moves to "Dudes_Style"."""
+    session.set("theme", "'DudesStyle'")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    check(session, "theme setting moves to the new name", lambda: session.get("theme") == "'Dudes_Style'",
+          lambda: "theme is %s" % session.get("theme"))
+
+
 # Item files and a theme as Dudes Dock 1.2 wrote them, with the group names of the Plank and Docky namespaces
 OLD_ITEMS = {
     "applications.dockitem": "[PlankDockItemPreferences]\nLauncher=docklet://applications\n",
@@ -674,6 +683,7 @@ def upgrade(session):
 SCENARIOS = [("bamf " + b, running_app, (b,), "xephyr") for b in ("available", "late", "missing")]
 SCENARIOS += [("upgrade from 1.2", upgrade, (), "xephyr")]
 SCENARIOS += [("popup style follows the theme", popup_style, (), "xephyr")]
+SCENARIOS += [("theme name of 1.3", old_theme_name, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]

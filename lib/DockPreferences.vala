@@ -153,7 +153,8 @@ namespace DudesDock
 				break;
 			
 			case "Theme":
-				if (Theme == "")
+				// "DudesStyle" was the folder of the default theme up to Dudes Dock 1.3
+				if (Theme == "" || Theme == "DudesStyle")
 					Theme = DudesDock.Theme.PREFERRED_NAME;
 				else if (Theme.contains ("/"))
 					Theme = Theme.replace ("/", "");

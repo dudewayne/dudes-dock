@@ -177,12 +177,7 @@ namespace DudesDock
 				sw_pressure_reveal.set_active (prefs.PressureReveal);
 				break;
 			case "Theme":
-				var pos = 0;
-				foreach (unowned string theme in DudesDock.Theme.get_theme_list ()) {
-					if (theme == prefs.Theme)
-						cb_theme.set_active (pos);
-					pos++;
-				}
+				cb_theme.active_id = prefs.Theme;
 				break;
 			case "TooltipsEnabled":
 				sw_tooltips.set_active (prefs.TooltipsEnabled);
@@ -217,7 +212,10 @@ namespace DudesDock
 		
 		void theme_changed (Gtk.ComboBox widget)
 		{
-			prefs.Theme = ((Gtk.ComboBoxText) widget).get_active_text ();
+			// the id is the name of the theme's folder, the text its display name
+			unowned string? theme = widget.get_active_id ();
+			if (theme != null)
+				prefs.Theme = theme;
 		}
 		
 		void hidemode_changed (Gtk.ComboBox widget)
@@ -433,14 +431,10 @@ namespace DudesDock
 		
 		void init_dock_tab ()
 		{
-			var pos = 0;
 			cb_theme.remove_all ();
-			foreach (unowned string theme in DudesDock.Theme.get_theme_list ()) {
-				cb_theme.append ("%i".printf (pos), theme);
-				if (theme == prefs.Theme)
-					cb_theme.set_active (pos);
-				pos++;
-			}
+			foreach (unowned string theme in DudesDock.Theme.get_theme_list ())
+				cb_theme.append (theme, DudesDock.Theme.get_display_name (theme));
+			cb_theme.active_id = prefs.Theme;
 
 			cb_hidemode.active_id = ((int) prefs.HideMode).to_string ();
 			cb_hidemode.sensitive = (prefs.HideMode != HideType.NONE);
@@ -448,7 +442,7 @@ namespace DudesDock
 			adj_hide_delay.value = prefs.HideDelay;
 			adj_unhide_delay.value = prefs.UnhideDelay;
 
-			pos = 0;
+			var pos = 0;
 			cb_display_plug.remove_all ();
 			foreach (unowned string plug_name in DudesDock.PositionManager.get_monitor_plug_names (get_screen ())) {
 				cb_display_plug.append ("%i".printf (pos), plug_name);

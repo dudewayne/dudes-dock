@@ -5,6 +5,8 @@ Unreleased
  * The name tooltips and window previews have a semi-transparent background
    with rounded corners: dark with a dark theme, light with a light one, and
    they follow when you switch between light and dark mode
+ * The default theme is called "Dudes Style"; theme names show underscores in
+   their folder name as spaces, e.g. a folder "My_Theme" as "My Theme"
 
 1.3.0 (2026-12-03)
 ===============================================================================

@@ -15,7 +15,7 @@ dist_transparenttheme_DATA = \
 	Transparent/dock.theme \
 	$(NULL)
 
-dudesstylethemedir = $(pkgdatadir)/themes/DudesStyle
+dudesstylethemedir = $(pkgdatadir)/themes/Dudes_Style
 dist_dudesstyletheme_DATA = \
-	DudesStyle/dock.theme \
+	Dudes_Style/dock.theme \
 	$(NULL)

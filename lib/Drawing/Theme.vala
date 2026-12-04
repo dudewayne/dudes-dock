@@ -30,7 +30,19 @@ namespace DudesDock
 		/**
 		 * The theme Dudes Dock uses unless the user picks another one.
 		 */
-		public const string PREFERRED_NAME = "DudesStyle";
+		public const string PREFERRED_NAME = "Dudes_Style";
+		
+		/**
+		 * The name of the theme as shown to the user: the name of its folder,
+		 * with underscores shown as spaces, e.g. "Dudes Style" for "Dudes_Style".
+		 *
+		 * @param name the name of the theme's folder
+		 * @return the name to show
+		 */
+		public static string get_display_name (string name)
+		{
+			return name.replace ("_", " ");
+		}
 		
 		public static Gtk.StyleContext create_style_context (GLib.Type widget_type, Gtk.StyleContext? parent_style,
 			Gtk.CssProvider provider, string? object_name, string first_class, ...)
