@@ -367,6 +367,7 @@ docklets/KeepAwake/Makefile
 docklets/MediaPlayer/Makefile
 docklets/Network/Makefile
 docklets/Power/Makefile
+docklets/Temperature/Makefile
 docklets/Timer/Makefile
 docklets/Trash/Makefile
 docklets/Volume/Makefile

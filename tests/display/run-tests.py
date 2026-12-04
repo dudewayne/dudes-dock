@@ -1237,6 +1237,55 @@ def power_docklet(session):
     session.move_pointer(x, max(0, y - 300))
 
 
+def temperature_docklet(session):
+    """The CPU Temperature docklet shows the processor's package temperature as a gauge
+    from green to red and dims without a sensor. It reads the test's own sensor folder:
+    a battery charger without temperatures, coretemp and a fan."""
+    hwmon = os.path.join(session.home, "hwmon")
+    sensors = {"hwmon0": {"name": "AC"},
+               "hwmon1": {"name": "coretemp", "temp1_label": "Package id 0", "temp1_input": "45000",
+                          "temp1_crit": "100000", "temp2_label": "Core 0", "temp2_input": "70000"},
+               "hwmon2": {"name": "thinkpad", "fan1_input": "2400"}}
+    for folder, files in sensors.items():
+        os.makedirs(os.path.join(hwmon, folder))
+        for name, value in files.items():
+            with open(os.path.join(hwmon, folder, name), "w") as f:
+                f.write(value + "\n")
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "temperature.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://temperature\n")
+    session.env["DUDES_DOCK_TEST_HWMON"] = hwmon
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def colors():
+        window = session.dock_window()
+        if not window:
+            return []
+        try:
+            g = window.get_geometry()
+            data = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap,
+                                                                   0xffffffff).data
+        except error.XError:
+            return []
+        return [(data[i + 2], data[i + 1], data[i]) for i in range(0, len(data), 8)]
+
+    count = lambda test: sum(1 for c in colors() if test(*c))
+    green = lambda r, g, b: g > r + 30 and g > b + 60
+    red = lambda r, g, b: r > g + 90 and r > b + 90
+    details = lambda: "green %i red %i\n%s" % (count(green), count(red), session.log("dock", r"WARN|CRIT|Temperature"))
+
+    # 45 degrees of the package, not the 70 of the core, which would be orange
+    check(session, "a cool processor shows a green gauge", lambda: count(green) > 15 and count(red) == 0, details)
+    with open(os.path.join(hwmon, "hwmon1", "temp1_input"), "w") as f:
+        f.write("93000\n")
+    check(session, "a hot one a red gauge", lambda: count(red) > 15 and count(green) == 0, details)
+    shutil.rmtree(os.path.join(hwmon, "hwmon1"))
+    check(session, "without a sensor it is dimmed", lambda: count(red) == 0 and count(green) == 0
+          and session.drawn_width() > 0, details)
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1442,6 +1491,7 @@ SCENARIOS += [("network docklet", network_docklet, (), "xephyr")]
 SCENARIOS += [("timer docklet", timer_docklet, (), "xephyr")]
 SCENARIOS += [("workspaces docklet", workspaces_docklet, (), "xephyr")]
 SCENARIOS += [("power docklet", power_docklet, (), "xephyr")]
+SCENARIOS += [("temperature docklet", temperature_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

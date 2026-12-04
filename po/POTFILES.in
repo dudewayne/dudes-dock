@@ -25,6 +25,8 @@ docklets/Network/NetworkDockItem.vala
 docklets/Network/NetworkDocklet.vala
 docklets/Power/PowerDockItem.vala
 docklets/Power/PowerDocklet.vala
+docklets/Temperature/TemperatureDockItem.vala
+docklets/Temperature/TemperatureDocklet.vala
 docklets/Timer/TimerDockItem.vala
 docklets/Timer/TimerDocklet.vala
 docklets/Timer/TimerPreferences.vala

@@ -10,6 +10,7 @@ SUBDIRS = \
 	MediaPlayer \
 	Network \
 	Power \
+	Temperature \
 	Timer \
 	Trash \
 	Volume \

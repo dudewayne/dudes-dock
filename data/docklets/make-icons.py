@@ -191,6 +191,13 @@ WORKSPACE_OTHERS = ('<rect x="66" y="26" width="38" height="32" rx="6" fill="#ff
 POWER = ('<path d="M47 37a30 30 0 1 0 34 0" fill="none" stroke-width="10" stroke-linecap="round"/>'
          '<path d="M64 24v34" fill="none" stroke-width="10" stroke-linecap="round"/>')
 
+# A thermometer with a warm reading; CPU Temperature draws a gauge instead
+THERMOMETER = ('<path d="M52 28a12 12 0 0 1 24 0v42a20 20 0 1 1-24 0z" stroke="none"/>')
+THERMOMETER_DETAILS = ('<rect x="59" y="38" width="10" height="40" rx="5" fill="#ff8a5c"/>'
+                       '<circle cx="64" cy="86" r="12" fill="#ff8a5c"/>'
+                       '<path d="M82 36h10M82 50h10M82 64h10" fill="none" stroke="#fff" stroke-width="5" '
+                       'stroke-linecap="round"/>')
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -211,6 +218,7 @@ ICONS = {
     "timer": ("violet", symbol("violet", STOPWATCH) + accent(STOPWATCH_DETAILS)),
     "workspaces": ("gold", symbol("gold", WORKSPACE_CURRENT) + accent(WORKSPACE_OTHERS)),
     "power": ("crimson", symbol("crimson", POWER)),
+    "temperature": ("charcoal", symbol("charcoal", THERMOMETER) + accent(THERMOMETER_DETAILS)),
     "tile-teal": ("teal", ""),
     "tile-gold": ("gold", ""),
     "tile-violet": ("violet", ""),

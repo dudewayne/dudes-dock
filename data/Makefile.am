@@ -32,6 +32,7 @@ EXTRA_DIST = \
 	docklets/workspaces.svg \
 	docklets/tile-gold.svg \
 	docklets/power.svg \
+	docklets/temperature.svg \
 	docklets/tile-coral.svg \
 	docklets/tile-charcoal.svg \
 	docklets/tile-teal.svg \

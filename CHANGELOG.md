@@ -42,6 +42,10 @@ called Dudes Plank.
 - *Power* docklet: a click opens a menu to lock the screen, log out, suspend,
   restart or shut down. It asks your desktop, so its own confirmation dialogs
   show up; *Suspend* is only offered when the computer can suspend.
+- *CPU Temperature* docklet: the processor's temperature from the kernel's
+  sensors (Intel and AMD), as a gauge from green to red with the degrees in the
+  middle. Hover it for the temperature and, if the computer reports it, the fan
+  speed. Without a sensor, e.g. in a virtual machine, the icon is dimmed.
 
 ### Fixed
 
