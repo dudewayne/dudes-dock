@@ -363,6 +363,7 @@ docklets/Clock/Makefile
 docklets/CPUMonitor/Makefile
 docklets/Desktop/Makefile
 docklets/Drives/Makefile
+docklets/KeepAwake/Makefile
 docklets/MediaPlayer/Makefile
 docklets/Trash/Makefile
 docklets/Volume/Makefile

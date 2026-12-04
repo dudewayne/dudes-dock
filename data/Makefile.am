@@ -23,6 +23,8 @@ EXTRA_DIST = \
 	docklets/mediaplayer.svg \
 	docklets/volume.svg \
 	docklets/drives.svg \
+	docklets/keepawake.svg \
+	docklets/tile-brown.svg \
 	docklets/tile-coral.svg \
 	docklets/tile-charcoal.svg \
 	docklets/tile-teal.svg \

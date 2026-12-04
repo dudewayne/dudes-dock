@@ -23,6 +23,10 @@ called Dudes Plank.
   and discs, with their number when there are several. Click to open a drive
   (it is mounted first if needed), or to choose one when there are several.
   Right-click to eject them. Without a drive the icon is dimmed.
+- *Keep Awake* docklet: click it and the screen doesn't dim, lock or blank and
+  the computer doesn't go to sleep on its own, until you click again. The cup
+  on the icon steams while it is on. Right-click to keep the computer awake for
+  30 minutes, 1 hour or 2 hours.
 
 ### Fixed
 

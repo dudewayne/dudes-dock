@@ -6,6 +6,7 @@ SUBDIRS = \
 	CPUMonitor \
 	Desktop \
 	Drives \
+	KeepAwake \
 	MediaPlayer \
 	Trash \
 	Volume \

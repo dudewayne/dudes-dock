@@ -899,6 +899,82 @@ def drives_docklet(session):
     session.display.sync()
 
 
+def keep_awake_docklet(session):
+    """The Keep Awake docklet asks the session manager to keep the computer awake on a
+    click and lets go on the next one; the menu turns it on for a while."""
+    manager = session.spawn([sys.executable, HERE + "/session_manager.py"], "manager")
+    if not wait_for(lambda: "ready" in session.log("manager")):
+        raise RuntimeError("the test session manager did not start:\n" + session.log("manager"))
+    launchers = os.path.join(session.home, ".config/dudes-dock/dock1/launchers")
+    os.makedirs(launchers)
+    with open(os.path.join(launchers, "keepawake.dockitem"), "w") as f:
+        f.write("[DudesDockDockItemPreferences]\nLauncher=docklet://keepawake\n")
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+
+    def colors():
+        window = session.dock_window()
+        if not window:
+            return []
+        try:
+            g = window.get_geometry()
+            data = window.composite_name_window_pixmap().get_image(0, 0, g.width, g.height, X.ZPixmap,
+                                                                   0xffffffff).data
+        except error.XError:
+            return []
+        return [(data[i + 2], data[i + 1], data[i]) for i in range(0, len(data), 16)]
+
+    # The brown tile is (160, 97, 47) in the middle, dimmed it stays below 120 red
+    bright = lambda: any(r > 140 and r > b + 70 and g < r - 30 for r, g, b in colors())
+    dimmed = lambda: any(60 < r < 120 and r > b + 25 for r, g, b in colors())
+    details = lambda: "colours %s\n%s%s" % (sorted(set(colors()), key=lambda c: c[0])[-6:], session.log("manager"),
+                                            session.log("dock", r"WARN|CRIT|Keep"))
+    calls = lambda word: session.log("manager").count(word)
+
+    check(session, "is dimmed while off", lambda: dimmed() and not bright(), details)
+    columns, rows = session.drawn_columns()
+    dx, dy, _, _ = session.dock_geometry()
+    x, y = dx + (columns[0] + columns[-1]) // 2, dy + (rows[0] + rows[-1]) // 2
+
+    def press(button):
+        session.move_pointer(x, y)
+        xtest.fake_input(session.display, X.ButtonPress, button)
+        xtest.fake_input(session.display, X.ButtonRelease, button)
+        session.display.sync()
+
+    def keys(*names):
+        for name in names:
+            code = session.display.keysym_to_keycode(XK.string_to_keysym(name))
+            xtest.fake_input(session.display, X.KeyPress, code)
+            xtest.fake_input(session.display, X.KeyRelease, code)
+            session.display.sync()
+            time.sleep(0.3)
+
+    session.move_pointer(x, y)
+    time.sleep(0.5)
+    press(1)
+    # IDLE (8) and SUSPEND (4)
+    check(session, "a click keeps the computer awake", lambda: "Inhibit flags=12 cookie=1" in session.log("manager"),
+          details)
+    check(session, "is bright while on", bright, details)
+    press(1)
+    check(session, "another click lets it sleep again", lambda: "Uninhibit cookie=1" in session.log("manager"),
+          details)
+    check(session, "is dimmed again", lambda: dimmed() and not bright(), details)
+
+    # The menu: the check item, a separator, then "For 30 minutes"
+    press(3)
+    time.sleep(1)
+    keys("Down", "Down", "Return")
+    check(session, "the menu keeps it awake for a while", lambda: "cookie=2" in session.log("manager"), details)
+    press(3)
+    time.sleep(1)
+    keys("Down", "Return")
+    check(session, "the menu turns it off", lambda: "Uninhibit cookie=2" in session.log("manager")
+          and calls("Inhibit flags") == 2, details)
+    session.move_pointer(x, max(0, y - 300))
+
+
 def theme_editor(session):
     """Editing a shipped theme makes a copy, the dock shows the changes while editing,
     undoing them goes back, and the shipped theme stays as it is."""
@@ -1099,6 +1175,7 @@ SCENARIOS += [("theme editor", theme_editor, (), "xephyr")]
 SCENARIOS += [("media player docklet", media_player, (), "xephyr")]
 SCENARIOS += [("volume docklet", volume_docklet, (), "xephyr")]
 SCENARIOS += [("drives docklet", drives_docklet, (), "xephyr")]
+SCENARIOS += [("keep awake docklet", keep_awake_docklet, (), "xephyr")]
 SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")

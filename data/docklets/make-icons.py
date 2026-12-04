@@ -9,7 +9,7 @@
 a gradient, a gloss and a rim, and a white symbol with a soft drop shadow.
 
 The tile-*.svg files have no symbol: Clock, CPU Monitor and Battery draw their
-changing part on top of them, and so does Volume. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
+changing part on top of them, and so do Volume and Keep Awake. Media Player draws the album art in the tile's shape. Run this after changing a colour or a symbol.
 """
 import os
 
@@ -27,6 +27,7 @@ COLORS = {
     "pink":     ("#ffa3d8", "#e0389a", "#7a0a4a", "#ffe0f1", "#4d0530"),
     "green":    ("#a6f59a", "#38b24e", "#0b5a1f", "#e2ffdc", "#063a12"),
     "indigo":   ("#a9b1ff", "#4f5ad8", "#1b2078", "#e5e8ff", "#11144f"),
+    "brown":    ("#e3b48a", "#a0612f", "#4c2410", "#f8e6d6", "#2f150a"),
 }
 
 HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -145,6 +146,13 @@ USB_DETAILS = ('<rect x="56" y="25" width="6" height="6" rx="1" fill="#1b2078"/>
                '<rect x="40" y="44" width="48" height="8" fill="#4f5ad8" fill-opacity=".45"/>'
                '<circle cx="64" cy="90" r="5" fill="#4f5ad8"/>')
 
+# A cup of coffee on its saucer; Keep Awake adds the steam while it is on
+CUP = ('<path d="M34 54h52v22a24 24 0 0 1-24 24h-4a24 24 0 0 1-24-24z" stroke="none"/>'
+       '<path d="M86 60a11 11 0 0 1 0 22" fill="none" stroke-width="7"/>'
+       '<rect x="26" y="100" width="76" height="7" rx="3.5" stroke="none"/>')
+STEAM = "".join('<path d="M%i 44c-9-7 9-15 0-26" fill="none" stroke-width="6" stroke-linecap="round"/>' % x
+                for x in (48, 60, 72))
+
 ICONS = {
     "applications": ("blue", symbol("blue", APPLICATIONS)),
     "desktop": ("purple", symbol("purple", DESKTOP) + accent(DESKTOP_SCREEN)),
@@ -160,7 +168,9 @@ ICONS = {
     "tile-coral": ("coral", ""),
     "tile-charcoal": ("charcoal", ""),
     "drives": ("indigo", symbol("indigo", USB_STICK) + accent(USB_DETAILS)),
+    "keepawake": ("brown", symbol("brown", CUP + STEAM)),
     "tile-teal": ("teal", ""),
+    "tile-brown": ("brown", ""),
     "tile-green": ("green", ""),
 }
 

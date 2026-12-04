@@ -9,6 +9,8 @@ docklets/Desktop/DesktopDockItem.c
 docklets/Desktop/DesktopDocklet.c
 docklets/Drives/DrivesDockItem.c
 docklets/Drives/DrivesDocklet.c
+docklets/KeepAwake/KeepAwakeDockItem.c
+docklets/KeepAwake/KeepAwakeDocklet.c
 docklets/MediaPlayer/MediaPlayerDockItem.c
 docklets/MediaPlayer/MediaPlayerDocklet.c
 docklets/Trash/TrashDockItem.c

@@ -33,6 +33,8 @@
 		<file alias="img/docklets/mediaplayer.svg" compressed="true" preprocess="xml-stripblanks">docklets/mediaplayer.svg</file>
 		<file alias="img/docklets/volume.svg" compressed="true" preprocess="xml-stripblanks">docklets/volume.svg</file>
 		<file alias="img/docklets/drives.svg" compressed="true" preprocess="xml-stripblanks">docklets/drives.svg</file>
+		<file alias="img/docklets/keepawake.svg" compressed="true" preprocess="xml-stripblanks">docklets/keepawake.svg</file>
+		<file alias="img/docklets/tile-brown.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-brown.svg</file>
 		<file alias="img/docklets/tile-coral.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-coral.svg</file>
 		<file alias="img/docklets/tile-charcoal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-charcoal.svg</file>
 		<file alias="img/docklets/tile-teal.svg" compressed="true" preprocess="xml-stripblanks">docklets/tile-teal.svg</file>

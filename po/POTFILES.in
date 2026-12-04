@@ -17,6 +17,8 @@ docklets/Desktop/DesktopDockItem.vala
 docklets/Desktop/DesktopDocklet.vala
 docklets/Drives/DrivesDockItem.vala
 docklets/Drives/DrivesDocklet.vala
+docklets/KeepAwake/KeepAwakeDockItem.vala
+docklets/KeepAwake/KeepAwakeDocklet.vala
 docklets/MediaPlayer/MediaPlayerDockItem.vala
 docklets/MediaPlayer/MediaPlayerDocklet.vala
 docklets/Trash/TrashDockItem.vala
