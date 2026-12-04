@@ -1,0 +1,97 @@
+# Dudes Dock
+
+A simple dock for the Linux desktop. It keeps your favourite applications at
+hand, shows which ones are running, and lets you switch between their windows
+from previews.
+
+## Features
+
+- **Launchers and running apps:** pin applications, see which ones are running,
+  drag items to reorder them.
+- **Window previews:** hover an application to see its open windows, click one
+  to switch to it.
+- **Docklets:** Applications menu, Battery, Clipboard history (Clippy), Clock,
+  CPU Monitor, Desktop and Trash, with icons that show their live state.
+- **Themes:** Dudes Style (the default), Default, Matte and Transparent, with
+  previews in the preferences. You can add your own themes, and a theme can set
+  the icon zoom.
+- **Fits your desktop:** tooltips and previews follow light and dark mode, and
+  the dock stays in place when the resolution, scale or monitors change.
+- **Per-monitor sizes:** optionally remember the icon size and zoom for each
+  monitor.
+- **Hiding:** stay visible, hide when windows overlap the dock (any, active,
+  maximized or the current app's windows), or hide unless the pointer is over it.
+- **Start at login**, set from the preferences.
+
+## Install
+
+Dudes Dock is made and tested on Linux Mint 22 (Cinnamon) and should work on
+Ubuntu 24.04 and other X11 desktops based on it. Wayland is not supported.
+
+Download the `.deb` from the
+[latest release](https://github.com/dudewayne/dudes-dock/releases/latest) and
+install it:
+
+```bash
+sudo apt install ./dudes-dock_*_amd64.deb
+```
+
+Then start **Dudes Dock** from the menu, or run `dudes-dock`. To update,
+install the new `.deb` the same way, then quit the dock and start it again.
+
+## Use
+
+- **Preferences:** right-click an empty spot of the dock (or Ctrl+right-click
+  any icon) and choose *Preferences*, or run `dudes-dock --preferences`.
+- **Pin or unpin an app:** right-click its icon and choose *Keep in Dock*.
+- **Remove an item:** drag it off the dock.
+- **Add a docklet:** open *Preferences → Docklets* and drag one onto the dock,
+  or double-click it.
+- **Icon size:** hold Ctrl and scroll over the dock.
+
+### Files
+
+| What | Where |
+| --- | --- |
+| Settings | GSettings schema `io.github.dudewayne.dudesdock` |
+| Dock items | `~/.config/dudes-dock/dock1/launchers` |
+| Your themes | `~/.local/share/dudes-dock/themes` |
+| Built-in themes | `/usr/share/dudes-dock/themes` |
+
+To make your own theme, copy a theme folder from `/usr/share/dudes-dock/themes`
+into `~/.local/share/dudes-dock/themes` under a new name and edit its
+`dock.theme`; each setting there has a comment. An underscore in the folder name
+is shown as a space.
+
+Dudes Dock can be installed next to Plank: it uses its own program name,
+settings, files and library (`libdudesdock`).
+
+## Build from source
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the build dependencies, the tests and
+how the code is laid out. In short:
+
+```bash
+./build.sh run
+```
+
+## Changes
+
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
+## Bugs and ideas
+
+Report them at <https://github.com/dudewayne/dudes-dock/issues>.
+
+## Credits and license
+
+Dudes Dock is developed by Dudemeister. It started in 2026 as a fork of
+[Plank](https://launchpad.net/plank), created by Robert Dyer, Rico Tzschichholz,
+Daniel Foré, Michal Hruby and others, and is now an independent project; please
+don't report Dudes Dock bugs to Plank. It was called Dudes Plank up to
+version 1.1.0.
+
+Dudes Dock is free software under the GNU General Public License, version 3 or
+later; some files are under the GNU Lesser General Public License, version 2.1
+or later. See [COPYING](COPYING), [COPYING.LGPL2.1](COPYING.LGPL2.1),
+[COPYRIGHT](COPYRIGHT) and [AUTHORS](AUTHORS).

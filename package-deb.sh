@@ -33,7 +33,7 @@ find . -name '*.la' -delete
 rm -f usr/share/glib-2.0/schemas/gschemas.compiled usr/share/icons/hicolor/icon-theme.cache
 find usr -type f \( -name '*.so*' -o -path 'usr/bin/*' \) -exec strip --strip-unneeded {} +
 install -Dm644 "$WORK/src/COPYRIGHT" usr/share/doc/dudes-dock/copyright
-install -m644 "$WORK/src/AUTHORS" "$WORK/src/NEWS" usr/share/doc/dudes-dock/
+install -m644 "$WORK/src/AUTHORS" "$WORK/src/README.md" "$WORK/src/CHANGELOG.md" usr/share/doc/dudes-dock/
 printf '\nLicense: GPL-3+, some files LGPL-2.1+\nOn Debian systems see /usr/share/common-licenses/GPL-3 and LGPL-2.1\n' >> usr/share/doc/dudes-dock/copyright
 
 cd "$WORK/shlibs"

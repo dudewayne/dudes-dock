@@ -1,5 +1,5 @@
 # Version of Dudes Dock (independent of the version of the original Plank).
-# This is the only place to change it, see also NEWS and data/dudes-dock.appdata.xml.in
+# This is the only place to change it, see also CHANGELOG.md and data/dudes-dock.appdata.xml.in
 #
 # If not 1, mark this as development version and enable debug code
 m4_define([dudes_dock_released], [1])
@@ -48,7 +48,7 @@ AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_SRCDIR([Makefile.am])
 AC_CONFIG_HEADERS(config.h)
 AC_CONFIG_SRCDIR([configure.ac])
-AM_INIT_AUTOMAKE([1.11 tar-ustar dist-xz no-dist-gzip -Wno-portability subdir-objects])
+AM_INIT_AUTOMAKE([1.11 foreign tar-ustar dist-xz no-dist-gzip -Wno-portability subdir-objects])
 
 AM_MAINTAINER_MODE([enable])
 

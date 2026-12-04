@@ -1,0 +1,112 @@
+# Changelog
+
+All notable changes to Dudes Dock are listed here, newest first. The format
+follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
+follow [Semantic Versioning](https://semver.org/). Up to 1.1.0 the project was
+called Dudes Plank.
+
+## [Unreleased]
+
+### Changed
+
+- The *Zoom on hover* and *Offset* sliders in the preferences show their value,
+  e.g. "150%".
+
+### Removed
+
+- The *Gtk+* theme. It looked for a dock theme inside the desktop's GTK theme,
+  which GTK themes don't ship, so it always looked the same as *Default*. A dock
+  set to *Gtk+* switches to *Default*.
+
+## [1.4.0] - 2026-12-04
+
+### Added
+
+- New preferences window: a sidebar with the pages *Look*, *Position*,
+  *Hiding*, *Apps and windows*, *Docklets* and *General*. Each setting has a
+  short explanation, and each page has a *Reset to defaults* button. *General*
+  shows the version, the project page and the About dialog.
+- Theme picker with a small preview of a dock in each theme.
+- Themes can set the icon zoom with `ZoomEnabled` and `ZoomPercent` in
+  `dock.theme`. Picking a theme applies its zoom, which you can still change
+  afterwards.
+
+### Changed
+
+- Name tooltips and window previews have a semi-transparent background with
+  rounded corners: dark with a dark theme, light with a light one. They follow
+  when you switch between light and dark mode.
+- The default theme is called *Dudes Style*. Theme folder names show
+  underscores as spaces, so a folder `My_Theme` appears as "My Theme". A stored
+  `DudesStyle` setting moves to the new name.
+- Icon zoom is on by default (150%), as in Dudes Style.
+- Several settings got clearer names.
+
+## [1.3.0] - 2026-12-03
+
+### Added
+
+- New docklet icons in the style of the Dudes Dock logo, the same with every
+  icon theme. Clock, CPU Monitor and Battery draw their live state on them.
+
+### Changed
+
+- Dudes Dock is an independent project: the code no longer uses Plank's names
+  (namespace `DudesDock`, library symbols `dudes_dock_*`). Item files and themes
+  of older versions are still read and are saved with the new names.
+
+### Fixed
+
+- Dock items could disappear when their file was saved.
+
+### Removed
+
+- The Apport crash report files of the original project.
+
+## [1.2.0] - 2026-12-03
+
+### Added
+
+- Window previews: hovering an application shows its open windows; click one to
+  switch to it. They can be turned off in the preferences.
+- Optionally remember the icon size and zoom for each monitor and switch to them
+  when a monitor is plugged in or out.
+
+### Changed
+
+- Renamed to Dudes Dock (command `dudes-dock`). Settings, dock items and the
+  start at login of Dudes Plank are taken over on the first start.
+
+## [1.1.0] - 2026-12-02
+
+### Added
+
+- Preferences for starting the dock at login, tooltips and automatic pinning.
+- Trash: follows the "ask before emptying" setting of Nemo on Cinnamon.
+
+### Changed
+
+- New short description instead of "Stupidly simple."
+
+### Fixed
+
+- Running applications are shown even if bamfdaemon was not available at login.
+- Trash: closing the confirmation with Escape no longer empties the trash.
+- The user's terminal is found when creating the default icons.
+
+## [1.0.0] - 2026-12-02
+
+### Added
+
+- First release of Dudes Plank, based on the development version of
+  [Plank](https://launchpad.net/plank).
+- Can be installed side by side with Plank.
+- New logo and the new default theme "DudesStyle".
+- The dock keeps its place on display and DPI changes.
+
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/dudewayne/dudes-dock/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/dudewayne/dudes-dock/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/dudewayne/dudes-dock/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/dudewayne/dudes-dock/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/dudewayne/dudes-dock/releases/tag/v1.0.0
