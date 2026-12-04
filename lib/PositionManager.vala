@@ -209,9 +209,12 @@ namespace DudesDock
 		
 		void workarea_changed ()
 		{
-			// While our own struts are in place the workarea isn't usable for us
-			if (!screen_is_settling && controller.prefs.HideMode == HideType.NONE)
+			// While our own struts are in place the workarea isn't usable on our own
+			// edge, but still across it, e.g. for a panel that changes its size late
+			if (!screen_is_settling && controller.prefs.HideMode == HideType.NONE) {
+				update_monitor_geo (false, true);
 				return;
+			}
 			
 			if (screen_is_settling)
 				begin_screen_settling ();
@@ -238,10 +241,21 @@ namespace DudesDock
 			}
 		}
 		
-		void update_monitor_geo (bool force)
+		void update_monitor_geo (bool force, bool keep_own_edge = false)
 		{
 			var old_monitor_geo = monitor_geo;
 			monitor_geo = get_current_monitor_geo (controller.window.get_screen ());
+			
+			// Our own struts only move the workarea's side on our edge
+			if (keep_own_edge) {
+				if (is_horizontal_dock ()) {
+					monitor_geo.y = old_monitor_geo.y;
+					monitor_geo.height = old_monitor_geo.height;
+				} else {
+					monitor_geo.x = old_monitor_geo.x;
+					monitor_geo.width = old_monitor_geo.width;
+				}
+			}
 			
 			// Use the icon size and zoom of the new monitor (if they are remembered),
 			// before the new layout is calculated with them

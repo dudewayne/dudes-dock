@@ -203,7 +203,7 @@ class Session:
         self.dock = self.spawn([os.environ.get("DUDES_DOCK", TOP + "/src/dudes-dock"), "-v"], "dock")
 
     def start_panel(self):
-        self.spawn([sys.executable, HERE + "/panel.py", str(PANEL)], "panel")
+        self.panel = self.spawn([sys.executable, HERE + "/panel.py", str(PANEL)], "panel")
         if not wait_for(lambda: self.workarea()[3] == self.size()[1] - PANEL):
             raise RuntimeError("the panel did not reserve its space:\n" + self.log("panel"))
 
@@ -395,6 +395,18 @@ def resolution(session, position, hide_mode):
     session.xrandr("-s", "800x600")
     session.xsettings.set_scale(1)
     check_mode("800x600")
+
+
+def panel_grows(session, position):
+    """A dock that reserves space follows a panel that gets higher later, without a screen change."""
+    session.set("hide-mode", "none")
+    session.set("position", position)
+    session.start_panel()
+    session.start_dock()
+    width, height = session.size()
+    check_position(session, "placed next to the panel", position, (0, 0, width, height - PANEL), True)
+    session.panel.send_signal(signal.SIGUSR1)
+    check_position(session, "follows the higher panel", position, (0, 0, width, height - 2 * PANEL), True)
 
 
 def outputs(session):
@@ -809,6 +821,7 @@ SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
+SCENARIOS += [("panel grows later, " + p, panel_grows, (p,), "xephyr") for p in ("right", "left")]
 SCENARIOS += [("monitors %s/%s/%s" % (p, m, h), monitors, (p, m, h), "xorg")
               for p, m, h in (("bottom", "primary", "intelligent"), ("right", "primary", "intelligent"),
                               ("left", "primary", "intelligent"), ("bottom", "external", "intelligent"),

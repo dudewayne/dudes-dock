@@ -7,6 +7,13 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Fixed
+
+- With *Hide the dock* turned off, a dock on the left or right edge now follows
+  a panel that changes its height later, e.g. a panel that reacts slowly after
+  a scale change. Before, the dock kept the old height until the next display
+  change.
+
 ## [1.5.0] - 2026-12-04
 
 ### Added
