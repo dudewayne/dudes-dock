@@ -244,6 +244,8 @@ namespace DudesDock
 		const uint32 SUBSCRIBE = 2;
 		const string MAGIC = "i3-ipc";
 		const int HEADER_SIZE = 14;
+		// Far more than the workspaces and windows of any session need
+		const uint32 MAX_PAYLOAD = 16 * 1024 * 1024;
 
 		/**
 		 * A workspace or a window changed.
@@ -297,6 +299,16 @@ namespace DudesDock
 			return value;
 		}
 
+		static uint32 payload_length (uint8[] header) throws Error
+		{
+			if (Memory.cmp (header, MAGIC.data, MAGIC.length) != 0)
+				throw new IOError.INVALID_DATA ("not an answer of sway's IPC");
+			var length = read_uint32 (header, 6);
+			if (length > MAX_PAYLOAD)
+				throw new IOError.INVALID_DATA ("an answer of %u bytes from sway's IPC", length);
+			return length;
+		}
+
 		static string receive (SocketConnection connection) throws Error
 		{
 			var header = new uint8[HEADER_SIZE];
@@ -304,7 +316,7 @@ namespace DudesDock
 			connection.input_stream.read_all (header, out read);
 			if (read < HEADER_SIZE)
 				throw new IOError.CLOSED ("sway closed its IPC socket");
-			var payload = new uint8[read_uint32 (header, 6) + 1];
+			var payload = new uint8[payload_length (header) + 1];
 			connection.input_stream.read_all (payload[0:payload.length - 1], out read);
 			payload[payload.length - 1] = 0;
 			return (string) payload;
@@ -335,7 +347,7 @@ namespace DudesDock
 					yield events.input_stream.read_all_async (header, Priority.DEFAULT, null, out read);
 					if (read < HEADER_SIZE)
 						return;
-					var payload = new uint8[read_uint32 (header, 6)];
+					var payload = new uint8[payload_length (header)];
 					if (payload.length > 0)
 						yield events.input_stream.read_all_async (payload, Priority.DEFAULT, null, out read);
 					// Several events come together, e.g. a window moving to another workspace

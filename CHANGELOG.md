@@ -13,6 +13,12 @@ called Dudes Plank.
   `package-rpm.sh` and `package-arch.sh` build them from the spec file and the
   PKGBUILD in `packaging/`.
 
+### Fixed
+
+- A window that reserves more than half of the monitor, which no real panel
+  does, no longer pushes the dock off the screen; it is left out.
+- An unexpected answer from sway's IPC socket can no longer crash the dock.
+
 ### Removed
 
 - The translations that covered only a small part of the dock, about 20 of

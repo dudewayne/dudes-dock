@@ -80,7 +80,9 @@ jobs:
         run: |
           useradd -m builder
           chown -R builder "$GITHUB_WORKSPACE"
-          su builder -c "git config --global --add safe.directory '$GITHUB_WORKSPACE' && ./package-arch.sh '$TAG'"
+          # The tag as an argument of its own, never as part of a command line
+          runuser -u builder -- env HOME=/home/builder git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          runuser -u builder -- env HOME=/home/builder ./package-arch.sh "$TAG"
 
       - name: Install the package and start the dock from it
         run: |

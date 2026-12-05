@@ -409,6 +409,17 @@ def panel_grows(session, position):
     check_position(session, "follows the higher panel", position, (0, 0, width, height - 2 * PANEL), True)
 
 
+def panel_mistaken(session):
+    """A panel that reserves the whole screen is left out, the dock stays at the edge."""
+    session.set("hide-mode", "none")
+    width, height = session.size()
+    session.spawn([sys.executable, HERE + "/panel.py", str(PANEL), str(height)], "panel")
+    if not wait_for(lambda: len(session.prop(session.root, "_NET_CLIENT_LIST") or []) > 0):
+        raise RuntimeError("the panel did not start:\n" + session.log("panel"))
+    session.start_dock()
+    check_position(session, "placed at the screen edge", "bottom", (0, 0, width, height), True)
+
+
 def outputs(session):
     """The outputs of the X server with the modes they offer."""
     result, current = {}, None
@@ -1592,6 +1603,7 @@ SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") f
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
 SCENARIOS += [("panel grows later, " + p, panel_grows, (p,), "xephyr") for p in ("right", "left", "bottom")]
+SCENARIOS += [("mistaken panel", panel_mistaken, (), "xephyr")]
 SCENARIOS += [("monitors %s/%s/%s" % (p, m, h), monitors, (p, m, h), "xorg")
               for p, m, h in (("bottom", "primary", "intelligent"), ("right", "primary", "intelligent"),
                               ("left", "primary", "intelligent"), ("bottom", "external", "intelligent"),

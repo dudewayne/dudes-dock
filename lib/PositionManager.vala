@@ -346,21 +346,26 @@ namespace DudesDock
 					strut = { simple[0], simple[1], simple[2], simple[3], 0, root_height - 1, 0, root_height - 1, 0, root_width - 1, 0, root_width - 1 };
 				}
 				
+				// A window that claims more than half of the monitor is mistaken and left out
 				switch (Position) {
 				case Gtk.PositionType.TOP:
-					if (strut[2] > 0 && overlaps ((int) strut[8], (int) strut[9], mon_x, mon_right))
+					if (strut[2] > 0 && strut[2] <= mon_y + (mon_bottom - mon_y) / 2
+						&& overlaps ((int) strut[8], (int) strut[9], mon_x, mon_right))
 						edge = int.max (edge, (int) strut[2]);
 					break;
 				case Gtk.PositionType.LEFT:
-					if (strut[0] > 0 && overlaps ((int) strut[4], (int) strut[5], mon_y, mon_bottom))
+					if (strut[0] > 0 && strut[0] <= mon_x + (mon_right - mon_x) / 2
+						&& overlaps ((int) strut[4], (int) strut[5], mon_y, mon_bottom))
 						edge = int.max (edge, (int) strut[0]);
 					break;
 				case Gtk.PositionType.RIGHT:
-					if (strut[1] > 0 && overlaps ((int) strut[6], (int) strut[7], mon_y, mon_bottom))
+					if (strut[1] > 0 && root_width - (long) strut[1] >= mon_right - (mon_right - mon_x) / 2
+						&& overlaps ((int) strut[6], (int) strut[7], mon_y, mon_bottom))
 						edge = int.min (edge, root_width - (int) strut[1]);
 					break;
 				default:
-					if (strut[3] > 0 && overlaps ((int) strut[10], (int) strut[11], mon_x, mon_right))
+					if (strut[3] > 0 && root_height - (long) strut[3] >= mon_bottom - (mon_bottom - mon_y) / 2
+						&& overlaps ((int) strut[10], (int) strut[11], mon_x, mon_right))
 						edge = int.min (edge, root_height - (int) strut[3]);
 					break;
 				}
