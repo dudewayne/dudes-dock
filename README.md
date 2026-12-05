@@ -9,7 +9,16 @@ look and behave the way you like.
 It started out as a fork of Plank and has grown a bit since then, while trying
 to stay easy to use.
 
+![Dudes Dock at the bottom of a desktop with a mountain landscape](docs/screenshots/desktop.jpg)
+
 ## Features
+
+![The docklets up close, with the Media Player's tooltip](docs/screenshots/docklets.png)
+
+From the left: the Applications menu, three launchers, then the docklets Media
+Player, Volume, Clock, Timer (5 minutes left), CPU Monitor, CPU Temperature,
+Network Monitor, Battery, Removable Drives, Clippy, Keep Awake (on),
+Workspaces, Desktop, Power and Trash.
 
 - **Launchers and running apps:** pin applications, see which ones are running,
   drag items to reorder them.
