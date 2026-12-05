@@ -171,7 +171,10 @@ namespace DudesDock
 		
 		public HoverWindow ()
 		{
-			GLib.Object (type: Gtk.WindowType.POPUP, type_hint: Gdk.WindowTypeHint.TOOLTIP);
+			// A layer surface natively on Wayland needs a toplevel window
+			GLib.Object (type: (environment_is_native_wayland () ? Gtk.WindowType.TOPLEVEL : Gtk.WindowType.POPUP),
+				type_hint: Gdk.WindowTypeHint.TOOLTIP);
+			LayerShell.init_popup (this);
 		}
 		
 		construct
@@ -216,13 +219,20 @@ namespace DudesDock
 				monitor = screen.get_monitor_workarea (screen.get_monitor_at_point (x, y));
 			}
 			
-			// realize and show the window early to have current allocation-dimensions
-			// this is also needed for being able to move override-redirect windows
-			// on mutter-derived window-managers
-			show ();
-			
-			var width = get_allocated_width ();
-			var height = get_allocated_height ();
+			int width, height;
+			if (environment_is_native_wayland ()) {
+				// placed before it shows, otherwise it would show at the corner for a moment
+				get_preferred_width (null, out width);
+				get_preferred_height (null, out height);
+			} else {
+				// realize and show the window early to have current allocation-dimensions
+				// this is also needed for being able to move override-redirect windows
+				// on mutter-derived window-managers
+				show ();
+				
+				width = get_allocated_width ();
+				height = get_allocated_height ();
+			}
 			
 			switch (position) {
 			case Gtk.PositionType.BOTTOM:
@@ -246,7 +256,7 @@ namespace DudesDock
 			x = x.clamp (monitor.x, monitor.x + monitor.width - width);
 			y = y.clamp (monitor.y, monitor.y + monitor.height - height);
 			
-			move (x, y);
+			LayerShell.show_at (this, x, y);
 		}
 		
 		/**

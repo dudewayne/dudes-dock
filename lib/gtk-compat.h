@@ -28,6 +28,8 @@ G_BEGIN_DECLS
 void dudes_dock_compat_gtk_widget_class_set_css_name (GtkWidgetClass *widget_class, const char *name);
 void dudes_dock_compat_gtk_widget_path_iter_set_object_name (GtkWidgetPath *path, gint pos, const char *name);
 
+gboolean dudes_dock_compat_wayland_has_layer_shell (void);
+
 G_END_DECLS
 
 #endif

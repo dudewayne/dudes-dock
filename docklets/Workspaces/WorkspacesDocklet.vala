@@ -48,7 +48,7 @@ namespace DudesDock
 		
 		public bool is_supported ()
 		{
-			return true;
+			return !environment_is_native_wayland ();
 		}
 		
 		public DudesDock.DockElement make_element (string launcher, GLib.File file)

@@ -40,7 +40,9 @@ namespace DudesDock
 			app_paintable = true;
 			decorated = false;
 			resizable = false;
-			double_buffered = false;
+			// Wayland only shows double-buffered windows
+			if (!environment_is_native_wayland ())
+				double_buffered = false;
 			
 			unowned Gdk.Screen screen = get_screen ();
 			set_visual (screen.get_rgba_visual () ?? screen.get_system_visual ());

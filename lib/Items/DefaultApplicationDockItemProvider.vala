@@ -63,7 +63,8 @@ namespace DudesDock
 			Logger.verbose ("DefaultDockItemProvider.update_visible_items ()");
 			
 			if (Prefs.CurrentWorkspaceOnly) {
-				unowned Wnck.Workspace? active_workspace = Wnck.Screen.get_default ().get_active_workspace ();
+				unowned Wnck.Screen? screen = WindowControl.get_wnck_screen ();
+				unowned Wnck.Workspace? active_workspace = (screen != null ? screen.get_active_workspace () : null);
 				foreach (var item in internal_elements) {
 					unowned TransientDockItem? transient = (item as TransientDockItem);
 					item.IsAttached = (transient == null || transient.App == null || active_workspace == null
@@ -121,7 +122,9 @@ namespace DudesDock
 		
 		void connect_wnck ()
 		{
-			unowned Wnck.Screen screen = Wnck.Screen.get_default ();
+			unowned Wnck.Screen? screen = WindowControl.get_wnck_screen ();
+			if (screen == null)
+				return;
 			
 			screen.active_window_changed.connect_after (handle_window_changed);
 			screen.active_workspace_changed.connect_after (handle_workspace_changed);
@@ -130,7 +133,9 @@ namespace DudesDock
 		
 		void disconnect_wnck ()
 		{
-			unowned Wnck.Screen screen = Wnck.Screen.get_default ();
+			unowned Wnck.Screen? screen = WindowControl.get_wnck_screen ();
+			if (screen == null)
+				return;
 			
 			screen.active_window_changed.disconnect (handle_window_changed);
 			screen.active_workspace_changed.disconnect (handle_workspace_changed);

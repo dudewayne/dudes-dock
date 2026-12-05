@@ -67,6 +67,8 @@ namespace DudesDock
 		Gdk.Window? proxy_window = null;
 		
 		bool drag_canceled = false;
+		// Whether the dragged item was dropped on the dock, natively on Wayland
+		bool dropped_on_dock = false;
 		bool drag_known = false;
 		bool drag_data_requested = false;
 		uint marker = 0U;
@@ -205,6 +207,7 @@ namespace DudesDock
 			
 			InternalDragActive = true;
 			drag_canceled = false;
+			dropped_on_dock = false;
 			
 			if (proxy_window != null) {
 				enable_drag_to (window);
@@ -279,6 +282,8 @@ namespace DudesDock
 		[CCode (instance_pos = -1)]
 		bool drag_drop (Gtk.Widget w, Gdk.DragContext context, int x, int y, uint time_)
 		{
+			dropped_on_dock = true;
+			
 			Gtk.drag_finish (context, true, false, time_);
 			
 			if (drag_hover_timer_id > 0U) {
@@ -314,9 +319,24 @@ namespace DudesDock
 			}
 			
 			if (!drag_canceled && DragItem != null) {
-				hide_manager.update_hovered ();
-				if (!hide_manager.Hovered) {
+				// Right after a drag Wayland doesn't tell yet whether the pointer is above the dock
+				bool on_dock;
+				if (environment_is_native_wayland ()) {
+					on_dock = dropped_on_dock;
+				} else {
+					hide_manager.update_hovered ();
+					on_dock = hide_manager.Hovered;
+				}
+				
+				if (!on_dock) {
 					if (DragItem.can_be_removed ()) {
+						int x, y;
+						// Wayland doesn't tell where the pointer is outside of the dock
+						if (environment_is_native_wayland ())
+							controller.position_manager.get_hover_position (DragItem, out x, out y);
+						else
+							context.get_device ().get_position (null, out x, out y);
+						
 						// Remove from dock
 						unowned ApplicationDockItem? app_item = (DragItem as ApplicationDockItem);
 						if (app_item == null || !(app_item.is_running () || app_item.has_unity_info ())) {
@@ -325,8 +345,6 @@ namespace DudesDock
 						}
 						DragItem.delete ();
 						
-						int x, y;
-						context.get_device ().get_position (null, out x, out y);
 						PoofWindow.get_default ().show_at (x, y);
 					}
 				} else if (controller.window.HoveredItem == null) {

@@ -238,6 +238,21 @@ if test "x$enable_dbusmenu" = "xyes" ; then
 fi
 AM_CONDITIONAL([HAVE_DBUSMENU], [test "x$enable_dbusmenu" = "xyes"])
 
+# Support placing the dock natively on Wayland compositors with the layer-shell protocol
+LAYER_SHELL_PKGS="gtk-layer-shell-0 >= 0.6 wayland-client"
+AC_ARG_ENABLE([layer-shell],
+              AS_HELP_STRING([--enable-layer-shell],
+                             [Enable running natively on Wayland compositors with the layer-shell protocol]),
+              [enable_layer_shell=$enableval],
+              [PKG_CHECK_MODULES(LAYER_SHELL, $LAYER_SHELL_PKGS, [enable_layer_shell=yes], [enable_layer_shell=no])])
+if test "x$enable_layer_shell" = "xyes" ; then
+    DUDES_DOCK_CORE_OPTIONAL_PKGS="$DUDES_DOCK_CORE_OPTIONAL_PKGS $LAYER_SHELL_PKGS"
+    DUDES_DOCK_CORE_VALA_PKGS="$DUDES_DOCK_CORE_VALA_PKGS --pkg gtk-layer-shell-0"
+    VALAFLAGS="$VALAFLAGS --define HAVE_LAYER_SHELL"
+    AC_DEFINE([HAVE_LAYER_SHELL], [1], [Define to 1 to run natively on Wayland with layer-shell])
+fi
+AM_CONDITIONAL([HAVE_LAYER_SHELL], [test "x$enable_layer_shell" = "xyes"])
+
 
 
 AC_SUBST(DUDES_DOCK_CORE_OPTIONAL_PKGS)
@@ -392,6 +407,7 @@ ${PACKAGE} ${VERSION}
     Dbusmenu support............:  ${enable_dbusmenu}
     HiDPI support...............:  ${enable_hidpi}
     XInput Barriers support.....:  ${enable_barriers}
+    Wayland layer-shell support.:  ${enable_layer_shell}
 
     Headless Tests..............:  ${enable_headless_tests}
     Google-Mock Tests...........:  ${use_gmock}

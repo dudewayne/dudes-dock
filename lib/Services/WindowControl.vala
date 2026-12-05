@@ -50,8 +50,23 @@ namespace DudesDock
 		{
 		}
 		
+		/**
+		 * The screen of libwnck, or null natively on Wayland, where libwnck sees no windows.
+		 */
+		public static unowned Wnck.Screen? get_wnck_screen ()
+		{
+			if (!(Gdk.Display.get_default () is Gdk.X11.Display))
+				return null;
+			
+			return Wnck.Screen.get_default ();
+		}
+		
 		public static void initialize ()
 		{
+			// Before libwnck creates its screen, which fixes the client type
+			if (!(Gdk.Display.get_default () is Gdk.X11.Display))
+				return;
+			
 			Wnck.set_client_type (Wnck.ClientType.PAGER);
 			
 			unowned Wnck.Screen screen = Wnck.Screen.get_default ();

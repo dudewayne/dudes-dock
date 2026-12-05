@@ -1657,6 +1657,24 @@ namespace DudesDock
 		 *
 		 * @param struts the array to contain the struts
 		 */
+		/**
+		 * The monitor the dock is on.
+		 */
+		public unowned Gdk.Monitor? get_monitor ()
+		{
+			unowned Gdk.Display display = controller.window.get_display ();
+			return display.get_monitor (find_monitor_number (controller.window.get_screen (), controller.prefs.Monitor));
+		}
+		
+		/**
+		 * The space the dock reserves at its edge natively on Wayland,
+		 * where it is measured from the monitor's edge.
+		 */
+		public int get_exclusive_zone ()
+		{
+			return (is_horizontal_dock () ? VisibleDockHeight : VisibleDockWidth);
+		}
+		
 		public void get_struts (ref ulong[] struts)
 		{
 			window_scale_factor = controller.window.get_window ().get_scale_factor ();

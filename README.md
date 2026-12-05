@@ -57,12 +57,24 @@ to stay easy to use.
 Dudes Dock is made and tested on Linux Mint 22 (Cinnamon) and should work on
 Ubuntu 24.04 and other X11 desktops based on it.
 
-On a Wayland session (e.g. *Cinnamon on Wayland*) the dock runs through
-XWayland. It is placed and reserves its space as on X11, but it only sees X11
-applications: apps that run natively on Wayland, which are most apps there, get
-no running indicator, window list or previews, and don't make the dock hide.
-Launchers work for all apps. The pressure to reveal a hidden dock is off there;
-pointing at the screen edge still reveals it.
+On a Wayland session it depends on the compositor:
+
+- **Natively** on compositors with the layer-shell protocol: wlroots-based ones
+  (sway, labwc, Wayfire, Hyprland, niri), KDE Plasma and COSMIC. The dock is
+  placed on any edge and monitor and reserves its space, with launchers,
+  docklets, menus and tooltips. Wayland doesn't let it see other applications'
+  windows, so there are no running indicators, window lists or previews, the
+  hide modes that react to windows keep the dock shown, and the Workspaces and
+  Desktop docklets aren't offered.
+- **Through XWayland** on compositors without layer-shell, e.g. *Cinnamon on
+  Wayland* and GNOME. The dock is placed and reserves its space as on X11, but
+  it only sees X11 applications: apps that run natively on Wayland, which are
+  most apps there, get no running indicator, window list or previews, and don't
+  make the dock hide. Launchers work for all apps. `DUDES_DOCK_BACKEND=x11`
+  chooses this way on the other compositors too.
+
+On Wayland the pressure to reveal a hidden dock is off; pointing at the screen
+edge still reveals it.
 
 Download the `.deb` from the
 [latest release](https://github.com/dudewayne/dudes-dock/releases/latest) and

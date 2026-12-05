@@ -66,6 +66,8 @@ namespace DudesDock
 		int requested_x;
 		int requested_y;
 		int window_position_retry = 0;
+		// Reserves the dock's space natively on Wayland
+		Gtk.Window? zone_window = null;
 		
 		/**
 		 * Creates a new dock window.
@@ -83,6 +85,7 @@ namespace DudesDock
 			skip_taskbar_hint = true;
 			
 			stick ();
+			LayerShell.init_dock (this);
 			
 			add_events (Gdk.EventMask.BUTTON_PRESS_MASK |
 						Gdk.EventMask.BUTTON_RELEASE_MASK |
@@ -103,6 +106,9 @@ namespace DudesDock
 			}
 			
 			controller.prefs.notify["HideMode"].disconnect (set_struts);
+			
+			if (zone_window != null)
+				zone_window.destroy ();
 			
 			if (hover_reposition_timer_id > 0U) {
 				GLib.Source.remove (hover_reposition_timer_id);
@@ -293,8 +299,9 @@ namespace DudesDock
 		public override bool configure_event (Gdk.EventConfigure event)
 		{
 			var win_rect = controller.position_manager.get_dock_window_region ();
+			// Wayland doesn't tell where a window is, only its size
 			var needs_update = (win_rect.width != event.width || win_rect.height != event.height
-				|| win_rect.x != event.x || win_rect.y != event.y);
+				|| (!environment_is_native_wayland () && (win_rect.x != event.x || win_rect.y != event.y)));
 			
 			if (needs_update) {
 				if (++window_position_retry < 3) {
@@ -555,7 +562,10 @@ namespace DudesDock
 			var needs_resize = (win_rect.width != width_current || win_rect.height != height_current);
 			
 			var needs_reposition = true;
-			if (get_realized ()) {
+			if (environment_is_native_wayland ()) {
+				// Wayland doesn't tell where a window is
+				needs_reposition = (win_rect.x != requested_x || win_rect.y != requested_y);
+			} else if (get_realized ()) {
 				int x_current, y_current;
 				get_position (out x_current, out y_current);
 				needs_reposition = (win_rect.x != x_current || win_rect.y != y_current
@@ -579,7 +589,7 @@ namespace DudesDock
 				Logger.verbose ("DockWindow.move (x = %i, y = %i)", win_rect.x, win_rect.y);
 				requested_x = win_rect.x;
 				requested_y = win_rect.y;
-				move (win_rect.x, win_rect.y);
+				LayerShell.move_on_monitor (this, controller.position_manager.get_monitor (), win_rect.x, win_rect.y);
 				
 				update_icon_regions ();
 				set_struts ();
@@ -602,7 +612,10 @@ namespace DudesDock
 				return;
 			
 			var win_rect = controller.position_manager.get_dock_window_region ();
-			get_window ().move_resize (win_rect.x, win_rect.y, win_rect.width, win_rect.height);
+			if (environment_is_native_wayland ())
+				LayerShell.move_on_monitor (this, controller.position_manager.get_monitor (), win_rect.x, win_rect.y);
+			else
+				get_window ().move_resize (win_rect.x, win_rect.y, win_rect.width, win_rect.height);
 			
 			update_icon_regions ();
 			set_struts ();
@@ -723,7 +736,10 @@ namespace DudesDock
 				} while (iterator.next ());
 			}
 			
-			menu.popup (null, null, position_func, event.button, event.time);
+			if (environment_is_native_wayland ())
+				popup_menu_wayland (menu, position_func != null, event);
+			else
+				menu.popup (null, null, position_func, event.button, event.time);
 			
 			return true;
 		}
@@ -847,10 +863,59 @@ namespace DudesDock
 			}
 		}
 		
+		/**
+		 * Wayland places menus relative to the dock window, not at screen coordinates.
+		 */
+		void popup_menu_wayland (Gtk.Menu menu, bool at_item, Gdk.EventButton event)
+		{
+			if (!at_item || HoveredItem == null) {
+				menu.popup_at_pointer ((Gdk.Event) event);
+				return;
+			}
+			
+			unowned PositionManager position_manager = controller.position_manager;
+			var rect = position_manager.get_hover_region_for_element (HoveredItem);
+			// The same gap to the item as on X11
+			const int OFFSET = 10;
+			Gdk.Gravity rect_anchor, menu_anchor;
+			int dx = 0, dy = 0;
+			switch (position_manager.Position) {
+			default:
+			case Gtk.PositionType.BOTTOM:
+				rect_anchor = Gdk.Gravity.NORTH;
+				menu_anchor = Gdk.Gravity.SOUTH;
+				dy = -OFFSET;
+				break;
+			case Gtk.PositionType.TOP:
+				rect_anchor = Gdk.Gravity.SOUTH;
+				menu_anchor = Gdk.Gravity.NORTH;
+				dy = OFFSET;
+				break;
+			case Gtk.PositionType.LEFT:
+				rect_anchor = Gdk.Gravity.EAST;
+				menu_anchor = Gdk.Gravity.WEST;
+				dx = OFFSET;
+				break;
+			case Gtk.PositionType.RIGHT:
+				rect_anchor = Gdk.Gravity.WEST;
+				menu_anchor = Gdk.Gravity.EAST;
+				dx = -OFFSET;
+				break;
+			}
+			menu.rect_anchor_dx = dx;
+			menu.rect_anchor_dy = dy;
+			menu.popup_at_rect (get_window (), rect, rect_anchor, menu_anchor, (Gdk.Event) event);
+		}
+		
 		void set_struts ()
 		{
 			if (!get_realized ())
 				return;
+			
+			if (environment_is_native_wayland ()) {
+				set_layer_zone ();
+				return;
+			}
 			
 			unowned Gdk.X11.Display gdk_display = (get_display () as Gdk.X11.Display);
 			if (gdk_display == null)
@@ -879,6 +944,27 @@ namespace DudesDock
 			                      32, X.PropMode.Replace, (uchar[]) first_struts, first_struts.length);
 			if (gdk_display.error_trap_pop () != X.Success)
 				critical ("Error while setting struts");
+		}
+		
+		/**
+		 * Reserves the dock's space natively on Wayland, like the struts on X11.
+		 */
+		void set_layer_zone ()
+		{
+			unowned PositionManager position_manager = controller.position_manager;
+			var size = 0;
+			if (controller.prefs.HideMode == HideType.NONE && !position_manager.screen_is_settling)
+				size = position_manager.get_exclusive_zone ();
+			
+			if (zone_window == null) {
+				if (size <= 0)
+					return;
+				zone_window = LayerShell.create_zone ();
+			}
+			
+			unowned Gdk.Monitor? monitor = position_manager.get_monitor ();
+			if (zone_window != null && monitor != null)
+				LayerShell.set_zone (zone_window, monitor, position_manager.Position, size);
 		}
 	}
 }

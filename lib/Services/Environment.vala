@@ -162,10 +162,46 @@ namespace DudesDock
 		return (type == session_type);
 	}
 
+	static bool native_wayland = false;
+	
+	/**
+	 * Whether the dock runs natively on Wayland, placed with the layer-shell protocol.
+	 *
+	 * Otherwise it is an X11 client, through XWayland in a Wayland session.
+	 */
+	public static bool environment_is_native_wayland ()
+	{
+		return native_wayland;
+	}
+	
+	/**
+	 * Chooses how the dock talks to the display, before GTK opens it.
+	 *
+	 * In a Wayland session the dock runs natively if the compositor offers the layer-shell
+	 * protocol (e.g. wlroots-based ones and KDE), otherwise through XWayland (e.g. Cinnamon
+	 * and GNOME). DUDES_DOCK_BACKEND=x11 forces XWayland.
+	 */
+	public static void environment_choose_display_backend ()
+	{
+		if (!environment_has_wayland_compositor ())
+			return;
+		
+		if (Environment.get_variable ("DUDES_DOCK_BACKEND") != "x11"
+			&& DudesDockCompat.wayland_has_layer_shell ()) {
+			Gdk.set_allowed_backends ("wayland");
+			native_wayland = true;
+			return;
+		}
+		
+		Gdk.set_allowed_backends ("x11");
+		if (Environment.get_variable ("DISPLAY") == null)
+			critical ("This Wayland session has neither layer-shell nor XWayland, Dudes Dock needs one of them.");
+	}
+	
 	/**
 	 * Whether a Wayland compositor runs the session.
 	 *
-	 * The dock is an X11 client; there it runs through XWayland and only sees X11 windows.
+	 * Without layer-shell the dock runs through XWayland there and only sees X11 windows.
 	 * This works before GTK opens a display.
 	 */
 	public static bool environment_has_wayland_compositor ()

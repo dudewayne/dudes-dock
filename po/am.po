@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
 "Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
-"POT-Creation-Date: 2026-12-04 22:33+0100\n"
+"POT-Creation-Date: 2026-12-04 23:31+0100\n"
 "PO-Revision-Date: 2017-04-15 17:34+0000\n"
 "Last-Translator: samson <Unknown>\n"
 "Language-Team: Amharic <am@li.org>\n"
@@ -958,7 +958,11 @@ msgstr ""
 msgid "Shows the volume; scroll to change it, click to mute."
 msgstr ""
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:77
+#: docklets/Workspaces/WorkspacesDockItem.vala:51
+msgid "Workspaces aren't available on Wayland"
+msgstr ""
+
+#: docklets/Workspaces/WorkspacesDockItem.vala:90
 #: docklets/Workspaces/WorkspacesDocklet.vala:36
 msgid "Workspaces"
 msgstr ""
@@ -967,15 +971,15 @@ msgstr ""
 msgid "Shows your workspaces; click or scroll to switch between them."
 msgstr ""
 
-#: lib/DragManager.vala:465 lib/Items/PlaceholderDockItem.vala:51
+#: lib/DragManager.vala:483 lib/Items/PlaceholderDockItem.vala:51
 msgid "Drop to add to dock"
 msgstr ""
 
-#: lib/Factories/AbstractMain.vala:547
+#: lib/Factories/AbstractMain.vala:600
 msgid "Website"
 msgstr ""
 
-#: lib/Factories/AbstractMain.vala:558 src/Main.vala:74
+#: lib/Factories/AbstractMain.vala:611 src/Main.vala:74
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"

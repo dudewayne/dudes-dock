@@ -104,6 +104,9 @@ namespace DudesDock
 		bool dialog_windows_intersect = false;
 		Gdk.Rectangle last_window_rect;
 		
+		// A pointer position away from the dock
+		const int OUTSIDE = int.MIN / 2;
+		
 #if HAVE_BARRIERS
 		XFixes.PointerBarrier barrier = 0;
 		int opcode = 0;
@@ -135,7 +138,7 @@ namespace DudesDock
 			requires (controller.window != null)
 		{
 			unowned DockWindow window = controller.window;
-			unowned Wnck.Screen wnck_screen = Wnck.Screen.get_default ();
+			unowned Wnck.Screen? wnck_screen = WindowControl.get_wnck_screen ();
 			
 #if HAVE_BARRIERS
 			initialize_barriers_support ();
@@ -143,6 +146,12 @@ namespace DudesDock
 			
 			window.enter_notify_event.connect (handle_enter_notify_event);
 			window.leave_notify_event.connect (handle_leave_notify_event);
+			
+			// Natively on Wayland the dock sees no windows to hide from
+			if (wnck_screen == null) {
+				schedule_update ();
+				return;
+			}
 			
 			wnck_screen.window_opened.connect_after (schedule_update);
 			wnck_screen.window_closed.connect_after (schedule_update);
@@ -156,17 +165,19 @@ namespace DudesDock
 		{
 			unowned DockWindow window = controller.window;
 			unowned DragManager drag_manager = controller.drag_manager;
-			unowned Wnck.Screen wnck_screen = Wnck.Screen.get_default ();
+			unowned Wnck.Screen? wnck_screen = WindowControl.get_wnck_screen ();
 			
 			controller.prefs.notify.disconnect (prefs_changed);
 			
 			window.enter_notify_event.disconnect (handle_enter_notify_event);
 			window.leave_notify_event.disconnect (handle_leave_notify_event);
 			
-			wnck_screen.window_opened.disconnect (schedule_update);
-			wnck_screen.window_closed.disconnect (schedule_update);
-			wnck_screen.active_window_changed.disconnect (handle_active_window_changed);
-			wnck_screen.active_workspace_changed.disconnect (handle_workspace_changed);
+			if (wnck_screen != null) {
+				wnck_screen.window_opened.disconnect (schedule_update);
+				wnck_screen.window_closed.disconnect (schedule_update);
+				wnck_screen.active_window_changed.disconnect (handle_active_window_changed);
+				wnck_screen.active_workspace_changed.disconnect (handle_workspace_changed);
+			}
 			
 			stop_timers ();
 			
@@ -192,6 +203,17 @@ namespace DudesDock
 			
 			// get current mouse pointer location
 			int x, y;
+			
+			// Wayland only tells where the pointer is above the dock's own windows
+			if (environment_is_native_wayland ()) {
+				unowned Gdk.Device pointer = window.get_display ().get_device_manager ().get_client_pointer ();
+				if (pointer.get_window_at_position (null, null) == window.get_window ())
+					window.get_window ().get_device_position (pointer, out x, out y, null);
+				else
+					x = y = OUTSIDE;
+				update_hovered_with_coords (x, y);
+				return;
+			}
 			
 			window.get_display ().
 				get_device_manager ().get_client_pointer ().get_position (null, out x, out y);
@@ -412,8 +434,10 @@ namespace DudesDock
 			if ((bool) event.send_event)
 				return Gdk.EVENT_PROPAGATE;
 			
+			// On Wayland a leave event has the last position above the window, not outside of it
 			if (Hovered)
-				update_hovered_with_coords ((int) event.x, (int) event.y);
+				update_hovered_with_coords (environment_is_native_wayland () ? OUTSIDE : (int) event.x,
+					environment_is_native_wayland () ? OUTSIDE : (int) event.y);
 			
 			return Gdk.EVENT_PROPAGATE;
 		}
@@ -444,9 +468,10 @@ namespace DudesDock
 			var active_intersect = false;
 			var new_active_window_intersect = false;
 			var active_maximized_intersect = false;
-			unowned Wnck.Screen screen = Wnck.Screen.get_default ();
-			unowned Wnck.Window? active_window = screen.get_active_window ();
-			unowned Wnck.Workspace? active_workspace = screen.get_active_workspace ();
+			// Natively on Wayland there are no windows to look at
+			unowned Wnck.Screen? screen = WindowControl.get_wnck_screen ();
+			unowned Wnck.Window? active_window = (screen != null ? screen.get_active_window () : null);
+			unowned Wnck.Workspace? active_workspace = (screen != null ? screen.get_active_workspace () : null);
 			
 			if (active_window != null && active_workspace != null) {
 				var active_pid = active_window.get_pid ();
@@ -602,6 +627,11 @@ namespace DudesDock
 #if HAVE_BARRIERS
 		void initialize_barriers_support ()
 		{
+			if (environment_is_native_wayland ()) {
+				barriers_supported = false;
+				return;
+			}
+			
 			unowned Gdk.X11.Display gdk_display = (controller.window.get_display () as Gdk.X11.Display);
 			unowned X.Display display = gdk_display.get_xdisplay ();
 			int error_base, first_event_return;

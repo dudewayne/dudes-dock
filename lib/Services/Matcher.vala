@@ -50,19 +50,26 @@ namespace DudesDock
 		
 		construct
 		{
+			pending_views = new Gee.HashSet<Bamf.View> ();
+			
+			// bamf only knows X11 windows, which a dock natively on Wayland can't control
+			if (!(Gdk.Display.get_default () is Gdk.X11.Display))
+				return;
+			
 			bamf_matcher = Bamf.Matcher.get_default ();
 			bamf_matcher.active_application_changed.connect_after (handle_active_application_changed);
 			bamf_matcher.active_window_changed.connect_after (handle_active_window_changed);
 			bamf_matcher.view_opened.connect_after (handle_view_opened);
 			bamf_matcher.view_closed.connect_after (handle_view_closed);
-			
-			pending_views = new Gee.HashSet<Bamf.View> ();
 		}
 		
 		~Matcher ()
 		{
 			foreach (var view in pending_views)
 				view.user_visible_changed.disconnect (handle_view_user_visible_changed);
+			
+			if (bamf_matcher == null)
+				return;
 			
 			bamf_matcher.active_application_changed.disconnect (handle_active_application_changed);
 			bamf_matcher.active_window_changed.disconnect (handle_active_window_changed);
@@ -118,8 +125,11 @@ namespace DudesDock
 		
 		public Gee.ArrayList<Bamf.Application> active_launchers ()
 		{
-			var apps = bamf_matcher.get_running_applications ();
 			var list = new Gee.ArrayList<Bamf.Application> ();
+			if (bamf_matcher == null)
+				return list;
+			
+			var apps = bamf_matcher.get_running_applications ();
 			
 			warn_if_fail (apps != null);
 			if (apps == null)
@@ -133,6 +143,9 @@ namespace DudesDock
 		
 		public Bamf.Application? app_for_uri (string uri)
 		{
+			if (bamf_matcher == null)
+				return null;
+			
 			string launcher;
 			try {
 				launcher = Filename.from_uri (uri);
@@ -150,6 +163,9 @@ namespace DudesDock
 		
 		public void set_favorites (Gee.ArrayList<string> favs)
 		{
+			if (bamf_matcher == null)
+				return;
+			
 			var paths = new string[favs.size];
 			
 			for (var i = 0; i < favs.size; i++)

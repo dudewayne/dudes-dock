@@ -44,3 +44,50 @@ dudes_dock_compat_gtk_widget_path_iter_set_object_name (GtkWidgetPath *path, gin
 	}
 }
 G_GNUC_END_IGNORE_DEPRECATIONS
+
+/* Whether the Wayland compositor of this session offers the layer-shell protocol.
+ * Asked before GTK opens a display, to choose between Wayland and XWayland. */
+#ifdef HAVE_LAYER_SHELL
+#include <string.h>
+#include <wayland-client.h>
+
+static void
+layer_shell_probe_global (void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version)
+{
+	if (strcmp (interface, "zwlr_layer_shell_v1") == 0)
+		*((gboolean *) data) = TRUE;
+}
+
+static void
+layer_shell_probe_global_remove (void *data, struct wl_registry *registry, uint32_t name)
+{
+}
+
+static const struct wl_registry_listener layer_shell_probe_listener = {
+	layer_shell_probe_global,
+	layer_shell_probe_global_remove,
+};
+
+gboolean
+dudes_dock_compat_wayland_has_layer_shell (void)
+{
+	gboolean found = FALSE;
+	struct wl_display *display = wl_display_connect (NULL);
+	if (display == NULL)
+		return FALSE;
+	
+	struct wl_registry *registry = wl_display_get_registry (display);
+	wl_registry_add_listener (registry, &layer_shell_probe_listener, &found);
+	wl_display_roundtrip (display);
+	wl_registry_destroy (registry);
+	wl_display_disconnect (display);
+	
+	return found;
+}
+#else
+gboolean
+dudes_dock_compat_wayland_has_layer_shell (void)
+{
+	return FALSE;
+}
+#endif

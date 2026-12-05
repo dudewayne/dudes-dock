@@ -308,13 +308,8 @@ namespace DudesDock
 			assert (exec_name != null);
 			assert (app_dbus != null);
 			
-			// The dock places itself, reserves space and watches windows with X11, which
-			// Wayland compositors don't offer to clients; there it runs through XWayland
-			if (environment_has_wayland_compositor ()) {
-				Gdk.set_allowed_backends ("x11");
-				if (Environment.get_variable ("DISPLAY") == null)
-					critical ("This Wayland session has no XWayland, which Dudes Dock needs to run.");
-			}
+			// Wayland or XWayland, before GTK opens the display
+			environment_choose_display_backend ();
 			
 			base.startup ();
 			// GTK binds its texts to the desktop's language while it starts
@@ -347,21 +342,23 @@ namespace DudesDock
 			internal_quarks_initialize ();
 			environment_initialize ();
 			
-			if (!(Gdk.Display.get_default () is Gdk.X11.Display)) {
-				critical ("Only X11 displays are supported.");
+			if (environment_is_native_wayland ()) {
+				message ("+ Running natively on Wayland, without a window list");
+			} else if (!(Gdk.Display.get_default () is Gdk.X11.Display)) {
+				critical ("Only X11 displays and Wayland with layer-shell are supported.");
 				quit ();
 				return;
-			}
-			
-			if (environment_has_wayland_compositor ())
+			} else if (environment_has_wayland_compositor ()) {
 				message ("+ Running through XWayland, only X11 windows are visible");
+			}
 			
 			Migration.take_over_dudes_plank (exec_name, program_name, app_icon);
 			Paths.initialize (exec_name, build_pkg_data_dir);
 			WindowControl.initialize ();
 			DockletManager.get_default ().load_docklets ();
 			
-			if (start_bamf ()) {
+			// Natively on Wayland there are no X11 windows for bamf to match
+			if (environment_is_native_wayland () || start_bamf ()) {
 				finish_startup ();
 				return;
 			}

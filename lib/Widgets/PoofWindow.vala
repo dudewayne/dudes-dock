@@ -52,6 +52,7 @@ namespace DudesDock
 		public PoofWindow ()
 		{
 			GLib.Object (type: Gtk.WindowType.TOPLEVEL, type_hint: Gdk.WindowTypeHint.DOCK);
+			LayerShell.init_popup (this);
 		}
 		
 		construct
@@ -100,8 +101,7 @@ namespace DudesDock
 			start_time = GLib.get_monotonic_time ();
 			frame_time = start_time;
 						
-			show ();
-			move (x - (poof_size / 2), y - (poof_size / 2));
+			LayerShell.show_at (this, x - (poof_size / 2), y - (poof_size / 2));
 
 			animation_timer_id = Gdk.threads_add_timeout (30, () => {
 				frame_time = GLib.get_monotonic_time ();

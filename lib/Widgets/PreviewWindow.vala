@@ -214,7 +214,9 @@ namespace DudesDock
 
 		public PreviewWindow (DockController controller)
 		{
-			GLib.Object (type: Gtk.WindowType.POPUP, type_hint: Gdk.WindowTypeHint.TOOLTIP);
+			GLib.Object (type: (environment_is_native_wayland () ? Gtk.WindowType.TOPLEVEL : Gtk.WindowType.POPUP),
+				type_hint: Gdk.WindowTypeHint.TOOLTIP);
+			LayerShell.init_popup (this);
 			this.controller = controller;
 			controller.prefs.notify["WindowPreviews"].connect (handle_prefs_changed);
 		}
@@ -519,7 +521,7 @@ namespace DudesDock
 			x = x.clamp (monitor.x, monitor.x + monitor.width - width);
 			y = y.clamp (monitor.y, monitor.y + monitor.height - height);
 
-			move (x, y);
+			LayerShell.move (this, x, y);
 		}
 
 		/**

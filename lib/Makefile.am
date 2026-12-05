@@ -113,6 +113,7 @@ libdudesdock_la_VALASOURCES = \
 	Widgets/CompositedWindow.vala \
 	Widgets/DockWindow.vala \
 	Widgets/HoverWindow.vala \
+	Widgets/LayerShell.vala \
 	Widgets/PoofWindow.vala \
 	Widgets/PreferencesWindow.vala \
 	Widgets/PreviewWindow.vala \

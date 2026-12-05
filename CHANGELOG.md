@@ -18,6 +18,11 @@ called Dudes Plank.
   Wayland*, instead of refusing to start. It only sees X11 applications there;
   see the README. It starts bamfdaemon as an X11 client itself, which crashes
   when D-Bus starts it in a Wayland session.
+- The dock runs natively on Wayland compositors with the layer-shell protocol,
+  e.g. sway, labwc, Hyprland, KDE Plasma and COSMIC: placed on any edge and
+  monitor, reserving its space, with menus, tooltips and drag and drop. Without
+  access to other windows there it shows launchers and docklets only; see the
+  README. Building needs gtk-layer-shell for this (optional).
 
 ### Changed
 

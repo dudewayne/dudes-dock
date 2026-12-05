@@ -807,6 +807,9 @@ namespace DudesDock
 			view_docklets.item_activated.connect (view_item_activated);
 			
 			foreach (var docklet in DockletManager.get_default ().list_docklets ()) {
+				// e.g. the workspaces natively on Wayland
+				if (!docklet.is_supported ())
+					continue;
 				var pixbuf = DrawingService.load_icon (docklet.get_icon (), 48, 48);
 				model_docklets.add (docklet.get_id (), docklet.get_name (), docklet.get_description (), docklet.get_icon (), pixbuf);
 			}

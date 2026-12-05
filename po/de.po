@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
 "Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
-"POT-Creation-Date: 2026-12-04 22:33+0100\n"
+"POT-Creation-Date: 2026-12-04 23:31+0100\n"
 "PO-Revision-Date: 2026-12-04 21:52+0100\n"
 "Last-Translator: Mike Gabriel <Unknown>\n"
 "Language-Team: German <de@li.org>\n"
@@ -28,21 +28,36 @@ msgstr "Ein Dock für deinen Desktop, mit Docklets und Themen"
 
 #: data/dudes-dock.appdata.xml.in:10
 msgid ""
-"Dudes Dock keeps your favourite applications at hand, shows the running ones with previews of their windows, and offers docklets such as a clock, volume control, media player, timer, network monitor, clipboard history and the trash."
+"Dudes Dock keeps your favourite applications at hand, shows the running ones "
+"with previews of their windows, and offers docklets such as a clock, volume "
+"control, media player, timer, network monitor, clipboard history and the "
+"trash."
 msgstr ""
-"Dudes Dock hält deine Lieblingsanwendungen griffbereit, zeigt die laufenden mit Vorschauen ihrer Fenster und bietet Docklets wie eine Uhr, Lautstärkeregler, Medienwiedergabe, Timer, Netzwerkmonitor, Zwischenablage-Verlauf und den Papierkorb."
+"Dudes Dock hält deine Lieblingsanwendungen griffbereit, zeigt die laufenden "
+"mit Vorschauen ihrer Fenster und bietet Docklets wie eine Uhr, "
+"Lautstärkeregler, Medienwiedergabe, Timer, Netzwerkmonitor, Zwischenablage-"
+"Verlauf und den Papierkorb."
 
 #: data/dudes-dock.appdata.xml.in:15
 msgid ""
-"The preferences let you set how it looks, where it sits and when it hides, and the theme editor lets you make a theme of your own while the dock shows every change. It remembers the icon size and zoom for each monitor and stays in place when monitors are plugged in or out."
+"The preferences let you set how it looks, where it sits and when it hides, "
+"and the theme editor lets you make a theme of your own while the dock shows "
+"every change. It remembers the icon size and zoom for each monitor and stays "
+"in place when monitors are plugged in or out."
 msgstr ""
-"In den Einstellungen legst du fest, wie es aussieht, wo es sitzt und wann es sich ausblendet, und mit dem Themen-Editor gestaltest du ein eigenes Thema, während das Dock jede Änderung sofort zeigt. Es merkt sich Symbolgröße und Vergrößerung für jeden Bildschirm und bleibt an seinem Platz, wenn Bildschirme angeschlossen oder getrennt werden."
+"In den Einstellungen legst du fest, wie es aussieht, wo es sitzt und wann es "
+"sich ausblendet, und mit dem Themen-Editor gestaltest du ein eigenes Thema, "
+"während das Dock jede Änderung sofort zeigt. Es merkt sich Symbolgröße und "
+"Vergrößerung für jeden Bildschirm und bleibt an seinem Platz, wenn "
+"Bildschirme angeschlossen oder getrennt werden."
 
 #: data/dudes-dock.appdata.xml.in:20
 msgid ""
-"Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and others."
+"Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and "
+"others."
 msgstr ""
-"Dudes Dock begann als Fork von Plank von Robert Dyer, Rico Tzschichholz und anderen."
+"Dudes Dock begann als Fork von Plank von Robert Dyer, Rico Tzschichholz und "
+"anderen."
 
 #: data/dudes-dock.appdata.xml.in:25
 msgid "dock"
@@ -137,9 +152,11 @@ msgstr "Für jeden Bildschirm merken"
 
 #: data/ui/preferences.ui:593
 msgid ""
-"Each monitor keeps its own icon size and zoom, used again when the dock is on it"
+"Each monitor keeps its own icon size and zoom, used again when the dock is "
+"on it"
 msgstr ""
-"Jeder Bildschirm behält seine eigene Symbolgröße und Vergrößerung, die wieder gilt, wenn das Dock auf ihm ist"
+"Jeder Bildschirm behält seine eigene Symbolgröße und Vergrößerung, die "
+"wieder gilt, wenn das Dock auf ihm ist"
 
 #: data/ui/preferences.ui:626 data/ui/preferences.ui:1099
 #: data/ui/preferences.ui:1470 data/ui/preferences.ui:1917
@@ -316,7 +333,8 @@ msgstr "Nur aktuelle Arbeitsfläche"
 #: data/ui/preferences.ui:1624
 msgid "Only show unpinned apps with a window on the current workspace"
 msgstr ""
-"Nicht angeheftete Anwendungen nur zeigen, wenn sie ein Fenster auf der aktuellen Arbeitsfläche haben"
+"Nicht angeheftete Anwendungen nur zeigen, wenn sie ein Fenster auf der "
+"aktuellen Arbeitsfläche haben"
 
 #: data/ui/preferences.ui:1673
 msgid "Pin when moved"
@@ -353,13 +371,16 @@ msgstr "Fenstervorschauen"
 #: data/ui/preferences.ui:1884
 msgid "Show a preview of each open window when the pointer is over an app"
 msgstr ""
-"Eine Vorschau jedes offenen Fensters zeigen, wenn der Mauszeiger über einer Anwendung ist"
+"Eine Vorschau jedes offenen Fensters zeigen, wenn der Mauszeiger über einer "
+"Anwendung ist"
 
 #: data/ui/preferences.ui:1959
 msgid ""
-"Docklets are small tools on the dock. Drag one onto the dock, or double-click it to add it."
+"Docklets are small tools on the dock. Drag one onto the dock, or double-"
+"click it to add it."
 msgstr ""
-"Docklets sind kleine Werkzeuge im Dock. Zieh eines auf das Dock oder doppelklicke es, um es hinzuzufügen."
+"Docklets sind kleine Werkzeuge im Dock. Zieh eines auf das Dock oder "
+"doppelklicke es, um es hinzuzufügen."
 
 #: data/ui/preferences.ui:2023
 msgid "Startup"
@@ -427,9 +448,11 @@ msgstr "Debug-Informationen"
 
 #: data/ui/preferences.ui:2426
 msgid ""
-"Copies details for a bug report to the clipboard: versions, desktop, settings and recent warnings"
+"Copies details for a bug report to the clipboard: versions, desktop, "
+"settings and recent warnings"
 msgstr ""
-"Kopiert Angaben für einen Fehlerbericht in die Zwischenablage: Versionen, Desktop, Einstellungen und letzte Warnungen"
+"Kopiert Angaben für einen Fehlerbericht in die Zwischenablage: Versionen, "
+"Desktop, Einstellungen und letzte Warnungen"
 
 #: data/ui/preferences.ui:2442 lib/Widgets/PreferencesWindow.vala:480
 msgid "Copy"
@@ -559,9 +582,11 @@ msgstr "Wechseldatenträger"
 
 #: docklets/Drives/DrivesDocklet.vala:41
 msgid ""
-"Shows USB sticks, memory cards and discs; click to open them, right-click to eject them."
+"Shows USB sticks, memory cards and discs; click to open them, right-click to "
+"eject them."
 msgstr ""
-"Zeigt USB-Sticks, Speicherkarten und Discs; klicken zum Öffnen, Rechtsklick zum Auswerfen."
+"Zeigt USB-Sticks, Speicherkarten und Discs; klicken zum Öffnen, Rechtsklick "
+"zum Auswerfen."
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:71
 msgid "Keep Awake is turned on in the dock"
@@ -618,9 +643,11 @@ msgstr "Wach bleiben"
 
 #: docklets/KeepAwake/KeepAwakeDocklet.vala:41
 msgid ""
-"Stops the screen from dimming and the computer from going to sleep while it is on."
+"Stops the screen from dimming and the computer from going to sleep while it "
+"is on."
 msgstr ""
-"Verhindert, solange es an ist, dass der Bildschirm dunkler wird und der Computer in den Ruhezustand geht."
+"Verhindert, solange es an ist, dass der Bildschirm dunkler wird und der "
+"Computer in den Ruhezustand geht."
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:380
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:492
@@ -675,7 +702,8 @@ msgstr "Medienwiedergabe"
 #: docklets/MediaPlayer/MediaPlayerDocklet.vala:41
 msgid "Shows what is playing; click to play or pause, scroll to skip."
 msgstr ""
-"Zeigt, was gerade läuft; klicken zum Abspielen oder Pausieren, scrollen zum Überspringen."
+"Zeigt, was gerade läuft; klicken zum Abspielen oder Pausieren, scrollen zum "
+"Überspringen."
 
 #: docklets/Network/NetworkDockItem.vala:191
 #, c-format
@@ -827,9 +855,11 @@ msgstr "Timer"
 
 #: docklets/Timer/TimerDocklet.vala:41
 msgid ""
-"Counts down and tells you when the time is up; click to start it, right-click to choose how long."
+"Counts down and tells you when the time is up; click to start it, right-"
+"click to choose how long."
 msgstr ""
-"Zählt rückwärts und sagt dir, wenn die Zeit um ist; klicken zum Starten, Rechtsklick, um die Dauer zu wählen."
+"Zählt rückwärts und sagt dir, wenn die Zeit um ist; klicken zum Starten, "
+"Rechtsklick, um die Dauer zu wählen."
 
 #: docklets/Trash/TrashDockItem.vala:87
 msgid "No items in Trash"
@@ -917,7 +947,11 @@ msgstr "Lautstärke"
 msgid "Shows the volume; scroll to change it, click to mute."
 msgstr "Zeigt die Lautstärke; scrollen zum Ändern, klicken zum Stummschalten."
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:77
+#: docklets/Workspaces/WorkspacesDockItem.vala:51
+msgid "Workspaces aren't available on Wayland"
+msgstr "Arbeitsflächen sind unter Wayland nicht verfügbar"
+
+#: docklets/Workspaces/WorkspacesDockItem.vala:90
 #: docklets/Workspaces/WorkspacesDocklet.vala:36
 msgid "Workspaces"
 msgstr "Arbeitsflächen"
@@ -925,17 +959,18 @@ msgstr "Arbeitsflächen"
 #: docklets/Workspaces/WorkspacesDocklet.vala:41
 msgid "Shows your workspaces; click or scroll to switch between them."
 msgstr ""
-"Zeigt deine Arbeitsflächen; klicken oder scrollen, um zwischen ihnen zu wechseln."
+"Zeigt deine Arbeitsflächen; klicken oder scrollen, um zwischen ihnen zu "
+"wechseln."
 
-#: lib/DragManager.vala:465 lib/Items/PlaceholderDockItem.vala:51
+#: lib/DragManager.vala:483 lib/Items/PlaceholderDockItem.vala:51
 msgid "Drop to add to dock"
 msgstr "Loslassen, um zum Dock hinzuzufügen"
 
-#: lib/Factories/AbstractMain.vala:547
+#: lib/Factories/AbstractMain.vala:600
 msgid "Website"
 msgstr "Webseite"
 
-#: lib/Factories/AbstractMain.vala:558 src/Main.vala:74
+#: lib/Factories/AbstractMain.vala:611 src/Main.vala:74
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -1023,7 +1058,8 @@ msgstr "Thema kopieren"
 msgid ""
 "“%s” comes with Dudes Dock and stays as it is. Name your own copy to edit:"
 msgstr ""
-"„%s“ gehört zu Dudes Dock und bleibt, wie es ist. Gib deiner Kopie zum Bearbeiten einen Namen:"
+"„%s“ gehört zu Dudes Dock und bleibt, wie es ist. Gib deiner Kopie zum "
+"Bearbeiten einen Namen:"
 
 #: lib/Widgets/PreferencesWindow.vala:708
 msgid "_Copy and Edit"
@@ -1081,7 +1117,8 @@ msgstr "Weitere Aktionen"
 #: lib/Widgets/ThemeEditor.vala:302
 msgid "Changes are saved right away; the dock shows them while you edit."
 msgstr ""
-"Änderungen werden sofort gespeichert; das Dock zeigt sie, während du bearbeitest."
+"Änderungen werden sofort gespeichert; das Dock zeigt sie, während du "
+"bearbeitest."
 
 #: lib/Widgets/ThemeEditor.vala:312
 msgid "Background"
@@ -1161,9 +1198,11 @@ msgstr "An den Enden"
 
 #: lib/Widgets/ThemeEditor.vala:330
 msgid ""
-"The space between the first and last icon and the ends of the dock, in percent of the icon size"
+"The space between the first and last icon and the ends of the dock, in "
+"percent of the icon size"
 msgstr ""
-"Der Abstand zwischen dem ersten und letzten Symbol und den Enden des Docks, in Prozent der Symbolgröße"
+"Der Abstand zwischen dem ersten und letzten Symbol und den Enden des Docks, "
+"in Prozent der Symbolgröße"
 
 #: lib/Widgets/ThemeEditor.vala:332
 msgid "Above the icons"
@@ -1171,9 +1210,11 @@ msgstr "Über den Symbolen"
 
 #: lib/Widgets/ThemeEditor.vala:332
 msgid ""
-"The space between the icons and the top of the background; below zero the icons stick out of it"
+"The space between the icons and the top of the background; below zero the "
+"icons stick out of it"
 msgstr ""
-"Der Abstand zwischen den Symbolen und der Oberkante des Hintergrunds; unter null ragen die Symbole heraus"
+"Der Abstand zwischen den Symbolen und der Oberkante des Hintergrunds; unter "
+"null ragen die Symbole heraus"
 
 #: lib/Widgets/ThemeEditor.vala:334
 msgid "Below the icons"
@@ -1219,7 +1260,8 @@ msgstr "Farbe der Zähler"
 msgid ""
 "The colour of counters on icons; fully transparent uses the desktop's colour"
 msgstr ""
-"Die Farbe von Zählern auf Symbolen; völlig transparent verwendet die Farbe des Desktops"
+"Die Farbe von Zählern auf Symbolen; völlig transparent verwendet die Farbe "
+"des Desktops"
 
 #: lib/Widgets/ThemeEditor.vala:346
 msgid "Urgent colour shift"
@@ -1227,9 +1269,11 @@ msgstr "Farbverschiebung bei Dringlichkeit"
 
 #: lib/Widgets/ThemeEditor.vala:346
 msgid ""
-"How far the colour of badges and the urgent glow is turned on the colour wheel"
+"How far the colour of badges and the urgent glow is turned on the colour "
+"wheel"
 msgstr ""
-"Wie weit die Farbe der Zähler und des Dringlichkeitsleuchtens auf dem Farbkreis gedreht wird"
+"Wie weit die Farbe der Zähler und des Dringlichkeitsleuchtens auf dem "
+"Farbkreis gedreht wird"
 
 #: lib/Widgets/ThemeEditor.vala:348
 msgid "Urgent glow"
@@ -1237,9 +1281,11 @@ msgstr "Dringlichkeitsleuchten"
 
 #: lib/Widgets/ThemeEditor.vala:348
 msgid ""
-"The glow of an application that needs attention while the dock is hidden, in percent of the icon size"
+"The glow of an application that needs attention while the dock is hidden, in "
+"percent of the icon size"
 msgstr ""
-"Das Leuchten einer Anwendung, die Aufmerksamkeit braucht, während das Dock ausgeblendet ist, in Prozent der Symbolgröße"
+"Das Leuchten einer Anwendung, die Aufmerksamkeit braucht, während das Dock "
+"ausgeblendet ist, in Prozent der Symbolgröße"
 
 #: lib/Widgets/ThemeEditor.vala:351
 msgid "Zoom"
@@ -1248,7 +1294,8 @@ msgstr "Vergrößerung"
 #: lib/Widgets/ThemeEditor.vala:352
 msgid "Icons grow under the pointer; picking the theme applies it to the dock"
 msgstr ""
-"Symbole wachsen unter dem Mauszeiger; das Wählen des Themas überträgt dies auf das Dock"
+"Symbole wachsen unter dem Mauszeiger; das Wählen des Themas überträgt dies "
+"auf das Dock"
 
 #: lib/Widgets/ThemeEditor.vala:357
 msgid "Zoom level"
@@ -1287,7 +1334,8 @@ msgstr "Hüpfen bei Dringlichkeit"
 msgid ""
 "How high an icon bounces when its application needs attention, in icon sizes"
 msgstr ""
-"Wie hoch ein Symbol hüpft, wenn seine Anwendung Aufmerksamkeit braucht, in Symbolgrößen"
+"Wie hoch ein Symbol hüpft, wenn seine Anwendung Aufmerksamkeit braucht, in "
+"Symbolgrößen"
 
 #: lib/Widgets/ThemeEditor.vala:378
 msgid "Urgent bounce time"
@@ -1377,9 +1425,11 @@ msgstr "Hintergrund gleitet zuerst"
 
 #: lib/Widgets/ThemeEditor.vala:404
 msgid ""
-"The background and the icons hide at different speeds and reach the screen edge together"
+"The background and the icons hide at different speeds and reach the screen "
+"edge together"
 msgstr ""
-"Hintergrund und Symbole blenden unterschiedlich schnell aus und erreichen den Bildschirmrand gleichzeitig"
+"Hintergrund und Symbole blenden unterschiedlich schnell aus und erreichen "
+"den Bildschirmrand gleichzeitig"
 
 #: lib/Widgets/ThemeEditor.vala:427
 #, c-format

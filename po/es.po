@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
 "Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
-"POT-Creation-Date: 2026-12-04 22:33+0100\n"
+"POT-Creation-Date: 2026-12-04 23:31+0100\n"
 "PO-Revision-Date: 2026-12-04 21:54+0100\n"
 "Last-Translator: Rico Tzschichholz <Unknown>\n"
 "Language-Team: Spanish <es@li.org>\n"
@@ -30,21 +30,35 @@ msgstr "Un dock para tu escritorio, con docklets y temas"
 
 #: data/dudes-dock.appdata.xml.in:10
 msgid ""
-"Dudes Dock keeps your favourite applications at hand, shows the running ones with previews of their windows, and offers docklets such as a clock, volume control, media player, timer, network monitor, clipboard history and the trash."
+"Dudes Dock keeps your favourite applications at hand, shows the running ones "
+"with previews of their windows, and offers docklets such as a clock, volume "
+"control, media player, timer, network monitor, clipboard history and the "
+"trash."
 msgstr ""
-"Dudes Dock mantiene tus aplicaciones favoritas a mano, muestra las que están abiertas con vistas previas de sus ventanas y ofrece docklets como un reloj, control de volumen, reproductor multimedia, temporizador, monitor de red, historial del portapapeles y la papelera."
+"Dudes Dock mantiene tus aplicaciones favoritas a mano, muestra las que están "
+"abiertas con vistas previas de sus ventanas y ofrece docklets como un reloj, "
+"control de volumen, reproductor multimedia, temporizador, monitor de red, "
+"historial del portapapeles y la papelera."
 
 #: data/dudes-dock.appdata.xml.in:15
 msgid ""
-"The preferences let you set how it looks, where it sits and when it hides, and the theme editor lets you make a theme of your own while the dock shows every change. It remembers the icon size and zoom for each monitor and stays in place when monitors are plugged in or out."
+"The preferences let you set how it looks, where it sits and when it hides, "
+"and the theme editor lets you make a theme of your own while the dock shows "
+"every change. It remembers the icon size and zoom for each monitor and stays "
+"in place when monitors are plugged in or out."
 msgstr ""
-"En las preferencias eliges cómo se ve, dónde se coloca y cuándo se oculta, y con el editor de temas creas un tema propio mientras el dock muestra cada cambio. Recuerda el tamaño de los iconos y la ampliación para cada monitor y se queda en su sitio cuando se conectan o desconectan monitores."
+"En las preferencias eliges cómo se ve, dónde se coloca y cuándo se oculta, y "
+"con el editor de temas creas un tema propio mientras el dock muestra cada "
+"cambio. Recuerda el tamaño de los iconos y la ampliación para cada monitor y "
+"se queda en su sitio cuando se conectan o desconectan monitores."
 
 #: data/dudes-dock.appdata.xml.in:20
 msgid ""
-"Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and others."
+"Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and "
+"others."
 msgstr ""
-"Dudes Dock empezó como una bifurcación de Plank, de Robert Dyer, Rico Tzschichholz y otros."
+"Dudes Dock empezó como una bifurcación de Plank, de Robert Dyer, Rico "
+"Tzschichholz y otros."
 
 #: data/dudes-dock.appdata.xml.in:25
 msgid "dock"
@@ -139,9 +153,11 @@ msgstr "Recordar para cada monitor"
 
 #: data/ui/preferences.ui:593
 msgid ""
-"Each monitor keeps its own icon size and zoom, used again when the dock is on it"
+"Each monitor keeps its own icon size and zoom, used again when the dock is "
+"on it"
 msgstr ""
-"Cada monitor conserva su propio tamaño de iconos y ampliación, que se vuelven a usar cuando el dock está en él"
+"Cada monitor conserva su propio tamaño de iconos y ampliación, que se "
+"vuelven a usar cuando el dock está en él"
 
 #: data/ui/preferences.ui:626 data/ui/preferences.ui:1099
 #: data/ui/preferences.ui:1470 data/ui/preferences.ui:1917
@@ -317,7 +333,8 @@ msgstr "Solo el área de trabajo actual"
 #: data/ui/preferences.ui:1624
 msgid "Only show unpinned apps with a window on the current workspace"
 msgstr ""
-"Mostrar las aplicaciones no ancladas solo si tienen una ventana en el área de trabajo actual"
+"Mostrar las aplicaciones no ancladas solo si tienen una ventana en el área "
+"de trabajo actual"
 
 #: data/ui/preferences.ui:1673
 msgid "Pin when moved"
@@ -354,13 +371,16 @@ msgstr "Vistas previas de ventanas"
 #: data/ui/preferences.ui:1884
 msgid "Show a preview of each open window when the pointer is over an app"
 msgstr ""
-"Mostrar una vista previa de cada ventana abierta cuando el puntero está sobre una aplicación"
+"Mostrar una vista previa de cada ventana abierta cuando el puntero está "
+"sobre una aplicación"
 
 #: data/ui/preferences.ui:1959
 msgid ""
-"Docklets are small tools on the dock. Drag one onto the dock, or double-click it to add it."
+"Docklets are small tools on the dock. Drag one onto the dock, or double-"
+"click it to add it."
 msgstr ""
-"Los docklets son pequeñas herramientas en el dock. Arrastra uno al dock o haz doble clic en él para añadirlo."
+"Los docklets son pequeñas herramientas en el dock. Arrastra uno al dock o "
+"haz doble clic en él para añadirlo."
 
 #: data/ui/preferences.ui:2023
 msgid "Startup"
@@ -429,9 +449,11 @@ msgstr "Información de depuración"
 
 #: data/ui/preferences.ui:2426
 msgid ""
-"Copies details for a bug report to the clipboard: versions, desktop, settings and recent warnings"
+"Copies details for a bug report to the clipboard: versions, desktop, "
+"settings and recent warnings"
 msgstr ""
-"Copia al portapapeles datos para un informe de errores: versiones, escritorio, ajustes y avisos recientes"
+"Copia al portapapeles datos para un informe de errores: versiones, "
+"escritorio, ajustes y avisos recientes"
 
 #: data/ui/preferences.ui:2442 lib/Widgets/PreferencesWindow.vala:480
 msgid "Copy"
@@ -561,9 +583,11 @@ msgstr "Unidades extraíbles"
 
 #: docklets/Drives/DrivesDocklet.vala:41
 msgid ""
-"Shows USB sticks, memory cards and discs; click to open them, right-click to eject them."
+"Shows USB sticks, memory cards and discs; click to open them, right-click to "
+"eject them."
 msgstr ""
-"Muestra memorias USB, tarjetas de memoria y discos; haz clic para abrirlos y clic derecho para expulsarlos."
+"Muestra memorias USB, tarjetas de memoria y discos; haz clic para abrirlos y "
+"clic derecho para expulsarlos."
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:71
 msgid "Keep Awake is turned on in the dock"
@@ -620,9 +644,11 @@ msgstr "Mantener despierto"
 
 #: docklets/KeepAwake/KeepAwakeDocklet.vala:41
 msgid ""
-"Stops the screen from dimming and the computer from going to sleep while it is on."
+"Stops the screen from dimming and the computer from going to sleep while it "
+"is on."
 msgstr ""
-"Mientras está activado, impide que la pantalla se oscurezca y que el equipo se suspenda."
+"Mientras está activado, impide que la pantalla se oscurezca y que el equipo "
+"se suspenda."
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:380
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:492
@@ -677,7 +703,8 @@ msgstr "Reproductor multimedia"
 #: docklets/MediaPlayer/MediaPlayerDocklet.vala:41
 msgid "Shows what is playing; click to play or pause, scroll to skip."
 msgstr ""
-"Muestra lo que suena; haz clic para reproducir o pausar y desplaza para saltar."
+"Muestra lo que suena; haz clic para reproducir o pausar y desplaza para "
+"saltar."
 
 #: docklets/Network/NetworkDockItem.vala:191
 #, c-format
@@ -754,7 +781,8 @@ msgstr "Temperatura de la CPU"
 #: docklets/Temperature/TemperatureDocklet.vala:41
 msgid "Shows how warm the processor is, and how fast the fan turns."
 msgstr ""
-"Muestra lo caliente que está el procesador y a qué velocidad gira el ventilador."
+"Muestra lo caliente que está el procesador y a qué velocidad gira el "
+"ventilador."
 
 #: docklets/Timer/TimerDockItem.vala:168
 msgid "Time is up"
@@ -828,9 +856,11 @@ msgstr "Temporizador"
 
 #: docklets/Timer/TimerDocklet.vala:41
 msgid ""
-"Counts down and tells you when the time is up; click to start it, right-click to choose how long."
+"Counts down and tells you when the time is up; click to start it, right-"
+"click to choose how long."
 msgstr ""
-"Cuenta atrás y te avisa cuando se acaba el tiempo; haz clic para iniciarlo y clic derecho para elegir la duración."
+"Cuenta atrás y te avisa cuando se acaba el tiempo; haz clic para iniciarlo y "
+"clic derecho para elegir la duración."
 
 #: docklets/Trash/TrashDockItem.vala:87
 msgid "No items in Trash"
@@ -918,7 +948,11 @@ msgstr "Volumen"
 msgid "Shows the volume; scroll to change it, click to mute."
 msgstr "Muestra el volumen; desplaza para cambiarlo y haz clic para silenciar."
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:77
+#: docklets/Workspaces/WorkspacesDockItem.vala:51
+msgid "Workspaces aren't available on Wayland"
+msgstr "Las áreas de trabajo no están disponibles en Wayland"
+
+#: docklets/Workspaces/WorkspacesDockItem.vala:90
 #: docklets/Workspaces/WorkspacesDocklet.vala:36
 msgid "Workspaces"
 msgstr "Áreas de trabajo"
@@ -928,15 +962,15 @@ msgid "Shows your workspaces; click or scroll to switch between them."
 msgstr ""
 "Muestra tus áreas de trabajo; haz clic o desplaza para cambiar entre ellas."
 
-#: lib/DragManager.vala:465 lib/Items/PlaceholderDockItem.vala:51
+#: lib/DragManager.vala:483 lib/Items/PlaceholderDockItem.vala:51
 msgid "Drop to add to dock"
 msgstr "Suelta para añadir al dock"
 
-#: lib/Factories/AbstractMain.vala:547
+#: lib/Factories/AbstractMain.vala:600
 msgid "Website"
 msgstr "Sitio web"
 
-#: lib/Factories/AbstractMain.vala:558 src/Main.vala:74
+#: lib/Factories/AbstractMain.vala:611 src/Main.vala:74
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -1036,7 +1070,8 @@ msgstr "Copiar el tema"
 msgid ""
 "“%s” comes with Dudes Dock and stays as it is. Name your own copy to edit:"
 msgstr ""
-"«%s» viene con Dudes Dock y se queda como está. Pon un nombre a tu copia para editarla:"
+"«%s» viene con Dudes Dock y se queda como está. Pon un nombre a tu copia "
+"para editarla:"
 
 #: lib/Widgets/PreferencesWindow.vala:708
 msgid "_Copy and Edit"
@@ -1116,7 +1151,8 @@ msgstr "Color inferior"
 msgid ""
 "The colour of the background at the screen edge, blended into the top colour"
 msgstr ""
-"El color del fondo junto al borde de la pantalla, fundido con el color superior"
+"El color del fondo junto al borde de la pantalla, fundido con el color "
+"superior"
 
 #: lib/Widgets/ThemeEditor.vala:317
 msgid "Outline colour"
@@ -1174,9 +1210,11 @@ msgstr "En los extremos"
 
 #: lib/Widgets/ThemeEditor.vala:330
 msgid ""
-"The space between the first and last icon and the ends of the dock, in percent of the icon size"
+"The space between the first and last icon and the ends of the dock, in "
+"percent of the icon size"
 msgstr ""
-"El espacio entre el primer y el último icono y los extremos del dock, en porcentaje del tamaño de los iconos"
+"El espacio entre el primer y el último icono y los extremos del dock, en "
+"porcentaje del tamaño de los iconos"
 
 #: lib/Widgets/ThemeEditor.vala:332
 msgid "Above the icons"
@@ -1184,9 +1222,11 @@ msgstr "Sobre los iconos"
 
 #: lib/Widgets/ThemeEditor.vala:332
 msgid ""
-"The space between the icons and the top of the background; below zero the icons stick out of it"
+"The space between the icons and the top of the background; below zero the "
+"icons stick out of it"
 msgstr ""
-"El espacio entre los iconos y la parte superior del fondo; por debajo de cero los iconos sobresalen"
+"El espacio entre los iconos y la parte superior del fondo; por debajo de "
+"cero los iconos sobresalen"
 
 #: lib/Widgets/ThemeEditor.vala:334
 msgid "Below the icons"
@@ -1215,7 +1255,8 @@ msgstr "Tamaño de los indicadores"
 #: lib/Widgets/ThemeEditor.vala:340
 msgid "The dots under running applications, in percent of the icon size"
 msgstr ""
-"Los puntos bajo las aplicaciones abiertas, en porcentaje del tamaño de los iconos"
+"Los puntos bajo las aplicaciones abiertas, en porcentaje del tamaño de los "
+"iconos"
 
 #: lib/Widgets/ThemeEditor.vala:342
 msgid "Icon shadow"
@@ -1233,7 +1274,8 @@ msgstr "Color de los contadores"
 msgid ""
 "The colour of counters on icons; fully transparent uses the desktop's colour"
 msgstr ""
-"El color de los contadores sobre los iconos; totalmente transparente usa el color del escritorio"
+"El color de los contadores sobre los iconos; totalmente transparente usa el "
+"color del escritorio"
 
 #: lib/Widgets/ThemeEditor.vala:346
 msgid "Urgent colour shift"
@@ -1241,9 +1283,11 @@ msgstr "Cambio de color urgente"
 
 #: lib/Widgets/ThemeEditor.vala:346
 msgid ""
-"How far the colour of badges and the urgent glow is turned on the colour wheel"
+"How far the colour of badges and the urgent glow is turned on the colour "
+"wheel"
 msgstr ""
-"Cuánto se gira en la rueda de color el color de los contadores y del brillo urgente"
+"Cuánto se gira en la rueda de color el color de los contadores y del brillo "
+"urgente"
 
 #: lib/Widgets/ThemeEditor.vala:348
 msgid "Urgent glow"
@@ -1251,9 +1295,11 @@ msgstr "Brillo urgente"
 
 #: lib/Widgets/ThemeEditor.vala:348
 msgid ""
-"The glow of an application that needs attention while the dock is hidden, in percent of the icon size"
+"The glow of an application that needs attention while the dock is hidden, in "
+"percent of the icon size"
 msgstr ""
-"El brillo de una aplicación que requiere atención mientras el dock está oculto, en porcentaje del tamaño de los iconos"
+"El brillo de una aplicación que requiere atención mientras el dock está "
+"oculto, en porcentaje del tamaño de los iconos"
 
 #: lib/Widgets/ThemeEditor.vala:351
 msgid "Zoom"
@@ -1286,7 +1332,8 @@ msgstr "Rebote al iniciar"
 #: lib/Widgets/ThemeEditor.vala:372
 msgid "How high an icon bounces when its application starts, in icon sizes"
 msgstr ""
-"Lo alto que rebota un icono cuando su aplicación se inicia, en tamaños de icono"
+"Lo alto que rebota un icono cuando su aplicación se inicia, en tamaños de "
+"icono"
 
 #: lib/Widgets/ThemeEditor.vala:374
 msgid "Launch bounce time"
@@ -1300,7 +1347,8 @@ msgstr "Rebote urgente"
 msgid ""
 "How high an icon bounces when its application needs attention, in icon sizes"
 msgstr ""
-"Lo alto que rebota un icono cuando su aplicación requiere atención, en tamaños de icono"
+"Lo alto que rebota un icono cuando su aplicación requiere atención, en "
+"tamaños de icono"
 
 #: lib/Widgets/ThemeEditor.vala:378
 msgid "Urgent bounce time"
@@ -1362,7 +1410,8 @@ msgstr "La duración de un pulso del brillo urgente"
 #, no-c-format
 msgid "Below 100% the dock fades to this opacity instead of sliding away"
 msgstr ""
-"Por debajo del 100 % el dock se desvanece hasta esta opacidad en lugar de deslizarse"
+"Por debajo del 100 % el dock se desvanece hasta esta opacidad en lugar de "
+"deslizarse"
 
 #: lib/Widgets/ThemeEditor.vala:398
 msgid "Opacity when hidden"
@@ -1390,9 +1439,11 @@ msgstr "El fondo se desliza primero"
 
 #: lib/Widgets/ThemeEditor.vala:404
 msgid ""
-"The background and the icons hide at different speeds and reach the screen edge together"
+"The background and the icons hide at different speeds and reach the screen "
+"edge together"
 msgstr ""
-"El fondo y los iconos se ocultan a distinta velocidad y llegan juntos al borde de la pantalla"
+"El fondo y los iconos se ocultan a distinta velocidad y llegan juntos al "
+"borde de la pantalla"
 
 #: lib/Widgets/ThemeEditor.vala:427
 #, c-format

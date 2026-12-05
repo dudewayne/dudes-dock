@@ -43,7 +43,8 @@ namespace DudesDock
 		
 		protected override AnimationType on_clicked (PopupButton button, Gdk.ModifierType mod, uint32 event_time)
 		{
-			if (button == PopupButton.LEFT) {
+			// Wayland offers the dock no way to show the desktop
+			if (button == PopupButton.LEFT && !environment_is_native_wayland ()) {
 				unowned Wnck.Screen screen = Wnck.Screen.get_default ();
 				screen.toggle_showing_desktop (!screen.get_showing_desktop ());
 				return AnimationType.BOUNCE;
