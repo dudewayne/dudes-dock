@@ -1,0 +1,13 @@
+# Proposes a pull request when a new version of an action used by the workflows comes out.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # All of them in one pull request
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Update GitHub Actions:"
