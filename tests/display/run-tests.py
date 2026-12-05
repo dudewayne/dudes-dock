@@ -1591,7 +1591,7 @@ SCENARIOS += [("language", language, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
-SCENARIOS += [("panel grows later, " + p, panel_grows, (p,), "xephyr") for p in ("right", "left")]
+SCENARIOS += [("panel grows later, " + p, panel_grows, (p,), "xephyr") for p in ("right", "left", "bottom")]
 SCENARIOS += [("monitors %s/%s/%s" % (p, m, h), monitors, (p, m, h), "xorg")
               for p, m, h in (("bottom", "primary", "intelligent"), ("right", "primary", "intelligent"),
                               ("left", "primary", "intelligent"), ("bottom", "external", "intelligent"),

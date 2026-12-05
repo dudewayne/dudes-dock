@@ -246,8 +246,9 @@ namespace DudesDock
 			var old_monitor_geo = monitor_geo;
 			monitor_geo = get_current_monitor_geo (controller.window.get_screen ());
 			
-			// Our own struts only move the workarea's side on our edge
-			if (keep_own_edge) {
+			// Our own struts only move the workarea's side on our edge, which then comes
+			// from the struts of the other windows, e.g. a panel there that got higher
+			if (keep_own_edge && !set_own_edge_from_struts (controller.window.get_screen ())) {
 				if (is_horizontal_dock ()) {
 					monitor_geo.y = old_monitor_geo.y;
 					monitor_geo.height = old_monitor_geo.height;
@@ -281,6 +282,137 @@ namespace DudesDock
 #if HAVE_BARRIERS
 			controller.hide_manager.update_barrier ();
 #endif
+		}
+		
+		/**
+		 * Sets the side of monitor_geo on the dock's edge to where the struts of
+		 * the other windows on that edge leave it, as the workarea includes our own.
+		 *
+		 * @return false if the struts can't be read, e.g. not on X11
+		 */
+		bool set_own_edge_from_struts (Gdk.Screen screen)
+		{
+			unowned Gdk.X11.Display? gdk_display = (screen.get_display () as Gdk.X11.Display);
+			unowned Gdk.X11.Window? own_window = (controller.window.get_window () as Gdk.X11.Window);
+			// GNOME's docks place themselves over the whole monitor
+			if (gdk_display == null || own_window == null
+				|| environment_is_session_desktop (XdgSessionDesktop.GNOME | XdgSessionDesktop.UBUNTU))
+				return false;
+			
+			unowned X.Display display = gdk_display.get_xdisplay ();
+			var root = display.default_root_window ();
+			var client_list = read_cardinals (display, root, "_NET_CLIENT_LIST", X.XA_WINDOW);
+			if (client_list == null)
+				return false;
+			
+			// Struts are in device pixels from the edges of the whole screen
+			var scale = controller.window.get_scale_factor ();
+			var root_width = screen.get_width () * scale;
+			var root_height = screen.get_height () * scale;
+			Gdk.Rectangle monitor;
+			screen.get_monitor_geometry (find_monitor_number (screen, controller.prefs.Monitor), out monitor);
+			int mon_x = monitor.x * scale, mon_y = monitor.y * scale;
+			int mon_right = mon_x + monitor.width * scale, mon_bottom = mon_y + monitor.height * scale;
+			
+			// How far the edge comes in, starting at the monitor's own edge
+			int edge;
+			switch (Position) {
+			case Gtk.PositionType.TOP:
+				edge = mon_y;
+				break;
+			case Gtk.PositionType.LEFT:
+				edge = mon_x;
+				break;
+			case Gtk.PositionType.RIGHT:
+				edge = mon_right;
+				break;
+			default:
+				edge = mon_bottom;
+				break;
+			}
+			
+			var own_xid = (ulong) own_window.get_xid ();
+			gdk_display.error_trap_push ();
+			foreach (var client in client_list) {
+				if (client == own_xid)
+					continue;
+				
+				// left, right, top, bottom, then the start and end of each along its edge
+				var strut = read_cardinals (display, (X.Window) client, "_NET_WM_STRUT_PARTIAL", X.XA_CARDINAL);
+				if (strut == null || strut.length < 12) {
+					var simple = read_cardinals (display, (X.Window) client, "_NET_WM_STRUT", X.XA_CARDINAL);
+					if (simple == null || simple.length < 4)
+						continue;
+					strut = { simple[0], simple[1], simple[2], simple[3], 0, root_height - 1, 0, root_height - 1, 0, root_width - 1, 0, root_width - 1 };
+				}
+				
+				switch (Position) {
+				case Gtk.PositionType.TOP:
+					if (strut[2] > 0 && overlaps ((int) strut[8], (int) strut[9], mon_x, mon_right))
+						edge = int.max (edge, (int) strut[2]);
+					break;
+				case Gtk.PositionType.LEFT:
+					if (strut[0] > 0 && overlaps ((int) strut[4], (int) strut[5], mon_y, mon_bottom))
+						edge = int.max (edge, (int) strut[0]);
+					break;
+				case Gtk.PositionType.RIGHT:
+					if (strut[1] > 0 && overlaps ((int) strut[6], (int) strut[7], mon_y, mon_bottom))
+						edge = int.min (edge, root_width - (int) strut[1]);
+					break;
+				default:
+					if (strut[3] > 0 && overlaps ((int) strut[10], (int) strut[11], mon_x, mon_right))
+						edge = int.min (edge, root_height - (int) strut[3]);
+					break;
+				}
+			}
+			gdk_display.error_trap_pop_ignored ();
+			
+			edge /= scale;
+			switch (Position) {
+			case Gtk.PositionType.TOP:
+				monitor_geo.height = monitor_geo.y + monitor_geo.height - edge;
+				monitor_geo.y = edge;
+				break;
+			case Gtk.PositionType.LEFT:
+				monitor_geo.width = monitor_geo.x + monitor_geo.width - edge;
+				monitor_geo.x = edge;
+				break;
+			case Gtk.PositionType.RIGHT:
+				monitor_geo.width = edge - monitor_geo.x;
+				break;
+			default:
+				monitor_geo.height = edge - monitor_geo.y;
+				break;
+			}
+			
+			return true;
+		}
+		
+		static bool overlaps (int start, int end, int from, int to)
+		{
+			return (start < to && end >= from);
+		}
+		
+		static ulong[]? read_cardinals (X.Display display, X.Window window, string name, X.Atom type)
+		{
+			X.Atom actual_type;
+			int actual_format;
+			ulong count, bytes_after;
+			void* data;
+			if (display.get_window_property (window, display.intern_atom (name, false), 0, 4096, false, type,
+				out actual_type, out actual_format, out count, out bytes_after, out data) != X.Success || data == null)
+				return null;
+			
+			ulong[]? result = null;
+			// Format 32 comes as C longs
+			if (actual_type == type && actual_format == 32) {
+				result = new ulong[count];
+				unowned ulong[] values = (ulong[]) data;
+				for (var i = 0; i < (int) count; i++)
+					result[i] = values[i];
+			}
+			X.free (data);
+			return result;
 		}
 		
 		/**
