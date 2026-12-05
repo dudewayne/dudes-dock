@@ -32,6 +32,11 @@ called Dudes Plank.
 - Natively on Wayland the dock's menus work with the keyboard, and the Desktop
   docklet minimizes all windows and brings them back on compositors with the
   wlr-foreign-toplevel protocol.
+- On KDE Plasma on Wayland the dock shows running apps too, with KWin's own
+  icons, and the hide modes that react to windows work as on X11, since KWin
+  tells where windows are. The Desktop docklet uses Plasma's "Show Desktop".
+  KWin allows this only to the installed dock, whose menu entry now starts
+  it by its full path.
 
 ### Changed
 

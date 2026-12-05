@@ -68,10 +68,12 @@ gschemas.compiled: Makefile $(gsettings_SCHEMAS:.xml=.valid)
 
 all-local: gschemas.compiled
 
-%.desktop: %.desktop.in
-	$(AM_V_GEN)$(MSGFMT) --desktop --keyword= --keyword=Name \
+%.desktop: %.desktop.in Makefile
+	$(AM_V_GEN)sed -e 's|@bindir[@]|$(bindir)|g' $< > $@.tmp && \
+	$(MSGFMT) --desktop --keyword= --keyword=Name \
 		--keyword=GenericName --keyword=Comment --keyword=Keywords \
-		--template $< -d $(top_srcdir)/po -o $@
+		--template $@.tmp -d $(top_srcdir)/po -o $@ && \
+	rm -f $@.tmp
 
 %.appdata.xml: %.appdata.xml.in
 	$(AM_V_GEN)$(MSGFMT) --xml --template $< -d $(top_srcdir)/po -o $@

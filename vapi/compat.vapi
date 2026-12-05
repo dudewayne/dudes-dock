@@ -59,8 +59,8 @@ namespace DudesDockCompat
 	public bool wayland_has_layer_shell ();
 }
 
-// The windows of a Wayland session, from the wlr-foreign-toplevel-management protocol
-[CCode (cheader_filename = "wlr-toplevels.h", lower_case_cprefix = "dudes_dock_compat_")]
+// The windows of a Wayland session, from wlr-foreign-toplevel-management or plasma-window-management
+[CCode (cheader_filename = "wayland-windows.h", lower_case_cprefix = "dudes_dock_compat_")]
 namespace DudesDockCompat
 {
 	[CCode (cname = "DudesDockCompatToplevelEvent", cprefix = "DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_", has_type_id = false)]
@@ -72,9 +72,14 @@ namespace DudesDockCompat
 		STATE,
 		DONE,
 		CLOSED,
-		PARENT
+		PARENT,
+		GEOMETRY,
+		ICON,
+		DESKTOP_ENTERED,
+		DESKTOP_LEFT,
+		SHOWING_DESKTOP
 	}
-
+	
 	[Flags]
 	[CCode (cname = "DudesDockCompatToplevelState", cprefix = "DUDES_DOCK_COMPAT_TOPLEVEL_STATE_", has_type_id = false)]
 	public enum ToplevelState
@@ -82,17 +87,29 @@ namespace DudesDockCompat
 		MAXIMIZED,
 		MINIMIZED,
 		ACTIVATED,
-		FULLSCREEN
+		FULLSCREEN,
+		URGENT,
+		ON_ALL_DESKTOPS,
+		SKIP
 	}
-
+	
+	[CCode (cname = "DudesDockCompatToplevelsProtocol", cprefix = "DUDES_DOCK_COMPAT_TOPLEVELS_", has_type_id = false)]
+	public enum ToplevelsProtocol
+	{
+		NONE,
+		WLR,
+		PLASMA
+	}
+	
 	[CCode (cname = "DudesDockCompatToplevelFunc")]
-	public delegate void ToplevelFunc (void* handle, ToplevelEvent event, string? text, uint state, void* parent);
-
-	public bool toplevels_start (ToplevelFunc func);
+	public delegate void ToplevelFunc (void* handle, ToplevelEvent event, string? text, uint state, void* parent, Gdk.Rectangle? rect);
+	
+	public ToplevelsProtocol toplevels_start (ToplevelFunc func);
 	public void toplevel_activate (void* handle);
 	public void toplevel_set_minimized (void* handle, bool minimized);
 	public void toplevel_close (void* handle);
 	public void toplevel_set_rectangle (void* handle, Gdk.Window? window, int x, int y, int width, int height);
+	public bool toplevels_show_desktop (bool show);
 }
 
 [CCode (cheader_filename = "X11/Xlib.h")]

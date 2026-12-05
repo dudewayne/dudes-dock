@@ -17,3 +17,7 @@ See COPYING and COPYING.LGPL2.1 for the license terms.
 lib/protocol/wlr-foreign-toplevel-management-unstable-v1.xml is the protocol
 description from wlr-protocols, Copyright (C) 2018 Ilia Bozhinov, under the
 MIT-style license in that file.
+
+lib/protocol/plasma-window-management.xml is the protocol description from
+plasma-wayland-protocols, Copyright (C) 2013-2014 Pier Luigi Fiorini, under
+the GNU Lesser General Public License, version 2.1 or later.

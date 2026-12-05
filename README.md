@@ -69,8 +69,11 @@ On a Wayland session it depends on the compositor:
   Desktop docklet minimizes all windows and brings them back. Minimizing needs
   a compositor that minimizes windows, which sway doesn't. The hide modes that
   react to windows only know whether the active window is maximized or
-  fullscreen, not where windows are. On KDE Plasma and COSMIC the dock shows
-  no running apps and those hide modes keep it shown. Window previews and the
+  fullscreen, not where windows are. On KDE Plasma the dock does all that as
+  well, with KWin's own icons, and the hide modes know where windows are, as
+  on X11. KWin allows this only to the program its installed `.desktop` file
+  names, `/usr/bin/dudes-dock`, not to a build run from the source folder. On COSMIC the dock shows no
+  running apps and those hide modes keep it shown. Window previews and the
   Workspaces docklet aren't available natively.
 - **Through XWayland** on compositors without layer-shell, e.g. *Cinnamon on
   Wayland* and GNOME. The dock is placed and reserves its space as on X11, but

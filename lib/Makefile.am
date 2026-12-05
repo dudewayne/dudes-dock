@@ -183,30 +183,31 @@ libdudesdock_internal_la_VALASOURCES = \
 libdudesdock_internal_la_SOURCES = \
 	gtk-compat.c \
 	gtk-compat.h \
-	wlr-toplevels.c \
-	wlr-toplevels.h \
+	wayland-windows.c \
+	wayland-windows.h \
 	$(NULL)
 
-# The window list on wlroots-based Wayland compositors
-WLR_TOPLEVEL_PROTOCOL = $(srcdir)/protocol/wlr-foreign-toplevel-management-unstable-v1.xml
+# The window list on Wayland compositors: wlroots-based ones and KWin
 if HAVE_LAYER_SHELL
-WLR_TOPLEVEL_SOURCES = \
+WAYLAND_WINDOWS_SOURCES = \
 	wlr-foreign-toplevel-management-unstable-v1-client-protocol.h \
 	wlr-foreign-toplevel-management-unstable-v1-protocol.c \
+	plasma-window-management-client-protocol.h \
+	plasma-window-management-protocol.c \
 	$(NULL)
 endif
 
-wlr-foreign-toplevel-management-unstable-v1-client-protocol.h: $(WLR_TOPLEVEL_PROTOCOL)
+%-client-protocol.h: $(srcdir)/protocol/%.xml
 	$(AM_V_GEN) $(WAYLAND_SCANNER) client-header $< $@
 
-wlr-foreign-toplevel-management-unstable-v1-protocol.c: $(WLR_TOPLEVEL_PROTOCOL)
+%-protocol.c: $(srcdir)/protocol/%.xml
 	$(AM_V_GEN) $(WAYLAND_SCANNER) private-code $< $@
 
-$(libdudesdock_internal_la_OBJECTS): $(WLR_TOPLEVEL_SOURCES)
+$(libdudesdock_internal_la_OBJECTS): $(WAYLAND_WINDOWS_SOURCES)
 
 nodist_libdudesdock_internal_la_SOURCES = \
 	$(libdudesdock_internal_la_VALASOURCES:.vala=.c) \
-	$(WLR_TOPLEVEL_SOURCES) \
+	$(WAYLAND_WINDOWS_SOURCES) \
 	$(NULL)
 
 dudesdock-internal.h dudesdock-internal.vapi: libdudesdock_internal_la_vala.stamp
@@ -231,6 +232,8 @@ CLEANFILES = \
 	$(nodist_libdudesdock_internal_la_SOURCES) \
 	wlr-foreign-toplevel-management-unstable-v1-client-protocol.h \
 	wlr-foreign-toplevel-management-unstable-v1-protocol.c \
+	plasma-window-management-client-protocol.h \
+	plasma-window-management-protocol.c \
 	build-abi \
 	dudesdock.pc \
 	dudesdock.vapi \
@@ -246,6 +249,7 @@ EXTRA_DIST = \
 	abicheck.sh \
 	libdudesdock.symbols \
 	protocol/wlr-foreign-toplevel-management-unstable-v1.xml \
+	protocol/plasma-window-management.xml \
 	dudesdock.deps \
 	dudesdock.pc.in \
 	Version.vala.in \

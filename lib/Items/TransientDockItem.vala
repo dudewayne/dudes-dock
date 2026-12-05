@@ -51,7 +51,7 @@ namespace DudesDock
 			if (WlApp != null) {
 				if (WlApp.desktop_file == null) {
 					Text = WlApp.get_name ();
-					Icon = icon_for_app_id (WlApp.get_app_id ());
+					Icon = icon_for_app (WlApp);
 				} else {
 					Prefs.Launcher = WlApp.desktop_file;
 					load_from_launcher ();
@@ -81,10 +81,17 @@ namespace DudesDock
 		}
 		
 		/**
-		 * An icon named like an application id, as many Wayland applications have one.
+		 * The icon the compositor names (KWin), or one named like the application id,
+		 * as many Wayland applications have one.
 		 */
-		static string icon_for_app_id (string app_id)
+		static string icon_for_app (ToplevelApp app)
 		{
+			unowned Gtk.IconTheme theme = Gtk.IconTheme.get_default ();
+			var icon_name = app.get_icon_name ();
+			if (icon_name != "" && theme.has_icon (icon_name))
+				return icon_name;
+			
+			var app_id = app.get_app_id ();
 			if (app_id != "" && Gtk.IconTheme.get_default ().has_icon (app_id))
 				return app_id;
 			if (app_id != "" && Gtk.IconTheme.get_default ().has_icon (app_id.down ()))

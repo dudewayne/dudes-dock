@@ -52,8 +52,8 @@ lib/*.c
 lib/*.h
 !lib/gtk-compat.c
 !lib/gtk-compat.h
-!lib/wlr-toplevels.c
-!lib/wlr-toplevels.h
+!lib/wayland-windows.c
+!lib/wayland-windows.h
 lib/*.deps
 lib/*.vapi
 lib/*.pc

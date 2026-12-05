@@ -471,13 +471,35 @@ namespace DudesDock
 			var active_intersect = false;
 			var new_active_window_intersect = false;
 			var active_maximized_intersect = false;
-			// Natively on Wayland only a maximized or fullscreen active window is known to cover the dock
-			unowned Toplevel? active_toplevel = (environment_is_native_wayland () ? Toplevels.get_default ().get_active_window () : null);
-			if (active_toplevel != null && active_toplevel.is_maximized ()) {
-				intersect = true;
-				active_intersect = true;
-				new_active_window_intersect = true;
-				active_maximized_intersect = true;
+			if (environment_is_native_wayland ()) {
+				var toplevels = Toplevels.get_default ();
+				var active_toplevel = toplevels.get_active_window ();
+				
+				if (toplevels.knows_geometry) {
+					// KWin tells where windows are, in the same logical coordinates as the dock's
+					var logical_dock_rect = controller.position_manager.get_static_dock_region ();
+					unowned ToplevelApp? active_app = (active_toplevel != null ? toplevels.get_application_for_window (active_toplevel) : null);
+					foreach (var w in toplevels.get_visible_windows ()) {
+						if (!w.has_geometry || !w.geometry.intersect (logical_dock_rect, null))
+							continue;
+						
+						intersect = true;
+						
+						if (w != active_toplevel && (active_app == null || toplevels.get_application_for_window (w) != active_app))
+							continue;
+						
+						active_intersect = true;
+						new_active_window_intersect = new_active_window_intersect || (w == active_toplevel);
+						active_maximized_intersect = active_maximized_intersect || (w == active_toplevel && w.is_maximized ());
+						dialog_intersect = dialog_intersect || (w.parent != null);
+					}
+				} else if (active_toplevel != null && active_toplevel.is_maximized ()) {
+					// Otherwise only a maximized or fullscreen active window is known to cover the dock
+					intersect = true;
+					active_intersect = true;
+					new_active_window_intersect = true;
+					active_maximized_intersect = true;
+				}
 			}
 			
 			unowned Wnck.Screen? screen = WindowControl.get_wnck_screen ();

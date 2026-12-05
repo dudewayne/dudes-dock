@@ -205,6 +205,7 @@ namespace DudesDock
 		void toplevel_app_signals_connect (ToplevelApp app)
 		{
 			app.active_changed.connect_after (handle_active_changed);
+			app.urgent_changed.connect_after (handle_urgent_changed);
 			app.name_changed.connect_after (handle_name_changed);
 			app.window_added.connect_after (handle_toplevel_added);
 			app.window_removed.connect_after (handle_toplevel_removed);
@@ -214,6 +215,7 @@ namespace DudesDock
 		void toplevel_app_signals_disconnect (ToplevelApp app)
 		{
 			app.active_changed.disconnect (handle_active_changed);
+			app.urgent_changed.disconnect (handle_urgent_changed);
 			app.name_changed.disconnect (handle_name_changed);
 			app.window_added.disconnect (handle_toplevel_added);
 			app.window_removed.disconnect (handle_toplevel_removed);
