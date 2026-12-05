@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-05
+
 ### Added
 
 - *Preferences → General → Language*: show the dock in another language than
@@ -48,10 +50,17 @@ called Dudes Plank.
 
 - German and Spanish are fully translated again, including the preferences
   window, the theme editor, the newer docklets and the debug information.
+- French, Italian, Brazilian Portuguese, Dutch, Polish and Russian are fully
+  translated. These translations are new and not yet checked by native
+  speakers; corrections are welcome.
 - The preferences window has a title in the window list and window switcher.
 
 ### Fixed
 
+- With hiding off, a dock and a panel on the same edge follow the panel when
+  it changes its size later, e.g. a bottom panel made higher. The dock reads
+  the space the other windows reserve instead of the workarea, which includes
+  its own.
 - *Preferences*, *About* and *Quit* in the menu of the dock's own item, the
   *Website* link in the About dialog and the *Close* button of error messages
   were always in the desktop's language. GTK's own texts, e.g. in the About
@@ -260,7 +269,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/dudewayne/dudes-dock/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/dudewayne/dudes-dock/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/dudewayne/dudes-dock/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/dudewayne/dudes-dock/compare/v1.5.0...v1.5.1
