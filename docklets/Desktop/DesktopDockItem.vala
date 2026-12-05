@@ -43,8 +43,13 @@ namespace DudesDock
 		
 		protected override AnimationType on_clicked (PopupButton button, Gdk.ModifierType mod, uint32 event_time)
 		{
-			// Wayland offers the dock no way to show the desktop
-			if (button == PopupButton.LEFT && !environment_is_native_wayland ()) {
+			// Natively on Wayland the dock minimizes the windows itself
+			if (button == PopupButton.LEFT && environment_is_native_wayland ()) {
+				Toplevels.get_default ().toggle_showing_desktop ();
+				return AnimationType.BOUNCE;
+			}
+			
+			if (button == PopupButton.LEFT) {
 				unowned Wnck.Screen screen = Wnck.Screen.get_default ();
 				screen.toggle_showing_desktop (!screen.get_showing_desktop ());
 				return AnimationType.BOUNCE;

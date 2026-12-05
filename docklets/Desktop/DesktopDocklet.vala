@@ -48,7 +48,8 @@ namespace DudesDock
 		
 		public bool is_supported ()
 		{
-			return !environment_is_native_wayland ();
+			// Natively on Wayland it needs the compositor's window list
+			return (!environment_is_native_wayland () || Toplevels.get_default ().available);
 		}
 		
 		public DudesDock.DockElement make_element (string launcher, GLib.File file)

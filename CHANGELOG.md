@@ -29,6 +29,9 @@ called Dudes Plank.
   the window list and "Close All" in the menu, and apps without a launcher as
   their own items. Intellihide and the dodge modes hide the dock for an active
   maximized or fullscreen window there.
+- Natively on Wayland the dock's menus work with the keyboard, and the Desktop
+  docklet minimizes all windows and brings them back on compositors with the
+  wlr-foreign-toplevel protocol.
 
 ### Changed
 

@@ -131,6 +131,20 @@ namespace DudesDock
 			window.move (x, y);
 		}
 
+		/**
+		 * Lets a window get the keyboard when clicked, e.g. while it shows a menu,
+		 * or never. Does nothing on X11.
+		 */
+		public static void set_keyboard (Gtk.Window window, bool keyboard)
+		{
+#if HAVE_LAYER_SHELL
+			if (!environment_is_native_wayland ())
+				return;
+			
+			GtkLayerShell.set_keyboard_mode (window, keyboard ? GtkLayerShell.KeyboardMode.EXCLUSIVE : GtkLayerShell.KeyboardMode.NONE);
+#endif
+		}
+		
 #if HAVE_LAYER_SHELL
 		static void place (Gtk.Window window, Gdk.Monitor monitor, int x, int y)
 		{

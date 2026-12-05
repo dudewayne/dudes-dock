@@ -344,6 +344,45 @@ namespace DudesDock
 			return null;
 		}
 
+		Gee.ArrayList<Toplevel>? desktop_windows = null;
+		
+		/**
+		 * Minimizes all windows, or brings back the ones this minimized if they still are.
+		 *
+		 * Compositors that don't minimize windows, like sway, ignore this.
+		 */
+		public void toggle_showing_desktop ()
+		{
+			if (desktop_windows != null) {
+				var windows = desktop_windows;
+				desktop_windows = null;
+				
+				var restore = new Gee.ArrayList<Toplevel> ();
+				foreach (var window in windows)
+					if (window.handle != null && window.is_minimized ())
+						restore.add (window);
+				
+				if (restore.size > 0) {
+					// The most recently active on top
+					restore.sort ((a, b) => (a.last_active < b.last_active ? -1 : (a.last_active > b.last_active ? 1 : 0)));
+					foreach (var window in restore)
+						window.activate ();
+					return;
+				}
+			}
+			
+			var windows = new Gee.ArrayList<Toplevel> ();
+			foreach (var window in toplevels.get_values ())
+				if (window.announced && window.parent == null && !window.is_minimized ())
+					windows.add (window);
+			
+			foreach (var window in windows)
+				window.minimize ();
+			
+			if (windows.size > 0)
+				desktop_windows = windows;
+		}
+		
 		void handle_event (void* handle, DudesDockCompat.ToplevelEvent event, string? text, uint state, void* parent)
 		{
 			if (event == DudesDockCompat.ToplevelEvent.NEW) {

@@ -823,6 +823,7 @@ namespace DudesDock
 		 */
 		void on_menu_hide ()
 		{
+			LayerShell.set_keyboard (this, false);
 			update_icon_regions ();
 			unowned HideManager hide_manager = controller.hide_manager;
 			hide_manager.update_hovered ();
@@ -881,15 +882,69 @@ namespace DudesDock
 		/**
 		 * Wayland places menus relative to the dock window, not at screen coordinates.
 		 */
+		/**
+		 * Shows a menu natively on Wayland, with the keyboard.
+		 *
+		 * The menu only gets the keyboard if the dock has it, so the dock takes it until the
+		 * menu closes. The menu opens once the compositor knows that, after the dock's next
+		 * frame, otherwise the keyboard stays with the active window.
+		 */
 		void popup_menu_wayland (Gtk.Menu menu, bool at_item, Gdk.EventButton event)
 		{
-			if (!at_item || HoveredItem == null) {
-				menu.popup_at_pointer ((Gdk.Event) event);
+			LayerShell.set_keyboard (this, true);
+			
+			Gdk.Rectangle? rect = null;
+			if (at_item && HoveredItem != null)
+				rect = controller.position_manager.get_hover_region_for_element (HoveredItem);
+			
+			var trigger = ((Gdk.Event) event).copy ();
+			uint timeout_id = 0U;
+			ulong paint_id = 0UL;
+			var shown = false;
+			unowned Gdk.FrameClock? clock = get_window ().get_frame_clock ();
+			
+			SourceFunc show = () => {
+				if (shown)
+					return false;
+				shown = true;
+				
+				if (timeout_id > 0U)
+					Source.remove (timeout_id);
+				timeout_id = 0U;
+				if (paint_id > 0UL)
+					clock.disconnect (paint_id);
+				paint_id = 0UL;
+				
+				// Another menu replaced it meanwhile
+				if (this.menu != menu) {
+					if (this.menu == null)
+						LayerShell.set_keyboard (this, false);
+					return false;
+				}
+				
+				show_menu_wayland (menu, rect, trigger);
+				return false;
+			};
+			
+			// In case the dock doesn't draw a frame
+			timeout_id = Timeout.add (150, () => {
+				timeout_id = 0U;
+				show ();
+				return false;
+			});
+			if (clock != null)
+				paint_id = clock.after_paint.connect (() => Idle.add (() => show ()));
+			queue_draw ();
+		}
+		
+		void show_menu_wayland (Gtk.Menu menu, Gdk.Rectangle? rect, Gdk.Event trigger)
+		{
+			if (rect == null) {
+				menu.popup_at_pointer (trigger);
 				return;
 			}
 			
 			unowned PositionManager position_manager = controller.position_manager;
-			var rect = position_manager.get_hover_region_for_element (HoveredItem);
 			// The same gap to the item as on X11
 			const int OFFSET = 10;
 			Gdk.Gravity rect_anchor, menu_anchor;
@@ -919,7 +974,7 @@ namespace DudesDock
 			}
 			menu.rect_anchor_dx = dx;
 			menu.rect_anchor_dy = dy;
-			menu.popup_at_rect (get_window (), rect, rect_anchor, menu_anchor, (Gdk.Event) event);
+			menu.popup_at_rect (get_window (), rect, rect_anchor, menu_anchor, trigger);
 		}
 		
 		void set_struts ()
