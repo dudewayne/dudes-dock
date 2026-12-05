@@ -820,6 +820,13 @@ namespace DudesDock
 			}
 			
 			var draw_value = draw_values[item];
+			
+			// A new item, e.g. of an application that just opened, before the next frame
+			if (draw_value == null && controller.VisibleItems.contains (item)) {
+				update_draw_values (controller.VisibleItems);
+				draw_value = draw_values[item];
+			}
+			
 			if (draw_value == null) {
 				warning ("Without a draw_value there is trouble ahead for '%s'", item.Text);
 				draw_value = new DockItemDrawValue ();
