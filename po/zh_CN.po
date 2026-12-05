@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
 "Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
-"POT-Creation-Date: 2026-12-04 23:31+0100\n"
+"POT-Creation-Date: 2026-12-05 08:51+0100\n"
 "PO-Revision-Date: 2017-03-20 04:15+0000\n"
 "Last-Translator: colindemian <colindemian@outlook.com>\n"
 "Language-Team: Chinese (Simplified) <zh_CN@li.org>\n"
@@ -578,7 +578,7 @@ msgid "Can't eject %s"
 msgstr ""
 
 #: docklets/Drives/DrivesDockItem.vala:182
-#: lib/Items/ApplicationDockItem.vala:420 lib/Widgets/ThemeEditor.vala:186
+#: lib/Items/ApplicationDockItem.vala:514 lib/Widgets/ThemeEditor.vala:186
 msgid "_Close"
 msgstr "关闭(_C)"
 
@@ -962,11 +962,11 @@ msgstr ""
 msgid "Shows the volume; scroll to change it, click to mute."
 msgstr ""
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:51
+#: docklets/Workspaces/WorkspacesDockItem.vala:75
 msgid "Workspaces aren't available on Wayland"
 msgstr ""
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:90
+#: docklets/Workspaces/WorkspacesDockItem.vala:133
 #: docklets/Workspaces/WorkspacesDocklet.vala:36
 msgid "Workspaces"
 msgstr ""
@@ -979,11 +979,11 @@ msgstr ""
 msgid "Drop to add to dock"
 msgstr "拖动添加到 dock 上"
 
-#: lib/Factories/AbstractMain.vala:600
+#: lib/Factories/AbstractMain.vala:604
 msgid "Website"
 msgstr ""
 
-#: lib/Factories/AbstractMain.vala:611 src/Main.vala:74
+#: lib/Factories/AbstractMain.vala:615 src/Main.vala:74
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -995,16 +995,16 @@ msgstr ""
 "  colindemian https://launchpad.net/~colindemian\n"
 "  maomao https://launchpad.net/~fsfjzby"
 
-#: lib/Items/ApplicationDockItem.vala:412 lib/Items/FileDockItem.vala:315
+#: lib/Items/ApplicationDockItem.vala:506 lib/Items/FileDockItem.vala:315
 #: lib/Items/FileDockItem.vala:337
 msgid "_Keep in Dock"
 msgstr "固定在 Dock 上(_K)"
 
-#: lib/Items/ApplicationDockItem.vala:420
+#: lib/Items/ApplicationDockItem.vala:514
 msgid "_Close All"
 msgstr "全部关闭(_C)"
 
-#: lib/Items/ApplicationDockItem.vala:492
+#: lib/Items/ApplicationDockItem.vala:603
 #, c-format
 msgid "Drop to open with %s"
 msgstr "拖放以用 %s 打开"
@@ -1080,7 +1080,7 @@ msgstr ""
 msgid "The theme could not be copied."
 msgstr ""
 
-#: lib/Widgets/PreviewWindow.vala:80
+#: lib/Widgets/PreviewWindow.vala:100
 #, fuzzy
 #| msgid "_Close"
 msgid "Close"

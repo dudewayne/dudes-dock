@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
 "Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
-"POT-Creation-Date: 2026-12-04 23:31+0100\n"
+"POT-Creation-Date: 2026-12-05 08:51+0100\n"
 "PO-Revision-Date: 2026-12-04 21:52+0100\n"
 "Last-Translator: Mike Gabriel <Unknown>\n"
 "Language-Team: German <de@li.org>\n"
@@ -563,7 +563,7 @@ msgid "Can't eject %s"
 msgstr "%s kann nicht ausgeworfen werden"
 
 #: docklets/Drives/DrivesDockItem.vala:182
-#: lib/Items/ApplicationDockItem.vala:420 lib/Widgets/ThemeEditor.vala:186
+#: lib/Items/ApplicationDockItem.vala:514 lib/Widgets/ThemeEditor.vala:186
 msgid "_Close"
 msgstr "_Schließen"
 
@@ -947,11 +947,11 @@ msgstr "Lautstärke"
 msgid "Shows the volume; scroll to change it, click to mute."
 msgstr "Zeigt die Lautstärke; scrollen zum Ändern, klicken zum Stummschalten."
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:51
+#: docklets/Workspaces/WorkspacesDockItem.vala:75
 msgid "Workspaces aren't available on Wayland"
 msgstr "Arbeitsflächen sind unter Wayland nicht verfügbar"
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:90
+#: docklets/Workspaces/WorkspacesDockItem.vala:133
 #: docklets/Workspaces/WorkspacesDocklet.vala:36
 msgid "Workspaces"
 msgstr "Arbeitsflächen"
@@ -966,11 +966,11 @@ msgstr ""
 msgid "Drop to add to dock"
 msgstr "Loslassen, um zum Dock hinzuzufügen"
 
-#: lib/Factories/AbstractMain.vala:600
+#: lib/Factories/AbstractMain.vala:604
 msgid "Website"
 msgstr "Webseite"
 
-#: lib/Factories/AbstractMain.vala:611 src/Main.vala:74
+#: lib/Factories/AbstractMain.vala:615 src/Main.vala:74
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -986,16 +986,16 @@ msgstr ""
 "  alexisme https://launchpad.net/~alexanderc-spa\n"
 "  origpumu https://launchpad.net/~originalpumuckl-5"
 
-#: lib/Items/ApplicationDockItem.vala:412 lib/Items/FileDockItem.vala:315
+#: lib/Items/ApplicationDockItem.vala:506 lib/Items/FileDockItem.vala:315
 #: lib/Items/FileDockItem.vala:337
 msgid "_Keep in Dock"
 msgstr "Im Dock _behalten"
 
-#: lib/Items/ApplicationDockItem.vala:420
+#: lib/Items/ApplicationDockItem.vala:514
 msgid "_Close All"
 msgstr "Alle _schließen"
 
-#: lib/Items/ApplicationDockItem.vala:492
+#: lib/Items/ApplicationDockItem.vala:603
 #, c-format
 msgid "Drop to open with %s"
 msgstr "Loslassen, um mit %s zu öffnen"
@@ -1069,7 +1069,7 @@ msgstr "_Kopieren und bearbeiten"
 msgid "The theme could not be copied."
 msgstr "Das Thema konnte nicht kopiert werden."
 
-#: lib/Widgets/PreviewWindow.vala:80
+#: lib/Widgets/PreviewWindow.vala:100
 msgid "Close"
 msgstr "Schließen"
 

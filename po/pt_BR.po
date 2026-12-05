@@ -7,27 +7,26 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plank\n"
 "Report-Msgid-Bugs-To: https://github.com/dudewayne/dudes-dock/issues\n"
-"POT-Creation-Date: 2026-12-04 23:31+0100\n"
-"PO-Revision-Date: 2017-01-16 10:55+0000\n"
+"POT-Creation-Date: 2026-12-05 08:51+0100\n"
+"PO-Revision-Date: 2026-12-05 08:54+0100\n"
 "Last-Translator: Lains <Unknown>\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Launchpad-Export-Date: 2017-04-05 06:33+0000\n"
 "X-Generator: Launchpad (build 18335)\n"
 
 #: data/dudes-dock.appdata.xml.in:7 data/dudes-dock.desktop.in:3
 #: data/ui/preferences.ui:101
-#, fuzzy
-#| msgid "Hide Dock"
 msgid "Dudes Dock"
-msgstr "Esconder Dock"
+msgstr "Dudes Dock"
 
 #: data/dudes-dock.appdata.xml.in:8 data/dudes-dock.desktop.in:5
 msgid "A dock for your desktop, with docklets and themes"
-msgstr ""
+msgstr "Uma dock para a sua área de trabalho, com docklets e temas"
 
 #: data/dudes-dock.appdata.xml.in:10
 msgid ""
@@ -36,6 +35,10 @@ msgid ""
 "control, media player, timer, network monitor, clipboard history and the "
 "trash."
 msgstr ""
+"O Dudes Dock deixa seus aplicativos favoritos à mão, mostra os que estão "
+"abertos com prévias das janelas e oferece docklets como relógio, controle de "
+"volume, reprodutor de mídia, cronômetro, monitor de rede, histórico da área "
+"de transferência e a lixeira."
 
 #: data/dudes-dock.appdata.xml.in:15
 msgid ""
@@ -44,143 +47,139 @@ msgid ""
 "every change. It remembers the icon size and zoom for each monitor and stays "
 "in place when monitors are plugged in or out."
 msgstr ""
+"As preferências permitem definir a aparência, onde fica e quando se oculta, "
+"e o editor de temas permite criar um tema próprio enquanto a dock mostra "
+"cada mudança. Ela lembra o tamanho dos ícones e o zoom de cada monitor e "
+"continua no lugar quando monitores são conectados ou desconectados."
 
 #: data/dudes-dock.appdata.xml.in:20
 msgid ""
 "Dudes Dock started as a fork of Plank by Robert Dyer, Rico Tzschichholz and "
 "others."
 msgstr ""
+"O Dudes Dock começou como um fork do Plank, de Robert Dyer, Rico "
+"Tzschichholz e outros."
 
 #: data/dudes-dock.appdata.xml.in:25
 msgid "dock"
-msgstr ""
+msgstr "dock"
 
 #: data/dudes-dock.appdata.xml.in:26
 msgid "launch"
-msgstr ""
+msgstr "iniciar"
 
 #: data/dudes-dock.appdata.xml.in:27
 msgid "panel"
-msgstr ""
+msgstr "painel"
 
 #: data/dudes-dock.appdata.xml.in:28
-#, fuzzy
-#| msgid "Start"
 msgid "start"
-msgstr "Iniciar"
+msgstr "início"
 
 #: data/dudes-dock.appdata.xml.in:48
 msgid "Dudemeister"
-msgstr ""
+msgstr "Dudemeister"
 
 #: data/dudes-dock.desktop.in:4
-#, fuzzy
-#| msgid "Hide Dock"
 msgid "Dock"
-msgstr "Esconder Dock"
+msgstr "Dock"
 
 #: data/ui/preferences.ui:139 data/ui/preferences.ui:330
 #: data/ui/preferences.ui:638
 msgid "Look"
-msgstr ""
+msgstr "Aparência"
 
 #: data/ui/preferences.ui:169 data/ui/preferences.ui:657
 #: data/ui/preferences.ui:1111
-#, fuzzy
-#| msgid "Position:"
 msgid "Position"
-msgstr "Posição:"
+msgstr "Posição"
 
 #: data/ui/preferences.ui:199 data/ui/preferences.ui:1130
 #: data/ui/preferences.ui:1146 data/ui/preferences.ui:1482
 #: lib/Widgets/ThemeEditor.vala:395
 msgid "Hiding"
-msgstr ""
+msgstr "Ocultar"
 
 #: data/ui/preferences.ui:229 data/ui/preferences.ui:1501
 #: data/ui/preferences.ui:1929
 msgid "Apps and windows"
-msgstr ""
+msgstr "Aplicativos e janelas"
 
 #: data/ui/preferences.ui:259 data/ui/preferences.ui:1948
 #: data/ui/preferences.ui:1988
 msgid "Docklets"
-msgstr ""
+msgstr "Docklets"
 
 #: data/ui/preferences.ui:289 data/ui/preferences.ui:2007
 #: data/ui/preferences.ui:2463
 msgid "General"
-msgstr ""
+msgstr "Geral"
 
 #: data/ui/preferences.ui:351
-#, fuzzy
-#| msgid "Theme:"
 msgid "Theme"
-msgstr "Tema:"
+msgstr "Tema"
 
 #: data/ui/preferences.ui:364
 msgid "_Edit Theme…"
-msgstr ""
+msgstr "_Editar tema…"
 
 #: data/ui/preferences.ui:368
 msgid "Change the colours, spacing and effects of the selected theme"
-msgstr ""
+msgstr "Altere as cores, os espaçamentos e os efeitos do tema selecionado"
 
 #: data/ui/preferences.ui:396
-#, fuzzy
-#| msgid "Lock Icons:"
 msgid "Icons"
-msgstr "Travar Ícones:"
+msgstr "Ícones"
 
 #: data/ui/preferences.ui:438
-#, fuzzy
-#| msgid "Icon Size:"
 msgid "Icon size"
-msgstr "Tamanho do Ícone:"
+msgstr "Tamanho dos ícones"
 
 #: data/ui/preferences.ui:446
 msgid "The size of the icons, in pixels"
-msgstr ""
+msgstr "O tamanho dos ícones, em pixels"
 
 #: data/ui/preferences.ui:510 lib/Widgets/ThemeEditor.vala:352
 msgid "Zoom on hover"
-msgstr ""
+msgstr "Zoom ao passar o ponteiro"
 
 #: data/ui/preferences.ui:518
 msgid "Icons grow under the pointer, up to the size set here"
-msgstr ""
+msgstr "Os ícones crescem sob o ponteiro, até o tamanho definido aqui"
 
 #: data/ui/preferences.ui:585
 msgid "Remember per monitor"
-msgstr ""
+msgstr "Lembrar por monitor"
 
 #: data/ui/preferences.ui:593
 msgid ""
 "Each monitor keeps its own icon size and zoom, used again when the dock is "
 "on it"
 msgstr ""
+"Cada monitor mantém seu próprio tamanho de ícones e zoom, usados de novo "
+"quando a dock está nele"
 
 #: data/ui/preferences.ui:626 data/ui/preferences.ui:1099
 #: data/ui/preferences.ui:1470 data/ui/preferences.ui:1917
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Restaurar padrões"
 
 #: data/ui/preferences.ui:630 data/ui/preferences.ui:1103
 #: data/ui/preferences.ui:1474 data/ui/preferences.ui:1921
 msgid "Use the default values for the settings on this page"
-msgstr ""
+msgstr "Usar os valores padrão para as configurações desta página"
 
 #: data/ui/preferences.ui:673
 msgid "Placement"
-msgstr ""
+msgstr "Posicionamento"
 
 #: data/ui/preferences.ui:715
 msgid "Screen edge"
-msgstr ""
+msgstr "Borda da tela"
 
 #: data/ui/preferences.ui:723
 msgid "The edge of the screen the dock sits on"
-msgstr ""
+msgstr "A borda da tela em que a dock fica"
 
 #: data/ui/preferences.ui:743
 msgid "Bottom"
@@ -200,29 +199,27 @@ msgstr "Direita"
 
 #: data/ui/preferences.ui:778
 msgid "Follow the primary monitor"
-msgstr ""
+msgstr "Seguir o monitor principal"
 
 #: data/ui/preferences.ui:786
 msgid "Keep the dock on whichever monitor is the primary one"
-msgstr ""
+msgstr "Manter a dock no monitor que for o principal"
 
 #: data/ui/preferences.ui:835
 msgid "Monitor"
-msgstr ""
+msgstr "Monitor"
 
 #: data/ui/preferences.ui:843
 msgid "The monitor for the dock when it doesn't follow the primary one"
-msgstr ""
+msgstr "O monitor da dock quando ela não segue o principal"
 
 #: data/ui/preferences.ui:882 data/ui/preferences.ui:924
-#, fuzzy
-#| msgid "Alignment:"
 msgid "Alignment"
-msgstr "Alinhamento:"
+msgstr "Alinhamento"
 
 #: data/ui/preferences.ui:932
 msgid "Where the dock sits along the edge, or whether it fills it"
-msgstr ""
+msgstr "Onde a dock fica ao longo da borda, ou se a preenche"
 
 #: data/ui/preferences.ui:952 data/ui/preferences.ui:1081
 msgid "Center"
@@ -230,760 +227,746 @@ msgstr "Centralizar"
 
 #: data/ui/preferences.ui:953 data/ui/preferences.ui:1082
 msgid "Start"
-msgstr "Iniciar"
+msgstr "Início"
 
 #: data/ui/preferences.ui:954 data/ui/preferences.ui:1083
 msgid "End"
-msgstr "Finalizar"
+msgstr "Fim"
 
 #: data/ui/preferences.ui:955
 msgid "Fill the edge"
-msgstr ""
+msgstr "Preencher a borda"
 
 #: data/ui/preferences.ui:987
 msgid "Offset"
-msgstr ""
+msgstr "Deslocamento"
 
 #: data/ui/preferences.ui:995
 msgid "Moves a centered dock away from the middle of the edge"
-msgstr ""
+msgstr "Afasta uma dock centralizada do meio da borda"
 
 #: data/ui/preferences.ui:1053
-#, fuzzy
-#| msgid "Icon Alignment:"
 msgid "Icon alignment"
-msgstr "Alinhamento do Ícone:"
+msgstr "Alinhamento dos ícones"
 
 #: data/ui/preferences.ui:1061
 msgid "Where the icons sit in a dock that fills the edge"
-msgstr ""
+msgstr "Onde os ícones ficam em uma dock que preenche a borda"
 
 #: data/ui/preferences.ui:1188
-#, fuzzy
-#| msgid "Hide Dock"
 msgid "Hide the dock"
-msgstr "Esconder Dock"
+msgstr "Ocultar a dock"
 
 #: data/ui/preferences.ui:1196
 msgid "Make room for windows; the dock comes back at the screen edge"
-msgstr ""
+msgstr "Abrir espaço para as janelas; a dock volta na borda da tela"
 
 #: data/ui/preferences.ui:1245
-#, fuzzy
-#| msgid "Autohide"
 msgid "When to hide"
-msgstr "Ocultação automática"
+msgstr "Quando ocultar"
 
 #: data/ui/preferences.ui:1253
 msgid "What makes the dock step aside"
-msgstr ""
+msgstr "O que faz a dock sair do caminho"
 
 #: data/ui/preferences.ui:1273
 msgid "When the current app covers it"
-msgstr ""
+msgstr "Quando o aplicativo atual a cobre"
 
 #: data/ui/preferences.ui:1274
 msgid "When any window covers it"
-msgstr ""
+msgstr "Quando qualquer janela a cobre"
 
 #: data/ui/preferences.ui:1275
 msgid "When the active window covers it"
-msgstr ""
+msgstr "Quando a janela ativa a cobre"
 
 #: data/ui/preferences.ui:1276
 msgid "When a window is maximized"
-msgstr ""
+msgstr "Quando uma janela está maximizada"
 
 #: data/ui/preferences.ui:1277
 msgid "Unless the pointer is over it"
-msgstr ""
+msgstr "A menos que o ponteiro esteja sobre ela"
 
 #: data/ui/preferences.ui:1309
-#, fuzzy
-#| msgid "Hide Delay:"
 msgid "Hide delay"
-msgstr "Atraso ao ocultar:"
+msgstr "Atraso para ocultar"
 
 #: data/ui/preferences.ui:1317
 msgid "Milliseconds before the dock hides"
-msgstr ""
+msgstr "Milissegundos antes de a dock se ocultar"
 
 #: data/ui/preferences.ui:1369
 msgid "Show delay"
-msgstr ""
+msgstr "Atraso para mostrar"
 
 #: data/ui/preferences.ui:1377
 msgid "Milliseconds before the dock shows again"
-msgstr ""
+msgstr "Milissegundos antes de a dock aparecer de novo"
 
 #: data/ui/preferences.ui:1429
 msgid "Push to show"
-msgstr ""
+msgstr "Empurrar para mostrar"
 
 #: data/ui/preferences.ui:1437
 msgid "Show the dock only when the pointer pushes against the screen edge"
-msgstr ""
+msgstr "Mostrar a dock só quando o ponteiro empurra contra a borda da tela"
 
 #: data/ui/preferences.ui:1517
 msgid "Apps"
-msgstr ""
+msgstr "Aplicativos"
 
 #: data/ui/preferences.ui:1559
 msgid "Show running apps"
-msgstr ""
+msgstr "Mostrar aplicativos abertos"
 
 #: data/ui/preferences.ui:1567
 msgid "Also show apps that aren't pinned while they're open"
-msgstr ""
+msgstr "Mostrar também aplicativos não fixados enquanto estão abertos"
 
 #: data/ui/preferences.ui:1616
 msgid "Current workspace only"
-msgstr ""
+msgstr "Só o espaço de trabalho atual"
 
 #: data/ui/preferences.ui:1624
 msgid "Only show unpinned apps with a window on the current workspace"
 msgstr ""
+"Mostrar apenas aplicativos não fixados com uma janela no espaço de trabalho "
+"atual"
 
 #: data/ui/preferences.ui:1673
 msgid "Pin when moved"
-msgstr ""
+msgstr "Fixar ao mover"
 
 #: data/ui/preferences.ui:1681
 msgid "Pin an app when its icon is moved on the dock"
-msgstr ""
+msgstr "Fixar um aplicativo quando seu ícone é movido na dock"
 
 #: data/ui/preferences.ui:1730
-#, fuzzy
-#| msgid "Lock Icons:"
 msgid "Lock icons"
-msgstr "Travar Ícones:"
+msgstr "Travar ícones"
 
 #: data/ui/preferences.ui:1738
 msgid "Prevent adding, removing and moving icons"
-msgstr ""
+msgstr "Impedir que ícones sejam adicionados, removidos ou movidos"
 
 #: data/ui/preferences.ui:1777
 msgid "Under the pointer"
-msgstr ""
+msgstr "Sob o ponteiro"
 
 #: data/ui/preferences.ui:1819
 msgid "Show names"
-msgstr ""
+msgstr "Mostrar nomes"
 
 #: data/ui/preferences.ui:1827
 msgid "Show the name of an item when the pointer is over it"
-msgstr ""
+msgstr "Mostrar o nome de um item quando o ponteiro está sobre ele"
 
 #: data/ui/preferences.ui:1876
 msgid "Window previews"
-msgstr ""
+msgstr "Prévias das janelas"
 
 #: data/ui/preferences.ui:1884
 msgid "Show a preview of each open window when the pointer is over an app"
 msgstr ""
+"Mostrar uma prévia de cada janela aberta quando o ponteiro está sobre um "
+"aplicativo"
 
 #: data/ui/preferences.ui:1959
 msgid ""
 "Docklets are small tools on the dock. Drag one onto the dock, or double-"
 "click it to add it."
 msgstr ""
+"Docklets são pequenas ferramentas na dock. Arraste uma para a dock, ou "
+"clique duas vezes para adicioná-la."
 
 #: data/ui/preferences.ui:2023
-#, fuzzy
-#| msgid "Start"
 msgid "Startup"
-msgstr "Iniciar"
+msgstr "Inicialização"
 
 #: data/ui/preferences.ui:2065
 msgid "Start at login"
-msgstr ""
+msgstr "Iniciar ao entrar"
 
 #: data/ui/preferences.ui:2073
 msgid "Start the dock automatically when you log in"
-msgstr ""
+msgstr "Iniciar a dock automaticamente quando você entra na sessão"
 
 #: data/ui/preferences.ui:2112
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #: data/ui/preferences.ui:2154
-#, fuzzy
-#| msgid "Hide Dock"
 msgid "Language of the dock"
-msgstr "Esconder Dock"
+msgstr "Idioma da dock"
 
 #: data/ui/preferences.ui:2162
 msgid "The language of the menus and preferences; the dock restarts to use it"
-msgstr ""
+msgstr "O idioma dos menus e das preferências; a dock reinicia para usá-lo"
 
 #: data/ui/preferences.ui:2201
 msgid "About"
-msgstr ""
+msgstr "Sobre"
 
 #: data/ui/preferences.ui:2243
 msgid "Version"
-msgstr ""
+msgstr "Versão"
 
 #: data/ui/preferences.ui:2251
 msgid "The version of Dudes Dock that is running"
-msgstr ""
+msgstr "A versão do Dudes Dock em execução"
 
 #: data/ui/preferences.ui:2302
 msgid "Project page"
-msgstr ""
+msgstr "Página do projeto"
 
 #: data/ui/preferences.ui:2310
 msgid "News, releases and a place to report problems"
-msgstr ""
+msgstr "Novidades, versões e um lugar para relatar problemas"
 
 #: data/ui/preferences.ui:2326
-#, fuzzy
-#| msgid "_Open"
 msgid "Open"
-msgstr "A_brir"
+msgstr "Abrir"
 
 #: data/ui/preferences.ui:2360
 msgid "About Dudes Dock"
-msgstr ""
+msgstr "Sobre o Dudes Dock"
 
 #: data/ui/preferences.ui:2368
 msgid "Credits and license"
-msgstr ""
+msgstr "Créditos e licença"
 
 #: data/ui/preferences.ui:2384
 msgid "Show"
-msgstr ""
+msgstr "Mostrar"
 
 #: data/ui/preferences.ui:2418
 msgid "Debug information"
-msgstr ""
+msgstr "Informações de depuração"
 
 #: data/ui/preferences.ui:2426
 msgid ""
 "Copies details for a bug report to the clipboard: versions, desktop, "
 "settings and recent warnings"
 msgstr ""
+"Copia para a área de transferência detalhes para um relatório de erro: "
+"versões, área de trabalho, configurações e avisos recentes"
 
 #: data/ui/preferences.ui:2442 lib/Widgets/PreferencesWindow.vala:480
 msgid "Copy"
-msgstr ""
+msgstr "Copiar"
 
 #: data/ui/preferences.ui:2474 lib/Widgets/PreferencesWindow.vala:239
-#, fuzzy
-#| msgid "Preferences"
 msgid "Dudes Dock Preferences"
-msgstr "Preferências"
+msgstr "Preferências do Dudes Dock"
 
 #: docklets/Applications/ApplicationsDockItem.vala:39
 #: docklets/Applications/ApplicationsDocklet.vala:34
 msgid "Applications"
-msgstr ""
+msgstr "Aplicativos"
 
 #: docklets/Applications/ApplicationsDockItem.vala:83
-#, fuzzy
-#| msgid "Drop applications or files here"
 msgid "No applications available"
-msgstr "Arraste programas ou arquivos aqui"
+msgstr "Nenhum aplicativo disponível"
 
 #: docklets/Battery/BatteryDockItem.vala:53
 #: docklets/Battery/BatteryDockItem.vala:101
 msgid "No battery"
-msgstr ""
+msgstr "Sem bateria"
 
 #: docklets/Battery/BatteryDocklet.vala:36
 msgid "Battery"
-msgstr ""
+msgstr "Bateria"
 
 #: docklets/Battery/BatteryDocklet.vala:41
 msgid "Displays battery information"
-msgstr ""
+msgstr "Mostra informações da bateria"
 
 #: docklets/Clippy/ClippyDockItem.vala:89
 msgid "Clipboard is currently empty."
-msgstr ""
+msgstr "A área de transferência está vazia."
 
 #: docklets/Clippy/ClippyDockItem.vala:174
 msgid "_Clear"
-msgstr ""
+msgstr "_Limpar"
 
 #: docklets/Clippy/ClippyDocklet.vala:36
 msgid "Clippy"
-msgstr ""
+msgstr "Clippy"
 
 #: docklets/Clippy/ClippyDocklet.vala:41
 msgid "Keep recent clipboard entries."
-msgstr ""
+msgstr "Guarda os itens recentes da área de transferência."
 
 #: docklets/Clock/ClockDockItem.vala:253
 msgid "Di_gital Clock"
-msgstr ""
+msgstr "Relógio _digital"
 
 #: docklets/Clock/ClockDockItem.vala:260
 msgid "24-Hour _Clock"
-msgstr ""
+msgstr "Relógio de _24 horas"
 
 #: docklets/Clock/ClockDockItem.vala:267
 msgid "Show _Date"
-msgstr ""
+msgstr "Mostrar _data"
 
 #: docklets/Clock/ClockDocklet.vala:36
 msgid "Clock"
-msgstr ""
+msgstr "Relógio"
 
 #: docklets/Clock/ClockDocklet.vala:41
 msgid "What time is it?"
-msgstr ""
+msgstr "Que horas são?"
 
 #: docklets/CPUMonitor/CPUMonitorDocklet.vala:36
 msgid "CPU Monitor"
-msgstr ""
+msgstr "Monitor da CPU"
 
 #: docklets/CPUMonitor/CPUMonitorDocklet.vala:41
 msgid "Keep an eye on that CPU. And when it gets out of line..."
-msgstr ""
+msgstr "Fique de olho nessa CPU. E quando ela passar dos limites..."
 
 #: docklets/Desktop/DesktopDockItem.vala:37
 msgid "Show Desktop"
-msgstr ""
+msgstr "Mostrar área de trabalho"
 
 #: docklets/Desktop/DesktopDocklet.vala:36
 msgid "Desktop"
-msgstr ""
+msgstr "Área de trabalho"
 
 #: docklets/Desktop/DesktopDocklet.vala:41
 msgid "Show your Desktop."
-msgstr ""
+msgstr "Mostra a sua área de trabalho."
 
 #: docklets/Drives/DrivesDockItem.vala:91
 #: docklets/Drives/DrivesDockItem.vala:203
 msgid "No removable drives"
-msgstr ""
+msgstr "Nenhuma unidade removível"
 
 #: docklets/Drives/DrivesDockItem.vala:95
 #, c-format
 msgid "%i removable drive"
 msgid_plural "%i removable drives"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%i unidade removível"
+msgstr[1] "%i unidades removíveis"
 
 #: docklets/Drives/DrivesDockItem.vala:133
-#, fuzzy, c-format
-#| msgid "_Open"
+#, c-format
 msgid "Can't open %s"
-msgstr "A_brir"
+msgstr "Não foi possível abrir %s"
 
 #: docklets/Drives/DrivesDockItem.vala:158
 #, c-format
 msgid "Can't eject %s"
-msgstr ""
+msgstr "Não foi possível ejetar %s"
 
 #: docklets/Drives/DrivesDockItem.vala:182
-#: lib/Items/ApplicationDockItem.vala:420 lib/Widgets/ThemeEditor.vala:186
+#: lib/Items/ApplicationDockItem.vala:514 lib/Widgets/ThemeEditor.vala:186
 msgid "_Close"
 msgstr "_Fechar"
 
 #: docklets/Drives/DrivesDockItem.vala:224
 msgid "_Eject"
-msgstr ""
+msgstr "_Ejetar"
 
 #: docklets/Drives/DrivesDockItem.vala:224
 #, c-format
 msgid "Eject %s"
-msgstr ""
+msgstr "Ejetar %s"
 
 #: docklets/Drives/DrivesDocklet.vala:36
 msgid "Removable Drives"
-msgstr ""
+msgstr "Unidades removíveis"
 
 #: docklets/Drives/DrivesDocklet.vala:41
 msgid ""
 "Shows USB sticks, memory cards and discs; click to open them, right-click to "
 "eject them."
 msgstr ""
+"Mostra pendrives, cartões de memória e discos; clique para abri-los, clique "
+"com o botão direito para ejetá-los."
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:71
-#, fuzzy
-#| msgid "Delay in ms before showing the dock"
 msgid "Keep Awake is turned on in the dock"
-msgstr "Atraso em ms antes de mostrar o dock"
+msgstr "Manter acordado está ativado na dock"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:131
 msgid "Keep Awake: can't keep the computer awake in this session"
 msgstr ""
+"Manter acordado: não é possível manter o computador acordado nesta sessão"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:133
 msgid "Keep Awake: off"
-msgstr ""
+msgstr "Manter acordado: desativado"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:135
 msgid "Keep Awake: on until you turn it off"
-msgstr ""
+msgstr "Manter acordado: ativado até você desativar"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:137
 #, c-format
 msgid "Keep Awake: on for %i more minute"
 msgid_plural "Keep Awake: on for %i more minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Manter acordado: ativado por mais %i minuto"
+msgstr[1] "Manter acordado: ativado por mais %i minutos"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:157
 msgid "_Keep the computer awake"
-msgstr ""
+msgstr "_Manter o computador acordado"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:168
 #, c-format
 msgid "Turns off in %i minute"
 msgid_plural "Turns off in %i minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Desativa em %i minuto"
+msgstr[1] "Desativa em %i minutos"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:180
 #, c-format
 msgid "For %i _minute"
 msgid_plural "For %i _minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Por %i _minuto"
+msgstr[1] "Por %i _minutos"
 
 #: docklets/KeepAwake/KeepAwakeDockItem.vala:182
 #, c-format
 msgid "For %i _hour"
 msgid_plural "For %i _hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Por %i _hora"
+msgstr[1] "Por %i _horas"
 
 #: docklets/KeepAwake/KeepAwakeDocklet.vala:36
 msgid "Keep Awake"
-msgstr ""
+msgstr "Manter acordado"
 
 #: docklets/KeepAwake/KeepAwakeDocklet.vala:41
 msgid ""
 "Stops the screen from dimming and the computer from going to sleep while it "
 "is on."
 msgstr ""
+"Impede que a tela escureça e que o computador entre em suspensão enquanto "
+"estiver ativado."
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:380
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:492
 msgid "No media player is running"
-msgstr ""
+msgstr "Nenhum reprodutor de mídia em execução"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:396
 #, c-format
 msgid "%s (paused)"
-msgstr ""
+msgstr "%s (pausado)"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:398
 #, c-format
 msgid "%s (stopped)"
-msgstr ""
+msgstr "%s (parado)"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:498
-#, fuzzy, c-format
-#| msgid "_Open"
+#, c-format
 msgid "Open %s"
-msgstr "A_brir"
+msgstr "Abrir %s"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:518
 msgid "_Previous"
-msgstr ""
+msgstr "_Anterior"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:524
 msgid "P_ause"
-msgstr ""
+msgstr "_Pausar"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:526
 msgid "_Play"
-msgstr ""
+msgstr "_Reproduzir"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:531
 msgid "_Next"
-msgstr ""
+msgstr "_Próxima"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:545
 #, c-format
 msgid "%s (playing)"
-msgstr ""
+msgstr "%s (tocando)"
 
 #: docklets/MediaPlayer/MediaPlayerDockItem.vala:559
 #, c-format
 msgid "_Show %s"
-msgstr ""
+msgstr "_Mostrar %s"
 
 #: docklets/MediaPlayer/MediaPlayerDocklet.vala:36
 msgid "Media Player"
-msgstr ""
+msgstr "Reprodutor de mídia"
 
 #: docklets/MediaPlayer/MediaPlayerDocklet.vala:41
 msgid "Shows what is playing; click to play or pause, scroll to skip."
 msgstr ""
+"Mostra o que está tocando; clique para reproduzir ou pausar, role para "
+"trocar de faixa."
 
 #: docklets/Network/NetworkDockItem.vala:191
 #, c-format
 msgid "%s/s"
-msgstr ""
+msgstr "%s/s"
 
 #: docklets/Network/NetworkDockItem.vala:197
 msgid "Not connected"
-msgstr ""
+msgstr "Não conectado"
 
 #: docklets/Network/NetworkDockItem.vala:200
 #, c-format
 msgid "Down %s, up %s"
-msgstr ""
+msgstr "Download %s, upload %s"
 
 #: docklets/Network/NetworkDockItem.vala:284
 msgid "Network _Settings"
-msgstr ""
+msgstr "_Configurações de rede"
 
 #: docklets/Network/NetworkDocklet.vala:36
 msgid "Network Monitor"
-msgstr ""
+msgstr "Monitor de rede"
 
 #: docklets/Network/NetworkDocklet.vala:41
 msgid "Shows how fast your computer downloads and uploads."
-msgstr ""
+msgstr "Mostra a velocidade de download e upload do seu computador."
 
 #: docklets/Power/PowerDockItem.vala:69 docklets/Power/PowerDocklet.vala:36
 msgid "Power"
-msgstr ""
+msgstr "Energia"
 
 #: docklets/Power/PowerDockItem.vala:160
-#, fuzzy
-#| msgid "Lock Icons:"
 msgid "_Lock Screen"
-msgstr "Travar Ícones:"
+msgstr "_Bloquear tela"
 
 #: docklets/Power/PowerDockItem.vala:164
 msgid "Log _Out…"
-msgstr ""
+msgstr "_Sair…"
 
 #: docklets/Power/PowerDockItem.vala:171
 msgid "_Suspend"
-msgstr ""
+msgstr "_Suspender"
 
 #: docklets/Power/PowerDockItem.vala:176
-#, fuzzy
-#| msgid "Start"
 msgid "_Restart…"
-msgstr "Iniciar"
+msgstr "_Reiniciar…"
 
 #: docklets/Power/PowerDockItem.vala:180
 msgid "Shut _Down…"
-msgstr ""
+msgstr "_Desligar…"
 
 #: docklets/Power/PowerDocklet.vala:41
 msgid "Lock the screen, log out, suspend, restart or shut down."
-msgstr ""
+msgstr "Bloquear a tela, sair, suspender, reiniciar ou desligar."
 
 #: docklets/Temperature/TemperatureDockItem.vala:181
 msgid "No temperature sensor found"
-msgstr ""
+msgstr "Nenhum sensor de temperatura encontrado"
 
 #: docklets/Temperature/TemperatureDockItem.vala:183
 #, c-format
 msgid "Processor: %i °C, fan: %i RPM"
-msgstr ""
+msgstr "Processador: %i °C, ventoinha: %i RPM"
 
 #: docklets/Temperature/TemperatureDockItem.vala:185
 #, c-format
 msgid "Processor: %i °C"
-msgstr ""
+msgstr "Processador: %i °C"
 
 #: docklets/Temperature/TemperatureDocklet.vala:36
 msgid "CPU Temperature"
-msgstr ""
+msgstr "Temperatura da CPU"
 
 #: docklets/Temperature/TemperatureDocklet.vala:41
 msgid "Shows how warm the processor is, and how fast the fan turns."
-msgstr ""
+msgstr "Mostra o quanto o processador está quente e a velocidade da ventoinha."
 
 #: docklets/Timer/TimerDockItem.vala:168
 msgid "Time is up"
-msgstr ""
+msgstr "O tempo acabou"
 
 #: docklets/Timer/TimerDockItem.vala:170
 #, c-format
 msgid "The timer of %i minute has run out."
 msgid_plural "The timer of %i minutes has run out."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "O cronômetro de %i minuto terminou."
+msgstr[1] "O cronômetro de %i minutos terminou."
 
 #: docklets/Timer/TimerDockItem.vala:242
 #, c-format
 msgid "Timer: %s left"
-msgstr ""
+msgstr "Cronômetro: faltam %s"
 
 #: docklets/Timer/TimerDockItem.vala:245
 #, c-format
 msgid "Timer paused: %s left"
-msgstr ""
+msgstr "Cronômetro pausado: faltam %s"
 
 #: docklets/Timer/TimerDockItem.vala:248
 msgid "Timer: time is up"
-msgstr ""
+msgstr "Cronômetro: o tempo acabou"
 
 #: docklets/Timer/TimerDockItem.vala:252
 #, c-format
 msgid "Timer: click to start %i minute"
 msgid_plural "Timer: click to start %i minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Cronômetro: clique para iniciar %i minuto"
+msgstr[1] "Cronômetro: clique para iniciar %i minutos"
 
 #: docklets/Timer/TimerDockItem.vala:297
 msgid "_Pause"
-msgstr ""
+msgstr "_Pausar"
 
 #: docklets/Timer/TimerDockItem.vala:298
 msgid "_Resume"
-msgstr ""
+msgstr "_Continuar"
 
 #: docklets/Timer/TimerDockItem.vala:307
 msgid "_Add 5 Minutes"
-msgstr ""
+msgstr "_Adicionar 5 minutos"
 
 #: docklets/Timer/TimerDockItem.vala:311
 msgid "_Stop"
-msgstr ""
+msgstr "_Parar"
 
 #: docklets/Timer/TimerDockItem.vala:317
 msgid "_Dismiss"
-msgstr ""
+msgstr "_Dispensar"
 
 #: docklets/Timer/TimerDockItem.vala:327
 #, c-format
 msgid "%i Minute"
 msgid_plural "%i Minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%i minuto"
+msgstr[1] "%i minutos"
 
 #: docklets/Timer/TimerDockItem.vala:329
 #, c-format
 msgid "%i Hour"
 msgid_plural "%i Hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%i hora"
+msgstr[1] "%i horas"
 
 #: docklets/Timer/TimerDocklet.vala:36
 msgid "Timer"
-msgstr ""
+msgstr "Cronômetro"
 
 #: docklets/Timer/TimerDocklet.vala:41
 msgid ""
 "Counts down and tells you when the time is up; click to start it, right-"
 "click to choose how long."
 msgstr ""
+"Faz uma contagem regressiva e avisa quando o tempo acaba; clique para "
+"iniciar, clique com o botão direito para escolher a duração."
 
 #: docklets/Trash/TrashDockItem.vala:87
 msgid "No items in Trash"
-msgstr ""
+msgstr "Nenhum item na lixeira"
 
 #: docklets/Trash/TrashDockItem.vala:89
 #, c-format
 msgid "%u item in Trash"
 msgid_plural "%u items in Trash"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u item na lixeira"
+msgstr[1] "%u itens na lixeira"
 
 #: docklets/Trash/TrashDockItem.vala:117
-#, fuzzy
-#| msgid "Drop to open with %s"
 msgid "Drop to move to Trash"
-msgstr "Solte para abrir com %s"
+msgstr "Solte para mover para a lixeira"
 
 #: docklets/Trash/TrashDockItem.vala:176
 msgid "Restore Files"
-msgstr ""
+msgstr "Restaurar arquivos"
 
 #: docklets/Trash/TrashDockItem.vala:197
-#, fuzzy
-#| msgid "_Open"
 msgid "_Open Trash"
-msgstr "A_brir"
+msgstr "_Abrir lixeira"
 
 #: docklets/Trash/TrashDockItem.vala:201 docklets/Trash/TrashDockItem.vala:282
 msgid "Empty _Trash"
-msgstr ""
+msgstr "_Esvaziar lixeira"
 
 #: docklets/Trash/TrashDockItem.vala:279
 msgid "Empty all items from Trash?"
-msgstr ""
+msgstr "Esvaziar todos os itens da lixeira?"
 
 #: docklets/Trash/TrashDockItem.vala:280
 msgid "All items in the Trash will be permanently deleted."
-msgstr ""
+msgstr "Todos os itens da lixeira serão excluídos permanentemente."
 
 #: docklets/Trash/TrashDockItem.vala:281 lib/Widgets/ThemeEditor.vala:137
 #: lib/Widgets/ThemeEditor.vala:689
 msgid "_Cancel"
-msgstr ""
+msgstr "_Cancelar"
 
 #: docklets/Trash/TrashDocklet.vala:36
 msgid "Trash"
-msgstr ""
+msgstr "Lixeira"
 
 #: docklets/Trash/TrashDocklet.vala:41
 msgid "Have a look at your trash!"
-msgstr ""
+msgstr "Dê uma olhada na sua lixeira!"
 
 #: docklets/Volume/VolumeDockItem.vala:227
 msgid "No sound server"
-msgstr ""
+msgstr "Sem servidor de som"
 
 #: docklets/Volume/VolumeDockItem.vala:229
 #: docklets/Volume/VolumeDockItem.vala:335
 msgid "No sound output"
-msgstr ""
+msgstr "Sem saída de som"
 
 #: docklets/Volume/VolumeDockItem.vala:231
 msgid "Volume: muted"
-msgstr ""
+msgstr "Volume: mudo"
 
 #: docklets/Volume/VolumeDockItem.vala:233
 #, c-format
 msgid "Volume: %i%%"
-msgstr ""
+msgstr "Volume: %i%%"
 
 #: docklets/Volume/VolumeDockItem.vala:335
 msgid "No sound server is running"
-msgstr ""
+msgstr "Nenhum servidor de som em execução"
 
 #: docklets/Volume/VolumeDockItem.vala:354
 msgid "_Mute"
-msgstr ""
+msgstr "_Mudo"
 
 #: docklets/Volume/VolumeDockItem.vala:362
 msgid "Sound _Settings"
-msgstr ""
+msgstr "_Configurações de som"
 
 #: docklets/Volume/VolumeDocklet.vala:36
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 #: docklets/Volume/VolumeDocklet.vala:41
 msgid "Shows the volume; scroll to change it, click to mute."
-msgstr ""
+msgstr "Mostra o volume; role para alterá-lo, clique para silenciar."
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:51
+#: docklets/Workspaces/WorkspacesDockItem.vala:75
 msgid "Workspaces aren't available on Wayland"
-msgstr ""
+msgstr "Espaços de trabalho não estão disponíveis no Wayland"
 
-#: docklets/Workspaces/WorkspacesDockItem.vala:90
+#: docklets/Workspaces/WorkspacesDockItem.vala:133
 #: docklets/Workspaces/WorkspacesDocklet.vala:36
 msgid "Workspaces"
-msgstr ""
+msgstr "Espaços de trabalho"
 
 #: docklets/Workspaces/WorkspacesDocklet.vala:41
 msgid "Shows your workspaces; click or scroll to switch between them."
 msgstr ""
+"Mostra seus espaços de trabalho; clique ou role para alternar entre eles."
 
 #: lib/DragManager.vala:483 lib/Items/PlaceholderDockItem.vala:51
 msgid "Drop to add to dock"
-msgstr "Solte para adicionar ao dock"
+msgstr "Solte para adicionar à dock"
 
-#: lib/Factories/AbstractMain.vala:600
+#: lib/Factories/AbstractMain.vala:604
 msgid "Website"
-msgstr ""
+msgstr "Site"
 
-#: lib/Factories/AbstractMain.vala:611 src/Main.vala:74
+#: lib/Factories/AbstractMain.vala:615 src/Main.vala:74
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -1006,16 +989,16 @@ msgstr ""
 "  marcos silveira https://launchpad.net/~marcossilveira\n"
 "  álvaro https://launchpad.net/~alvaroantonioluz"
 
-#: lib/Items/ApplicationDockItem.vala:412 lib/Items/FileDockItem.vala:315
+#: lib/Items/ApplicationDockItem.vala:506 lib/Items/FileDockItem.vala:315
 #: lib/Items/FileDockItem.vala:337
 msgid "_Keep in Dock"
-msgstr "_Manter no Dock"
+msgstr "_Manter na dock"
 
-#: lib/Items/ApplicationDockItem.vala:420
+#: lib/Items/ApplicationDockItem.vala:514
 msgid "_Close All"
 msgstr "_Fechar todos"
 
-#: lib/Items/ApplicationDockItem.vala:492
+#: lib/Items/ApplicationDockItem.vala:603
 #, c-format
 msgid "Drop to open with %s"
 msgstr "Solte para abrir com %s"
@@ -1045,448 +1028,449 @@ msgid "_Translate This Application..."
 msgstr "_Traduzir este aplicativo..."
 
 #: lib/Items/DudesDockItem.vala:85
-#, fuzzy
-#| msgid "Preferences"
 msgid "_Preferences"
-msgstr "Preferências"
+msgstr "_Preferências"
 
 #: lib/Items/DudesDockItem.vala:89
 msgid "_About"
-msgstr ""
+msgstr "_Sobre"
 
 #: lib/Items/DudesDockItem.vala:97
 msgid "_Quit"
-msgstr ""
+msgstr "Sa_ir"
 
 #: lib/Widgets/PreferencesWindow.vala:442
 msgid "Same as the desktop"
-msgstr ""
+msgstr "Igual à área de trabalho"
 
 #: lib/Widgets/PreferencesWindow.vala:445
 #, c-format
 msgid "%s (%i%% translated)"
-msgstr ""
+msgstr "%s (%i%% traduzido)"
 
 #: lib/Widgets/PreferencesWindow.vala:475
 msgid "Copied"
-msgstr ""
+msgstr "Copiado"
 
 #: lib/Widgets/PreferencesWindow.vala:706
-#, fuzzy
-#| msgid "Theme:"
 msgid "Copy Theme"
-msgstr "Tema:"
+msgstr "Copiar tema"
 
 #: lib/Widgets/PreferencesWindow.vala:707
 #, c-format
 msgid ""
 "“%s” comes with Dudes Dock and stays as it is. Name your own copy to edit:"
 msgstr ""
+"“%s” vem com o Dudes Dock e continua como está. Dê um nome à sua cópia para "
+"editar:"
 
 #: lib/Widgets/PreferencesWindow.vala:708
 msgid "_Copy and Edit"
-msgstr ""
+msgstr "_Copiar e editar"
 
 #: lib/Widgets/PreferencesWindow.vala:714
 msgid "The theme could not be copied."
-msgstr ""
+msgstr "Não foi possível copiar o tema."
 
-#: lib/Widgets/PreviewWindow.vala:80
-#, fuzzy
-#| msgid "_Close"
+#: lib/Widgets/PreviewWindow.vala:100
 msgid "Close"
-msgstr "_Fechar"
+msgstr "Fechar"
 
 #: lib/Widgets/ThemeEditor.vala:75
 #, c-format
 msgid "%s Custom"
-msgstr ""
+msgstr "%s personalizado"
 
 #: lib/Widgets/ThemeEditor.vala:161
 msgid "Please enter a name."
-msgstr ""
+msgstr "Digite um nome."
 
 #: lib/Widgets/ThemeEditor.vala:164
 msgid "A theme with this name exists already."
-msgstr ""
+msgstr "Já existe um tema com este nome."
 
 #: lib/Widgets/ThemeEditor.vala:272
 msgid "Theme Editor"
-msgstr ""
+msgstr "Editor de temas"
 
 #: lib/Widgets/ThemeEditor.vala:275
 msgid "_Undo Changes"
-msgstr ""
+msgstr "_Desfazer alterações"
 
 #: lib/Widgets/ThemeEditor.vala:276
 msgid "Go back to the theme as it was when the editor opened"
-msgstr ""
+msgstr "Voltar ao tema como estava quando o editor foi aberto"
 
 #: lib/Widgets/ThemeEditor.vala:282
 msgid "_Rename…"
-msgstr ""
+msgstr "_Renomear…"
 
 #: lib/Widgets/ThemeEditor.vala:285
-#, fuzzy
-#| msgid "Open Containing _Folder"
 msgid "Open Theme _Folder"
-msgstr "Abrir _pasta"
+msgstr "Abrir _pasta do tema"
 
 #: lib/Widgets/ThemeEditor.vala:289
 msgid "_Delete Theme…"
-msgstr ""
+msgstr "_Excluir tema…"
 
 #: lib/Widgets/ThemeEditor.vala:295
 msgid "More actions"
-msgstr ""
+msgstr "Mais ações"
 
 #: lib/Widgets/ThemeEditor.vala:302
 msgid "Changes are saved right away; the dock shows them while you edit."
 msgstr ""
+"As alterações são salvas na hora; a dock as mostra enquanto você edita."
 
 #: lib/Widgets/ThemeEditor.vala:312
 msgid "Background"
-msgstr ""
+msgstr "Fundo"
 
 #: lib/Widgets/ThemeEditor.vala:313
 msgid "Top colour"
-msgstr ""
+msgstr "Cor de cima"
 
 #: lib/Widgets/ThemeEditor.vala:313
 msgid "The colour of the background at its outer edge"
-msgstr ""
+msgstr "A cor do fundo na borda externa"
 
 #: lib/Widgets/ThemeEditor.vala:315
-#, fuzzy
-#| msgid "Bottom"
 msgid "Bottom colour"
-msgstr "Fundo"
+msgstr "Cor de baixo"
 
 #: lib/Widgets/ThemeEditor.vala:315
 msgid ""
 "The colour of the background at the screen edge, blended into the top colour"
-msgstr ""
+msgstr "A cor do fundo na borda da tela, misturada com a cor de cima"
 
 #: lib/Widgets/ThemeEditor.vala:317
 msgid "Outline colour"
-msgstr ""
+msgstr "Cor do contorno"
 
 #: lib/Widgets/ThemeEditor.vala:317
 msgid "The line around the background"
-msgstr ""
+msgstr "A linha em volta do fundo"
 
 #: lib/Widgets/ThemeEditor.vala:319
 msgid "Inner line colour"
-msgstr ""
+msgstr "Cor da linha interna"
 
 #: lib/Widgets/ThemeEditor.vala:319
 msgid "A soft highlight just inside the outline"
-msgstr ""
+msgstr "Um brilho suave logo dentro do contorno"
 
 #: lib/Widgets/ThemeEditor.vala:321
 msgid "Line width"
-msgstr ""
+msgstr "Largura das linhas"
 
 #: lib/Widgets/ThemeEditor.vala:321
 msgid "The width of the outline and the inner line"
-msgstr ""
+msgstr "A largura do contorno e da linha interna"
 
 #: lib/Widgets/ThemeEditor.vala:322 lib/Widgets/ThemeEditor.vala:324
 #: lib/Widgets/ThemeEditor.vala:326
 #, c-format
 msgid "%i px"
-msgstr ""
+msgstr "%i px"
 
 #: lib/Widgets/ThemeEditor.vala:323
 msgid "Corner roundness"
-msgstr ""
+msgstr "Arredondamento dos cantos"
 
 #: lib/Widgets/ThemeEditor.vala:323
 msgid "The corners away from the screen edge"
-msgstr ""
+msgstr "Os cantos longe da borda da tela"
 
 #: lib/Widgets/ThemeEditor.vala:325
 msgid "Corner roundness at the screen edge"
-msgstr ""
+msgstr "Arredondamento dos cantos na borda da tela"
 
 #: lib/Widgets/ThemeEditor.vala:325
 msgid "The corners next to the screen edge"
-msgstr ""
+msgstr "Os cantos junto à borda da tela"
 
 #: lib/Widgets/ThemeEditor.vala:329
 msgid "Spacing"
-msgstr ""
+msgstr "Espaçamento"
 
 #: lib/Widgets/ThemeEditor.vala:330
 msgid "At the ends"
-msgstr ""
+msgstr "Nas pontas"
 
 #: lib/Widgets/ThemeEditor.vala:330
 msgid ""
 "The space between the first and last icon and the ends of the dock, in "
 "percent of the icon size"
 msgstr ""
+"O espaço entre o primeiro e o último ícone e as pontas da dock, em "
+"porcentagem do tamanho dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:332
 msgid "Above the icons"
-msgstr ""
+msgstr "Acima dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:332
 msgid ""
 "The space between the icons and the top of the background; below zero the "
 "icons stick out of it"
 msgstr ""
+"O espaço entre os ícones e o topo do fundo; abaixo de zero os ícones ficam "
+"para fora"
 
 #: lib/Widgets/ThemeEditor.vala:334
 msgid "Below the icons"
-msgstr ""
+msgstr "Abaixo dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:334
 msgid "The space between the icons and the screen edge"
-msgstr ""
+msgstr "O espaço entre os ícones e a borda da tela"
 
 #: lib/Widgets/ThemeEditor.vala:336
 msgid "Between the icons"
-msgstr ""
+msgstr "Entre os ícones"
 
 #: lib/Widgets/ThemeEditor.vala:336
 msgid "The space between two icons"
-msgstr ""
+msgstr "O espaço entre dois ícones"
 
 #: lib/Widgets/ThemeEditor.vala:339
 msgid "Indicators and effects"
-msgstr ""
+msgstr "Indicadores e efeitos"
 
 #: lib/Widgets/ThemeEditor.vala:340
-#, fuzzy
-#| msgid "Icon Size:"
 msgid "Indicator size"
-msgstr "Tamanho do Ícone:"
+msgstr "Tamanho dos indicadores"
 
 #: lib/Widgets/ThemeEditor.vala:340
 msgid "The dots under running applications, in percent of the icon size"
 msgstr ""
+"Os pontos sob os aplicativos abertos, em porcentagem do tamanho dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:342
-#, fuzzy
-#| msgid "Lock Icons:"
 msgid "Icon shadow"
-msgstr "Travar Ícones:"
+msgstr "Sombra dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:342
 msgid "The shadow behind each icon, in percent of the icon size"
-msgstr ""
+msgstr "A sombra atrás de cada ícone, em porcentagem do tamanho dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:344
 msgid "Badge colour"
-msgstr ""
+msgstr "Cor dos emblemas"
 
 #: lib/Widgets/ThemeEditor.vala:344
 msgid ""
 "The colour of counters on icons; fully transparent uses the desktop's colour"
 msgstr ""
+"A cor dos contadores nos ícones; totalmente transparente usa a cor da área "
+"de trabalho"
 
 #: lib/Widgets/ThemeEditor.vala:346
 msgid "Urgent colour shift"
-msgstr ""
+msgstr "Mudança da cor urgente"
 
 #: lib/Widgets/ThemeEditor.vala:346
 msgid ""
 "How far the colour of badges and the urgent glow is turned on the colour "
 "wheel"
 msgstr ""
+"Quanto a cor dos emblemas e do brilho urgente gira no círculo cromático"
 
 #: lib/Widgets/ThemeEditor.vala:348
 msgid "Urgent glow"
-msgstr ""
+msgstr "Brilho urgente"
 
 #: lib/Widgets/ThemeEditor.vala:348
 msgid ""
 "The glow of an application that needs attention while the dock is hidden, in "
 "percent of the icon size"
 msgstr ""
+"O brilho de um aplicativo que pede atenção enquanto a dock está oculta, em "
+"porcentagem do tamanho dos ícones"
 
 #: lib/Widgets/ThemeEditor.vala:351
 msgid "Zoom"
-msgstr ""
+msgstr "Zoom"
 
 #: lib/Widgets/ThemeEditor.vala:352
 msgid "Icons grow under the pointer; picking the theme applies it to the dock"
-msgstr ""
+msgstr "Os ícones crescem sob o ponteiro; escolher o tema aplica isso à dock"
 
 #: lib/Widgets/ThemeEditor.vala:357
 msgid "Zoom level"
-msgstr ""
+msgstr "Nível de zoom"
 
 #: lib/Widgets/ThemeEditor.vala:357
 msgid "How large icons grow under the pointer"
-msgstr ""
+msgstr "Quanto os ícones crescem sob o ponteiro"
 
 #: lib/Widgets/ThemeEditor.vala:363
 msgid "_Animations and hiding"
-msgstr ""
+msgstr "_Animações e ocultação"
 
 #: lib/Widgets/ThemeEditor.vala:371
 msgid "Bouncing"
-msgstr ""
+msgstr "Saltos"
 
 #: lib/Widgets/ThemeEditor.vala:372
 msgid "Launch bounce"
-msgstr ""
+msgstr "Salto ao iniciar"
 
 #: lib/Widgets/ThemeEditor.vala:372
 msgid "How high an icon bounces when its application starts, in icon sizes"
 msgstr ""
+"A altura do salto de um ícone quando seu aplicativo inicia, em tamanhos de "
+"ícone"
 
 #: lib/Widgets/ThemeEditor.vala:374
 msgid "Launch bounce time"
-msgstr ""
+msgstr "Duração do salto ao iniciar"
 
 #: lib/Widgets/ThemeEditor.vala:376
 msgid "Urgent bounce"
-msgstr ""
+msgstr "Salto urgente"
 
 #: lib/Widgets/ThemeEditor.vala:376
 msgid ""
 "How high an icon bounces when its application needs attention, in icon sizes"
 msgstr ""
+"A altura do salto de um ícone quando seu aplicativo pede atenção, em "
+"tamanhos de ícone"
 
 #: lib/Widgets/ThemeEditor.vala:378
 msgid "Urgent bounce time"
-msgstr ""
+msgstr "Duração do salto urgente"
 
 #: lib/Widgets/ThemeEditor.vala:381
 msgid "Animations"
-msgstr ""
+msgstr "Animações"
 
 #: lib/Widgets/ThemeEditor.vala:382
 msgid "Click"
-msgstr ""
+msgstr "Clique"
 
 #: lib/Widgets/ThemeEditor.vala:382
 msgid "The flash of an icon when it is clicked"
-msgstr ""
+msgstr "O lampejo de um ícone quando é clicado"
 
 #: lib/Widgets/ThemeEditor.vala:384
-#, fuzzy
-#| msgid "Dodge active window"
 msgid "Active window"
 msgstr "Janela ativa"
 
 #: lib/Widgets/ThemeEditor.vala:384
 msgid "The glow moving to the application of the active window"
-msgstr ""
+msgstr "O brilho que vai para o aplicativo da janela ativa"
 
 #: lib/Widgets/ThemeEditor.vala:386
-#, fuzzy
-#| msgid "Icon Size:"
 msgid "Icons sliding"
-msgstr "Tamanho do Ícone:"
+msgstr "Ícones deslizando"
 
 #: lib/Widgets/ThemeEditor.vala:386
 msgid "Icons sliding in and out of the dock"
-msgstr ""
+msgstr "Ícones entrando e saindo da dock deslizando"
 
 #: lib/Widgets/ThemeEditor.vala:388
 msgid "Icons moving"
-msgstr ""
+msgstr "Ícones se movendo"
 
 #: lib/Widgets/ThemeEditor.vala:388
 msgid "Icons making room or moving to a new place"
-msgstr ""
+msgstr "Ícones abrindo espaço ou indo para um novo lugar"
 
 #: lib/Widgets/ThemeEditor.vala:390
 msgid "Urgent glow time"
-msgstr ""
+msgstr "Duração do brilho urgente"
 
 #: lib/Widgets/ThemeEditor.vala:390
 msgid "How long the urgent glow is shown"
-msgstr ""
+msgstr "Por quanto tempo o brilho urgente é mostrado"
 
 #: lib/Widgets/ThemeEditor.vala:392
 msgid "Urgent glow pulse"
-msgstr ""
+msgstr "Pulso do brilho urgente"
 
 #: lib/Widgets/ThemeEditor.vala:392
 msgid "The time of one pulse of the urgent glow"
-msgstr ""
+msgstr "A duração de um pulso do brilho urgente"
 
 #: lib/Widgets/ThemeEditor.vala:397
 #, no-c-format
 msgid "Below 100% the dock fades to this opacity instead of sliding away"
-msgstr ""
+msgstr "Abaixo de 100% a dock esmaece até esta opacidade em vez de deslizar"
 
 #: lib/Widgets/ThemeEditor.vala:398
 msgid "Opacity when hidden"
-msgstr ""
+msgstr "Opacidade quando oculta"
 
 #: lib/Widgets/ThemeEditor.vala:400
 msgid "Slide time"
-msgstr ""
+msgstr "Duração do deslizamento"
 
 #: lib/Widgets/ThemeEditor.vala:400
 msgid "How long the dock takes to slide away or back"
-msgstr ""
+msgstr "Quanto tempo a dock leva para deslizar para fora ou voltar"
 
 #: lib/Widgets/ThemeEditor.vala:402
 msgid "Fade time"
-msgstr ""
+msgstr "Duração do esmaecimento"
 
 #: lib/Widgets/ThemeEditor.vala:402
 msgid "How long the dock takes to fade out or in"
-msgstr ""
+msgstr "Quanto tempo a dock leva para desaparecer ou reaparecer"
 
 #: lib/Widgets/ThemeEditor.vala:404
 msgid "Background slides first"
-msgstr ""
+msgstr "O fundo desliza primeiro"
 
 #: lib/Widgets/ThemeEditor.vala:404
 msgid ""
 "The background and the icons hide at different speeds and reach the screen "
 "edge together"
 msgstr ""
+"O fundo e os ícones se ocultam em velocidades diferentes e chegam juntos à "
+"borda da tela"
 
 #: lib/Widgets/ThemeEditor.vala:427
 #, c-format
 msgid "%i ms"
-msgstr ""
+msgstr "%i ms"
 
 #: lib/Widgets/ThemeEditor.vala:641
 msgid "The changes could not be undone."
-msgstr ""
+msgstr "Não foi possível desfazer as alterações."
 
 #: lib/Widgets/ThemeEditor.vala:663
 msgid "Rename Theme"
-msgstr ""
+msgstr "Renomear tema"
 
 #: lib/Widgets/ThemeEditor.vala:663
 msgid "The new name of the theme:"
-msgstr ""
+msgstr "O novo nome do tema:"
 
 #: lib/Widgets/ThemeEditor.vala:663
 msgid "_Rename"
-msgstr ""
+msgstr "_Renomear"
 
 #: lib/Widgets/ThemeEditor.vala:672
 msgid "The theme could not be renamed."
-msgstr ""
+msgstr "Não foi possível renomear o tema."
 
 #: lib/Widgets/ThemeEditor.vala:687
 #, c-format
 msgid "Delete the theme “%s”?"
-msgstr ""
+msgstr "Excluir o tema “%s”?"
 
 #: lib/Widgets/ThemeEditor.vala:688
 msgid "Its folder is deleted, this can't be undone."
-msgstr ""
+msgstr "A pasta dele é excluída, isso não pode ser desfeito."
 
 #: lib/Widgets/ThemeEditor.vala:690
 msgid "_Delete"
-msgstr ""
+msgstr "_Excluir"
 
 #: lib/Widgets/ThemeEditor.vala:705
 msgid "The theme could not be deleted."
-msgstr ""
+msgstr "Não foi possível excluir o tema."
 
 #~ msgid "Stupidly simple."
 #~ msgstr "Estupidamente simples."
