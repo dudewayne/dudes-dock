@@ -7,6 +7,13 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Removed
+
+- The translations that covered only a small part of the dock, about 20 of
+  319 texts, in 54 languages. The dock now comes in English, German, Spanish,
+  French, Italian, Dutch, Polish, Brazilian Portuguese and Russian, each
+  translated completely; other desktops show it in English.
+
 ## [1.8.0] - 2026-12-05
 
 ### Added
