@@ -109,6 +109,7 @@ libdudesdock_la_VALASOURCES = \
 	Services/Settings.vala \
 	Services/System.vala \
 	Services/Toplevels.vala \
+	Services/Workspaces.vala \
 	Services/Unity.vala \
 	Services/Worker.vala \
 	Widgets/CompositedWindow.vala \
@@ -185,15 +186,24 @@ libdudesdock_internal_la_SOURCES = \
 	gtk-compat.h \
 	wayland-windows.c \
 	wayland-windows.h \
+	wayland-workspaces.c \
+	wayland-workspaces.h \
+	wayland-screencast.c \
+	wayland-screencast.h \
 	$(NULL)
 
-# The window list on Wayland compositors: wlroots-based ones and KWin
+# The window list on Wayland compositors: wlroots-based ones and KWin, and KWin's virtual desktops
+# and window streams
 if HAVE_LAYER_SHELL
 WAYLAND_WINDOWS_SOURCES = \
 	wlr-foreign-toplevel-management-unstable-v1-client-protocol.h \
 	wlr-foreign-toplevel-management-unstable-v1-protocol.c \
 	plasma-window-management-client-protocol.h \
 	plasma-window-management-protocol.c \
+	plasma-virtual-desktop-client-protocol.h \
+	plasma-virtual-desktop-protocol.c \
+	zkde-screencast-unstable-v1-client-protocol.h \
+	zkde-screencast-unstable-v1-protocol.c \
 	$(NULL)
 endif
 
@@ -234,6 +244,10 @@ CLEANFILES = \
 	wlr-foreign-toplevel-management-unstable-v1-protocol.c \
 	plasma-window-management-client-protocol.h \
 	plasma-window-management-protocol.c \
+	plasma-virtual-desktop-client-protocol.h \
+	plasma-virtual-desktop-protocol.c \
+	zkde-screencast-unstable-v1-client-protocol.h \
+	zkde-screencast-unstable-v1-protocol.c \
 	build-abi \
 	dudesdock.pc \
 	dudesdock.vapi \
@@ -250,6 +264,8 @@ EXTRA_DIST = \
 	libdudesdock.symbols \
 	protocol/wlr-foreign-toplevel-management-unstable-v1.xml \
 	protocol/plasma-window-management.xml \
+	protocol/plasma-virtual-desktop.xml \
+	protocol/zkde-screencast-unstable-v1.xml \
 	dudesdock.deps \
 	dudesdock.pc.in \
 	Version.vala.in \

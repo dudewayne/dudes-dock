@@ -54,6 +54,10 @@ lib/*.h
 !lib/gtk-compat.h
 !lib/wayland-windows.c
 !lib/wayland-windows.h
+!lib/wayland-workspaces.c
+!lib/wayland-workspaces.h
+!lib/wayland-screencast.c
+!lib/wayland-screencast.h
 lib/*.deps
 lib/*.vapi
 lib/*.pc

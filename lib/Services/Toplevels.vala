@@ -53,6 +53,8 @@ namespace DudesDock
 		 * The ids of the virtual desktops the window is on, if the compositor tells (KWin).
 		 */
 		internal Gee.HashSet<string> desktops = new Gee.HashSet<string> ();
+		// KWin's id of the window, for streaming it
+		internal string uuid = "";
 
 		internal Toplevel (void* handle)
 		{
@@ -93,6 +95,14 @@ namespace DudesDock
 				if (desktop in other.desktops)
 					return true;
 			return false;
+		}
+		
+		/**
+		 * Whether it is on the given virtual desktop and not on all of them.
+		 */
+		internal bool is_on_desktop (string id)
+		{
+			return ((state & DudesDockCompat.ToplevelState.ON_ALL_DESKTOPS) == 0 && id in desktops);
 		}
 		
 		public bool is_maximized ()
@@ -396,6 +406,15 @@ namespace DudesDock
 		public bool knows_geometry { get; private set; default = false; }
 		
 		/**
+		 * Whether the compositor can stream windows for the previews: KWin.
+		 */
+		public bool can_preview {
+			get {
+				return (protocol == DudesDockCompat.ToplevelsProtocol.PLASMA && DudesDockCompat.screencast_available ());
+			}
+		}
+		
+		/**
 		 * The protocol the windows come from, for the debug information.
 		 */
 		public string protocol_name { get; private set; default = "none"; }
@@ -481,6 +500,17 @@ namespace DudesDock
 				if (window.announced && !window.is_minimized () && (active == null || window.shares_desktop_with (active)))
 					result.add (window);
 			return result;
+		}
+		
+		/**
+		 * Whether a window for the dock is on the given virtual desktop.
+		 */
+		internal bool has_window_on_desktop (string id)
+		{
+			foreach (var window in toplevels.get_values ())
+				if (window.announced && window.is_on_desktop (id))
+					return true;
+			return false;
 		}
 		
 		/**
@@ -581,6 +611,9 @@ namespace DudesDock
 			case DudesDockCompat.ToplevelEvent.DESKTOP_LEFT:
 				if (text != null)
 					window.desktops.remove (text);
+				break;
+			case DudesDockCompat.ToplevelEvent.UUID:
+				window.uuid = text ?? "";
 				break;
 			case DudesDockCompat.ToplevelEvent.DONE:
 				window_done (window);

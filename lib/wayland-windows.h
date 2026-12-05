@@ -36,7 +36,8 @@ typedef enum {
 	DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_ICON,
 	DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_DESKTOP_ENTERED,
 	DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_DESKTOP_LEFT,
-	DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_SHOWING_DESKTOP
+	DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_SHOWING_DESKTOP,
+	DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_UUID
 } DudesDockCompatToplevelEvent;
 
 typedef enum {
@@ -59,7 +60,7 @@ typedef enum {
 	DUDES_DOCK_COMPAT_TOPLEVELS_PLASMA
 } DudesDockCompatToplevelsProtocol;
 
-/* text is set for TITLE, APP_ID, ICON, DESKTOP_ENTERED and DESKTOP_LEFT, state for STATE and
+/* text is set for TITLE, APP_ID, ICON, DESKTOP_ENTERED, DESKTOP_LEFT and UUID (plasma only), state for STATE and
  * SHOWING_DESKTOP (1 or 0, with a NULL handle), parent (possibly NULL) for PARENT, rect for GEOMETRY.
  * The handle is no longer valid after CLOSED. */
 typedef void (*DudesDockCompatToplevelFunc) (gpointer handle, DudesDockCompatToplevelEvent event,

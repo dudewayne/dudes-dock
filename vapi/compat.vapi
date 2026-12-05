@@ -77,7 +77,8 @@ namespace DudesDockCompat
 		ICON,
 		DESKTOP_ENTERED,
 		DESKTOP_LEFT,
-		SHOWING_DESKTOP
+		SHOWING_DESKTOP,
+		UUID
 	}
 	
 	[Flags]
@@ -110,6 +111,41 @@ namespace DudesDockCompat
 	public void toplevel_close (void* handle);
 	public void toplevel_set_rectangle (void* handle, Gdk.Window? window, int x, int y, int width, int height);
 	public bool toplevels_show_desktop (bool show);
+}
+
+// The virtual desktops of KWin, from plasma-virtual-desktop
+[CCode (cheader_filename = "wayland-workspaces.h", lower_case_cprefix = "dudes_dock_compat_")]
+namespace DudesDockCompat
+{
+	[CCode (cname = "DudesDockCompatWorkspaceEvent", cprefix = "DUDES_DOCK_COMPAT_WORKSPACE_EVENT_", has_type_id = false)]
+	public enum WorkspaceEvent
+	{
+		ADDED,
+		REMOVED,
+		NAME,
+		ACTIVATED,
+		DEACTIVATED,
+		DONE,
+		ROWS
+	}
+	
+	[CCode (cname = "DudesDockCompatWorkspaceFunc")]
+	public delegate void WorkspaceFunc (void* handle, WorkspaceEvent event, string? text, uint number);
+	
+	public bool workspaces_start (WorkspaceFunc func);
+	public void workspace_activate (void* handle);
+}
+
+// Pictures of windows natively on KDE Plasma, streamed by KWin over PipeWire
+[CCode (cheader_filename = "wayland-screencast.h", lower_case_cprefix = "dudes_dock_compat_")]
+namespace DudesDockCompat
+{
+	[CCode (cname = "DudesDockCompatFrameFunc")]
+	public delegate void FrameFunc (Cairo.ImageSurface frame);
+	
+	public bool screencast_available ();
+	public void* screencast_window (string uuid, int max_width, int max_height, owned FrameFunc func);
+	public void screencast_stop (void* capture);
 }
 
 [CCode (cheader_filename = "X11/Xlib.h")]

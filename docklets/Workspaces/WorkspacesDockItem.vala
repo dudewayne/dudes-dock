@@ -30,8 +30,17 @@ namespace DudesDock
 	{
 		const string SHADOW = "#452e00";
 
-		// null natively on Wayland, which offers no workspaces to the dock
+		// A workspace as the icon and the menu show it
+		class Entry
+		{
+			public string name;
+			public bool active;
+			public bool has_windows;
+		}
+
+		// libwnck on X11, the compositor's workspaces natively on Wayland; neither where it has none
 		unowned Wnck.Screen? screen = null;
+		unowned Workspaces? wl_workspaces = null;
 
 		/**
 		 * {@inheritDoc}
@@ -45,24 +54,34 @@ namespace DudesDock
 		{
 			Icon = DudesDock.DockletIcon.get_uri ("workspaces");
 
-			if (!environment_is_native_wayland ())
+			if (environment_is_native_wayland ()) {
+				Workspaces.get_default ().start ();
+				if (Workspaces.get_default ().available)
+					wl_workspaces = Workspaces.get_default ();
+			} else {
 				screen = Wnck.Screen.get_default ();
-			if (screen == null) {
+			}
+
+			if (wl_workspaces != null) {
+				wl_workspaces.changed.connect (handle_changed);
+			} else if (screen != null) {
+				screen.active_workspace_changed.connect (handle_changed);
+				screen.workspace_created.connect (handle_changed);
+				screen.workspace_destroyed.connect (handle_changed);
+				screen.window_opened.connect (handle_changed);
+				screen.window_closed.connect (handle_changed);
+				screen.active_window_changed.connect (handle_changed);
+			} else {
 				Text = _("Workspaces aren't available on Wayland");
 				return;
 			}
-			
-			screen.active_workspace_changed.connect (handle_changed);
-			screen.workspace_created.connect (handle_changed);
-			screen.workspace_destroyed.connect (handle_changed);
-			screen.window_opened.connect (handle_changed);
-			screen.window_closed.connect (handle_changed);
-			screen.active_window_changed.connect (handle_changed);
 			update_text ();
 		}
 
 		~WorkspacesDockItem ()
 		{
+			if (wl_workspaces != null)
+				wl_workspaces.changed.disconnect (handle_changed);
 			if (screen == null)
 				return;
 			
@@ -81,13 +100,37 @@ namespace DudesDock
 			reset_icon_buffer ();
 		}
 
+		Gee.ArrayList<Entry> get_entries ()
+		{
+			var entries = new Gee.ArrayList<Entry> ();
+			if (wl_workspaces != null) {
+				foreach (var workspace in wl_workspaces.get_workspaces ())
+					entries.add (new Entry () {
+						name = workspace.name,
+						active = workspace.is_active,
+						has_windows = wl_workspaces.has_windows (workspace)
+					});
+			} else if (screen != null) {
+				unowned Wnck.Workspace? active = screen.get_active_workspace ();
+				foreach (unowned Wnck.Workspace workspace in screen.get_workspaces ())
+					entries.add (new Entry () {
+						name = workspace.get_name (),
+						active = (workspace == active),
+						has_windows = has_windows (workspace)
+					});
+			}
+			return entries;
+		}
+
 		void update_text ()
 		{
-			if (screen == null)
-				return;
-			
-			unowned Wnck.Workspace? active = screen.get_active_workspace ();
-			Text = (active != null ? active.get_name () : _("Workspaces"));
+			foreach (var entry in get_entries ())
+				if (entry.active) {
+					Text = entry.name;
+					return;
+				}
+			if (screen != null || wl_workspaces != null)
+				Text = _("Workspaces");
 		}
 
 		/**
@@ -95,6 +138,15 @@ namespace DudesDock
 		 */
 		void switch_to (int number, uint32 event_time)
 		{
+			if (number < 0)
+				return;
+
+			if (wl_workspaces != null) {
+				var workspaces = wl_workspaces.get_workspaces ();
+				if (number < workspaces.size && !workspaces[number].is_active)
+					wl_workspaces.activate (workspaces[number]);
+				return;
+			}
 			if (screen == null)
 				return;
 			
@@ -105,16 +157,18 @@ namespace DudesDock
 
 		int active_number ()
 		{
-			if (screen == null)
-				return 0;
-			
-			unowned Wnck.Workspace? active = screen.get_active_workspace ();
-			return (active != null ? active.get_number () : 0);
+			var index = 0;
+			foreach (var entry in get_entries ()) {
+				if (entry.active)
+					return index;
+				index++;
+			}
+			return 0;
 		}
 
 		protected override AnimationType on_clicked (PopupButton button, Gdk.ModifierType mod, uint32 event_time)
 		{
-			var count = (screen != null ? screen.get_workspace_count () : 0);
+			var count = get_entries ().size;
 			if (button == PopupButton.LEFT && count > 1)
 				switch_to ((active_number () + 1) % count, event_time);
 			return AnimationType.NONE;
@@ -135,19 +189,16 @@ namespace DudesDock
 		public override Gee.ArrayList<Gtk.MenuItem> get_menu_items ()
 		{
 			var items = new Gee.ArrayList<Gtk.MenuItem> ();
-			if (screen == null)
-				return items;
-
 			unowned SList<Gtk.RadioMenuItem>? group = null;
-			unowned Wnck.Workspace? active = screen.get_active_workspace ();
-			foreach (unowned Wnck.Workspace workspace in screen.get_workspaces ()) {
-				var item = new Gtk.RadioMenuItem.with_label (group, workspace.get_name ());
+			var number = 0;
+			foreach (var entry in get_entries ()) {
+				var item = new Gtk.RadioMenuItem.with_label (group, entry.name);
 				group = item.get_group ();
-				item.active = (workspace == active);
-				var number = workspace.get_number ();
+				item.active = entry.active;
+				var item_number = number++;
 				item.toggled.connect (() => {
 					if (item.active)
-						switch_to (number, Gtk.get_current_event_time ());
+						switch_to (item_number, Gtk.get_current_event_time ());
 				});
 				items.add (item);
 			}
@@ -166,8 +217,8 @@ namespace DudesDock
 		}
 
 		/**
-		 * The workspaces as a grid as close to a square as they fit, in order
-		 * from left to right and top to bottom.
+		 * The workspaces as a grid in the compositor's rows, or else as close to a square as
+		 * they fit, in order from left to right and top to bottom.
 		 */
 		protected override void draw_icon (Surface surface)
 		{
@@ -175,9 +226,11 @@ namespace DudesDock
 			DudesDock.DockletIcon.paint_tile (surface, "tile-gold");
 			DudesDock.DockletIcon.begin (surface);
 
-			unowned List<Wnck.Workspace>? workspaces = (screen != null ? screen.get_workspaces () : null);
-			var count = int.max (1, (int) workspaces.length ());
+			var entries = get_entries ();
+			var count = int.max (1, entries.size);
 			var columns = (int) Math.ceil (Math.sqrt (count));
+			if (wl_workspaces != null && wl_workspaces.rows > 0)
+				columns = (count + (int) wl_workspaces.rows - 1) / (int) wl_workspaces.rows;
 			var rows = (count + columns - 1) / columns;
 
 			const double LEFT = 22, TOP = 24, WIDTH = 84, HEIGHT = 72, GAP = 5;
@@ -185,16 +238,15 @@ namespace DudesDock
 			var cell_height = (HEIGHT - GAP * (rows - 1)) / rows;
 			var radius = double.min (6, double.min (cell_width, cell_height) / 4);
 
-			unowned Wnck.Workspace? active = (screen != null ? screen.get_active_workspace () : null);
 			var index = 0;
-			foreach (unowned Wnck.Workspace workspace in workspaces) {
+			foreach (var entry in entries) {
 				var x = LEFT + (index % columns) * (cell_width + GAP);
 				var y = TOP + (index / columns) * (cell_height + GAP);
 				DudesDock.DockletIcon.rounded_rectangle (cr, x, y, cell_width, cell_height, radius);
-				if (workspace == active) {
+				if (entry.active) {
 					DudesDock.DockletIcon.fill_symbol (cr, SHADOW);
 				} else {
-					cr.set_source_rgba (1, 1, 1, has_windows (workspace) ? 0.55 : 0.3);
+					cr.set_source_rgba (1, 1, 1, entry.has_windows ? 0.55 : 0.3);
 					cr.fill ();
 				}
 				index++;

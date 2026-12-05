@@ -345,7 +345,7 @@ namespace DudesDock
 			if (environment_is_native_wayland ()) {
 				Toplevels.get_default ().start ();
 				if (Toplevels.get_default ().available)
-					message ("+ Running natively on Wayland, with the window list of wlr-foreign-toplevel");
+					message ("+ Running natively on Wayland, with the window list of %s", Toplevels.get_default ().protocol_name);
 				else
 					message ("+ Running natively on Wayland, without a window list");
 			} else if (!(Gdk.Display.get_default () is Gdk.X11.Display)) {

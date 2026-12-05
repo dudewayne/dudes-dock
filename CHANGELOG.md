@@ -37,6 +37,12 @@ called Dudes Plank.
   tells where windows are. The Desktop docklet uses Plasma's "Show Desktop".
   KWin allows this only to the installed dock, whose menu entry now starts
   it by its full path.
+- Window previews natively on KDE Plasma: KWin streams the windows over
+  PipeWire while the preview is open. Building needs libpipewire for this
+  (optional).
+- The Workspaces docklet natively on KDE Plasma, with the virtual desktops in
+  Plasma's rows, and on sway, with sway's workspaces. Building now needs
+  json-glib.
 
 ### Changed
 

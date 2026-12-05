@@ -22,6 +22,8 @@
 
 #include <gtk/gtk.h>
 #include "wayland-windows.h"
+#include "wayland-workspaces.h"
+#include "wayland-screencast.h"
 
 G_BEGIN_DECLS
 

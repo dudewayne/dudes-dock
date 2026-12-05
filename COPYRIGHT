@@ -20,4 +20,7 @@ MIT-style license in that file.
 
 lib/protocol/plasma-window-management.xml is the protocol description from
 plasma-wayland-protocols, Copyright (C) 2013-2014 Pier Luigi Fiorini, under
-the GNU Lesser General Public License, version 2.1 or later.
+the GNU Lesser General Public License, version 2.1 or later. So are, from the
+same source, lib/protocol/plasma-virtual-desktop.xml, Copyright (C) 2018 Marco
+Martin, and lib/protocol/zkde-screencast-unstable-v1.xml, Copyright (C)
+2020-2021 Aleix Pol Gonzalez.

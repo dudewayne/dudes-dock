@@ -134,6 +134,7 @@ DUDES_DOCK_CORE_PKGS="gobject-2.0 >= $GLIB_MIN_VERSION \
                  gdk-pixbuf-2.0 >= $GDK_PIXBUF_MIN_VERSION \
                  cairo >= $CAIRO_MIN_VERSION \
                  gee-0.8 \
+                 json-glib-1.0 \
                  libbamf3 >= $BAMF_MIN_VERSION \
                  libwnck-3.0 \
                  x11"
@@ -146,6 +147,7 @@ DUDES_DOCK_CORE_VALA_PKGS="--pkg gio-unix-2.0 \
                       --pkg gdk-pixbuf-2.0 \
                       --pkg cairo \
                       --pkg gee-0.8 \
+                      --pkg json-glib-1.0 \
                       --pkg libbamf3 \
                       --pkg libwnck-3.0 \
                       --pkg posix \
@@ -257,6 +259,22 @@ if test "x$enable_layer_shell" = "xyes" ; then
     fi
 fi
 AM_CONDITIONAL([HAVE_LAYER_SHELL], [test "x$enable_layer_shell" = "xyes"])
+
+# Window previews natively on KDE Plasma, whose windows come as PipeWire streams
+PIPEWIRE_PKGS="libpipewire-0.3"
+if test "x$enable_layer_shell" != "xyes" ; then
+    enable_pipewire=no
+else
+    AC_ARG_ENABLE([pipewire],
+                  AS_HELP_STRING([--enable-pipewire],
+                                 [Enable window previews natively on KDE Plasma (needs layer-shell)]),
+                  [enable_pipewire=$enableval],
+                  [PKG_CHECK_MODULES(PIPEWIRE, $PIPEWIRE_PKGS, [enable_pipewire=yes], [enable_pipewire=no])])
+fi
+if test "x$enable_pipewire" = "xyes" ; then
+    DUDES_DOCK_CORE_OPTIONAL_PKGS="$DUDES_DOCK_CORE_OPTIONAL_PKGS $PIPEWIRE_PKGS"
+    AC_DEFINE([HAVE_PIPEWIRE], [1], [Define to 1 for window previews natively on KDE Plasma])
+fi
 
 
 
@@ -413,6 +431,7 @@ ${PACKAGE} ${VERSION}
     HiDPI support...............:  ${enable_hidpi}
     XInput Barriers support.....:  ${enable_barriers}
     Wayland layer-shell support.:  ${enable_layer_shell}
+    KDE window previews.........:  ${enable_pipewire}
 
     Headless Tests..............:  ${enable_headless_tests}
     Google-Mock Tests...........:  ${use_gmock}

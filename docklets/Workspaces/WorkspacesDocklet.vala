@@ -48,7 +48,10 @@ namespace DudesDock
 		
 		public bool is_supported ()
 		{
-			return !environment_is_native_wayland ();
+			if (!environment_is_native_wayland ())
+				return true;
+			Workspaces.get_default ().start ();
+			return Workspaces.get_default ().available;
 		}
 		
 		public DudesDock.DockElement make_element (string launcher, GLib.File file)

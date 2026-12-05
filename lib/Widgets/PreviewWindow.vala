@@ -44,18 +44,38 @@ namespace DudesDock
 		 */
 		class Thumbnail : Gtk.Button
 		{
-			public Bamf.Window window { get; construct; }
+			// One of them: an X11 window, or natively on Wayland a window of KWin
+			public Bamf.Window? window { get; construct; }
 			public uint32 xid { get; construct; }
+			public Toplevel? toplevel { get; construct; }
+
+			/**
+			 * A new picture of the window came with another height.
+			 */
+			public signal void resized ();
 
 			int thumb_width;
 			int thumb_height;
+			string icon_name = "";
 			Gtk.Label title;
 			Gtk.DrawingArea area;
 			Cairo.ImageSurface? snapshot = null;
+			// KWin's stream of the window
+			void* capture = null;
 
 			public Thumbnail (Bamf.Window window, int thumb_width, int thumb_height)
 			{
 				GLib.Object (window: window, xid: window.get_xid (), relief: Gtk.ReliefStyle.NONE);
+				this.thumb_width = thumb_width;
+				this.thumb_height = thumb_height;
+				title.max_width_chars = int.max (8, thumb_width / 8);
+				refresh ();
+			}
+
+			public Thumbnail.for_toplevel (Toplevel toplevel, string icon_name, int thumb_width, int thumb_height)
+			{
+				GLib.Object (toplevel: toplevel, xid: 0U, relief: Gtk.ReliefStyle.NONE);
+				this.icon_name = icon_name;
 				this.thumb_width = thumb_width;
 				this.thumb_height = thumb_height;
 				title.max_width_chars = int.max (8, thumb_width / 8);
@@ -79,6 +99,10 @@ namespace DudesDock
 				close.can_focus = false;
 				close.tooltip_text = _("Close");
 				close.clicked.connect (() => {
+					if (toplevel != null) {
+						toplevel.close ();
+						return;
+					}
 					Wnck.Screen.get_default ();
 					unowned Wnck.Window? w = Wnck.Window.@get (xid);
 					if (w != null)
@@ -93,6 +117,42 @@ namespace DudesDock
 				box.pack_start (area, false, false, 0);
 				add (box);
 				box.show_all ();
+
+				destroy.connect (stop_capture);
+			}
+
+			void stop_capture ()
+			{
+				if (capture == null)
+					return;
+				DudesDockCompat.screencast_stop (capture);
+				capture = null;
+			}
+
+			// The stream sends a picture whenever the window changes
+			void start_capture ()
+			{
+				if (capture != null || toplevel.uuid == "")
+					return;
+
+				var scale = get_scale_factor ();
+				capture = DudesDockCompat.screencast_window (toplevel.uuid, thumb_width * scale, thumb_height * scale, (frame) => {
+					snapshot = frame;
+					if (update_size ())
+						resized ();
+				});
+			}
+
+			bool update_size ()
+			{
+				var scale = get_scale_factor ();
+				var height = (snapshot != null ? int.max (1, snapshot.get_height () / scale) : thumb_height);
+				int old_width, old_height;
+				area.get_size_request (out old_width, out old_height);
+				area.set_size_request (thumb_width, height);
+				area.queue_draw ();
+
+				return (old_height != height);
 			}
 
 			/**
@@ -105,6 +165,19 @@ namespace DudesDock
 			 */
 			public bool refresh ()
 			{
+				if (toplevel != null) {
+					title.label = toplevel.title;
+					tooltip_text = title.label;
+					// No pictures of minimized windows
+					if (toplevel.is_minimized ()) {
+						stop_capture ();
+						snapshot = null;
+					} else {
+						start_capture ();
+					}
+					return update_size ();
+				}
+
 				title.label = window.get_name () ?? "";
 				tooltip_text = title.label;
 				snapshot = take_snapshot ();
@@ -170,16 +243,26 @@ namespace DudesDock
 				var height = widget.get_allocated_height ();
 
 				if (snapshot != null) {
-					var x = (width - snapshot.get_width ()) / 2;
-					var y = (height - snapshot.get_height ()) / 2;
-					cr.set_source_surface (snapshot, x, y);
+					// The stream's pictures are in device pixels
+					var scale = (toplevel != null ? widget.get_scale_factor () : 1);
+					var x = (width - snapshot.get_width () / scale) / 2;
+					var y = (height - snapshot.get_height () / scale) / 2;
+					cr.save ();
+					cr.translate (x, y);
+					cr.scale (1.0 / scale, 1.0 / scale);
+					cr.set_source_surface (snapshot, 0, 0);
 					cr.paint ();
+					cr.restore ();
 					return Gdk.EVENT_STOP;
 				}
 
 				// No contents to show, e.g. a minimized window: draw its icon instead
 				var size = int.min (int.min (width, height), 64) * widget.get_scale_factor ();
-				Gdk.Pixbuf? icon = WindowControl.get_window_icon (window);
+				Gdk.Pixbuf? icon = null;
+				if (window != null)
+					icon = WindowControl.get_window_icon (window);
+				else if (icon_name != "")
+					icon = DrawingService.load_icon (icon_name, size, size);
 				if (icon == null)
 					icon = DrawingService.load_icon ("application-default-icon;;application-x-executable", size, size);
 				if (icon.width != size)
@@ -283,7 +366,22 @@ namespace DudesDock
 		 */
 		public bool wants_preview (DockItem? item)
 		{
-			return (controller.prefs.WindowPreviews && get_preview_windows (item).length () > 0);
+			if (!controller.prefs.WindowPreviews)
+				return false;
+			if (environment_is_native_wayland ())
+				return (Toplevels.get_default ().can_preview && get_preview_toplevels (item).size > 0);
+			return (get_preview_windows (item).length () > 0);
+		}
+
+		/**
+		 * The windows of an item that a preview would show natively on Wayland.
+		 */
+		static Gee.ArrayList<Toplevel> get_preview_toplevels (DockItem? item)
+		{
+			unowned ApplicationDockItem? app_item = (item as ApplicationDockItem);
+			if (app_item == null || app_item.WlApp == null)
+				return new Gee.ArrayList<Toplevel> ();
+			return app_item.WlApp.get_windows ();
 		}
 
 		/**
@@ -383,8 +481,12 @@ namespace DudesDock
 		{
 			box.foreach ((child) => child.destroy ());
 
-			var windows = get_preview_windows (Item);
-			var count = (int) windows.length ();
+			var native = environment_is_native_wayland ();
+			var windows = new GLib.List<unowned Bamf.Window> ();
+			if (!native)
+				windows = get_preview_windows (Item);
+			var toplevels = (native ? get_preview_toplevels (Item) : new Gee.ArrayList<Toplevel> ());
+			var count = (native ? toplevels.size : (int) windows.length ());
 			if (count == 0) {
 				hide_preview ();
 				return false;
@@ -423,6 +525,17 @@ namespace DudesDock
 				thumbnail.show ();
 			}
 
+			foreach (var toplevel in toplevels) {
+				var thumbnail = new Thumbnail.for_toplevel (toplevel, Item.Icon, thumb_width, thumb_height);
+				thumbnail.clicked.connect (thumbnail_clicked);
+				thumbnail.resized.connect (place);
+				if (toplevel.is_active ())
+					thumbnail.get_style_context ().add_class ("active");
+				thumbnail.valign = Gtk.Align.START;
+				box.pack_start (thumbnail, false, false, 0);
+				thumbnail.show ();
+			}
+
 			return true;
 		}
 
@@ -431,19 +544,21 @@ namespace DudesDock
 		 */
 		void refresh ()
 		{
-			var windows = get_preview_windows (Item);
 			var children = box.get_children ();
-
-			var same = (windows.length () == children.length ());
-			if (same) {
+			var same = true;
+			if (environment_is_native_wayland ()) {
+				var toplevels = get_preview_toplevels (Item);
+				same = (toplevels.size == children.length ());
 				unowned GLib.List<unowned Gtk.Widget> child = children;
-				foreach (unowned Bamf.Window window in windows) {
-					if (((Thumbnail) child.data).xid != window.get_xid ()) {
+				foreach (var toplevel in toplevels) {
+					if (!same || ((Thumbnail) child.data).toplevel != toplevel) {
 						same = false;
 						break;
 					}
 					child = child.next;
 				}
+			} else {
+				same = refresh_windows_same (children);
 			}
 
 			if (!same) {
@@ -460,12 +575,34 @@ namespace DudesDock
 				place ();
 		}
 
+		bool refresh_windows_same (GLib.List<unowned Gtk.Widget> children)
+		{
+			var windows = get_preview_windows (Item);
+			var same = (windows.length () == children.length ());
+			if (same) {
+				unowned GLib.List<unowned Gtk.Widget> child = children;
+				foreach (unowned Bamf.Window window in windows) {
+					if (((Thumbnail) child.data).xid != window.get_xid ()) {
+						same = false;
+						break;
+					}
+					child = child.next;
+				}
+			}
+			return same;
+		}
+
 		void thumbnail_clicked (Gtk.Button button)
 		{
-			unowned Bamf.Window window = ((Thumbnail) button).window;
+			unowned Thumbnail thumbnail = (Thumbnail) button;
 			var time = Gtk.get_current_event_time ();
+			var toplevel = thumbnail.toplevel;
+			Bamf.Window? window = thumbnail.window;
 			hide_preview ();
-			WindowControl.focus_window (window, time);
+			if (toplevel != null)
+				toplevel.activate ();
+			else if (window != null)
+				WindowControl.focus_window (window, time);
 		}
 
 		Gdk.Rectangle get_monitor_area ()

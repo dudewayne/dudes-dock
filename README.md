@@ -62,19 +62,24 @@ On a Wayland session it depends on the compositor:
 - **Natively** on compositors with the layer-shell protocol: wlroots-based ones
   (sway, labwc, Wayfire, Hyprland, niri), KDE Plasma and COSMIC. The dock is
   placed on any edge and monitor and reserves its space, with launchers,
-  docklets, menus and tooltips. Where the compositor also offers the
-  wlr-foreign-toplevel protocol (sway, labwc, Wayfire, Hyprland, niri), the
-  dock shows running apps with their indicators, focuses and minimizes them on
-  click, cycles their windows on scroll and lists them in the menu, and the
-  Desktop docklet minimizes all windows and brings them back. Minimizing needs
-  a compositor that minimizes windows, which sway doesn't. The hide modes that
-  react to windows only know whether the active window is maximized or
-  fullscreen, not where windows are. On KDE Plasma the dock does all that as
-  well, with KWin's own icons, and the hide modes know where windows are, as
-  on X11. KWin allows this only to the program its installed `.desktop` file
-  names, `/usr/bin/dudes-dock`, not to a build run from the source folder. On COSMIC the dock shows no
-  running apps and those hide modes keep it shown. Window previews and the
-  Workspaces docklet aren't available natively.
+  docklets, menus and tooltips. What else works depends on what the compositor
+  tells the dock:
+  - **wlroots-based compositors** (sway, labwc, Wayfire, Hyprland, niri): the
+    dock shows running apps with their indicators, focuses and minimizes them
+    on click, cycles their windows on scroll and lists them in the menu, and
+    the Desktop docklet minimizes all windows and brings them back. Minimizing
+    needs a compositor that minimizes windows, which sway doesn't. The hide
+    modes that react to windows only know whether the active window is
+    maximized or fullscreen, not where windows are. On sway the Workspaces
+    docklet shows sway's workspaces.
+  - **KDE Plasma:** all of that with KWin's own icons, and also window
+    previews, hide modes that know where windows are, as on X11, and the
+    Workspaces docklet with the virtual desktops in Plasma's rows. KWin allows
+    the window list and the previews only to the program its installed
+    `.desktop` file names, `/usr/bin/dudes-dock`, not to a build run from the
+    source folder. The previews need PipeWire, which Plasma uses anyway.
+  - **COSMIC:** no running apps, and the hide modes that react to windows keep
+    the dock shown.
 - **Through XWayland** on compositors without layer-shell, e.g. *Cinnamon on
   Wayland* and GNOME. The dock is placed and reserves its space as on X11, but
   it only sees X11 applications: apps that run natively on Wayland, which are

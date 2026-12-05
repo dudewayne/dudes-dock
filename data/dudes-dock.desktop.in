@@ -8,5 +8,6 @@ Exec=@bindir@/dudes-dock
 Icon=dudes-dock
 Terminal=false
 NoDisplay=false
-# KWin shows the dock the windows only if it asks here, and only with the full path in Exec
-X-KDE-Wayland-Interfaces=org_kde_plasma_window_management
+# KWin shows the dock the windows and streams them for the previews only if it asks here,
+# and only with the full path in Exec
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1

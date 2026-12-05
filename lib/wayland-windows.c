@@ -318,9 +318,15 @@ plasma_show_desktop_changed (void *data, struct org_kde_plasma_window_management
 		state == ORG_KDE_PLASMA_WINDOW_MANAGEMENT_SHOW_DESKTOP_ENABLED ? 1 : 0, NULL, NULL);
 }
 
+static uint32_t plasma_bound_version = 0;
+
+// Before version 13, which tells the uuid that KWin streams windows by
 static void
 plasma_window (void *data, struct org_kde_plasma_window_management *manager, uint32_t id)
 {
+	if (plasma_bound_version >= 13)
+		return;
+
 	struct org_kde_plasma_window *window = org_kde_plasma_window_management_get_window (manager, id);
 	org_kde_plasma_window_add_listener (window, &plasma_window_listener, g_new0 (PlasmaWindowData, 1));
 	emit (window, DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_NEW, NULL, 0, NULL, NULL);
@@ -339,6 +345,10 @@ plasma_stacking_order_uuid_changed (void *data, struct org_kde_plasma_window_man
 static void
 plasma_window_with_uuid (void *data, struct org_kde_plasma_window_management *manager, uint32_t id, const char *uuid)
 {
+	struct org_kde_plasma_window *window = org_kde_plasma_window_management_get_window_by_uuid (manager, uuid);
+	org_kde_plasma_window_add_listener (window, &plasma_window_listener, g_new0 (PlasmaWindowData, 1));
+	emit (window, DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_NEW, NULL, 0, NULL, NULL);
+	emit (window, DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_UUID, uuid, 0, NULL, NULL);
 }
 
 static const struct org_kde_plasma_window_management_listener plasma_manager_listener = {
@@ -395,8 +405,9 @@ dudes_dock_compat_toplevels_start (DudesDockCompatToplevelFunc func, gpointer us
 	
 	// Only one of them, KWin's tells more
 	if (plasma_name > 0) {
-		// Version 10 has everything the dock needs, later ones announce windows by uuid instead
-		plasma_manager = wl_registry_bind (registry, plasma_name, &org_kde_plasma_window_management_interface, MIN (plasma_version, 10));
+		// Version 13 announces windows with their uuid, for streaming them
+		plasma_bound_version = MIN (plasma_version, 13);
+		plasma_manager = wl_registry_bind (registry, plasma_name, &org_kde_plasma_window_management_interface, plasma_bound_version);
 		org_kde_plasma_window_management_add_listener (plasma_manager, &plasma_manager_listener, NULL);
 		protocol = DUDES_DOCK_COMPAT_TOPLEVELS_PLASMA;
 	} else if (wlr_name > 0) {
