@@ -7,6 +7,12 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Added
+
+- An `.rpm` for Fedora and a package for Arch Linux with each release.
+  `package-rpm.sh` and `package-arch.sh` build them from the spec file and the
+  PKGBUILD in `packaging/`.
+
 ### Removed
 
 - The translations that covered only a small part of the dock, about 20 of

@@ -1,0 +1,111 @@
+# Builds the .rpm (Fedora) and the Arch Linux package of a release and attaches them to it.
+# Runs when a release is published, or by hand for any tag, e.g. one released earlier.
+name: Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to package, e.g. v1.8.0
+        required: true
+      attach:
+        description: Attach the packages to the tag's release
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  rpm:
+    runs-on: ubuntu-24.04
+    container: fedora:latest
+    timeout-minutes: 30
+    steps:
+      - name: Install packages
+        run: dnf install -y --setopt=install_weak_deps=False git gzip rpm-build 'dnf-command(builddep)'
+
+      # The packaging files of the default branch, the sources of the tag
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the build dependencies
+        run: dnf builddep -y packaging/rpm/dudes-dock.spec
+
+      - name: Build the .rpm
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./package-rpm.sh "$TAG"
+
+      - name: Install the .rpm and start the dock from it
+        run: |
+          dnf install -y dist/*.x86_64.rpm
+          dudes-dock --version
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dudes-dock-rpm
+          path: dist/*.rpm
+          if-no-files-found: error
+
+  arch:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    timeout-minutes: 30
+    steps:
+      - name: Install packages
+        run: pacman -Syu --noconfirm --needed base-devel git
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the build dependencies
+        run: |
+          source packaging/arch/PKGBUILD
+          pacman -S --noconfirm --needed "${depends[@]}" "${makedepends[@]}"
+
+      # makepkg doesn't run as root
+      - name: Build the package
+        run: |
+          useradd -m builder
+          chown -R builder "$GITHUB_WORKSPACE"
+          su builder -c "git config --global --add safe.directory '$GITHUB_WORKSPACE' && ./package-arch.sh '$TAG'"
+
+      - name: Install the package and start the dock from it
+        run: |
+          pacman -U --noconfirm dist/*.pkg.tar.zst
+          dudes-dock --version
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dudes-dock-arch
+          path: dist/*.pkg.tar.zst
+          if-no-files-found: error
+
+  attach:
+    needs: [rpm, arch]
+    if: github.event_name == 'release' || inputs.attach
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Attach the packages to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"

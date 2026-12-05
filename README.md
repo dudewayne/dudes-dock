@@ -99,16 +99,32 @@ On a Wayland session it depends on the compositor:
 On Wayland the pressure to reveal a hidden dock is off; pointing at the screen
 edge still reveals it.
 
-Download the `.deb` from the
+Download the package for your system from the
 [latest release](https://github.com/dudewayne/dudes-dock/releases/latest) and
 install it:
 
-```bash
-sudo apt install ./dudes-dock_*_amd64.deb
-```
+- **Linux Mint, Ubuntu, Debian:** the `.deb`
 
-Then start **Dudes Dock** from the menu, or run `dudes-dock`. To update,
-install the new `.deb` the same way, then quit the dock and start it again.
+  ```bash
+  sudo apt install ./dudes-dock_*_amd64.deb
+  ```
+
+- **Fedora:** the `.rpm`, built on the newest Fedora
+
+  ```bash
+  sudo dnf install ./dudes-dock-*.x86_64.rpm
+  ```
+
+- **Arch Linux and Manjaro:** the `.pkg.tar.zst`
+
+  ```bash
+  sudo pacman -U ./dudes-dock-*-x86_64.pkg.tar.zst
+  ```
+
+The `.rpm` and the Arch package are built and installed automatically for each
+release, but tried by hand much less than the `.deb`. Then start **Dudes
+Dock** from the menu, or run `dudes-dock`. To update, install the new package
+the same way, then quit the dock and start it again.
 
 ## Use
 

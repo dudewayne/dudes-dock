@@ -18,6 +18,8 @@ The path of the checkout must not contain spaces; libtool breaks on them.
 | `./build.sh run` | builds and runs it without installing |
 | `./build.sh install` | installs to `/usr/local` |
 | `./package-deb.sh v1.4.0` | builds an installable `.deb` of a tagged version in `dist/` |
+| `./package-rpm.sh v1.4.0` | the same as `.rpm`, on Fedora, from `packaging/rpm/dudes-dock.spec` |
+| `./package-arch.sh v1.4.0` | the same as Arch Linux package, on Arch, from `packaging/arch/PKGBUILD` |
 
 A plain autotools build works too:
 
@@ -99,6 +101,13 @@ The best example is the existing code.
 1. Move the *Unreleased* entries in [CHANGELOG.md](CHANGELOG.md) to a new
    version heading with the date, and add the version's link at the bottom.
 2. Set the version in `configure.ac`, add the release to
-   `data/dudes-dock.appdata.xml.in` and update `docs/dudes-dock.1`.
+   `data/dudes-dock.appdata.xml.in` and update `docs/dudes-dock.1`. Set it in
+   `packaging/rpm/dudes-dock.spec` (with a `%changelog` entry) and
+   `packaging/arch/PKGBUILD` too; the package scripts take the version from
+   `configure.ac` anyway.
 3. Commit, tag `vX.Y.Z`, run `./package-deb.sh vX.Y.Z` and try the `.deb`.
 4. Push the commit and the tag, and create the GitHub release with the `.deb`.
+   Publishing it starts the *Packages* workflow, which builds the `.rpm` in a
+   Fedora container and the Arch package in an Arch container, installs both
+   and attaches them to the release. For an older tag, run the workflow by hand
+   with that tag.
