@@ -50,6 +50,10 @@ lib/abi*
 lib/*-abi
 lib/*.c
 lib/*.h
+!lib/gtk-compat.c
+!lib/gtk-compat.h
+!lib/wlr-toplevels.c
+!lib/wlr-toplevels.h
 lib/*.deps
 lib/*.vapi
 lib/*.pc

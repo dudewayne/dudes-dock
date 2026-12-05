@@ -36,6 +36,11 @@ namespace DudesDock
 			GLib.Object (Prefs: new DockItemPreferences (), App: app);
 		}
 		
+		internal TransientDockItem.with_toplevel_app (ToplevelApp app)
+		{
+			GLib.Object (Prefs: new DockItemPreferences (), WlApp: app);
+		}
+		
 		public TransientDockItem.with_launcher (string launcher_uri)
 		{
 			GLib.Object (Prefs: new DockItemPreferences.with_launcher (launcher_uri), App: null);
@@ -43,7 +48,15 @@ namespace DudesDock
 		
 		construct
 		{
-			if (App != null) {
+			if (WlApp != null) {
+				if (WlApp.desktop_file == null) {
+					Text = WlApp.get_name ();
+					Icon = icon_for_app_id (WlApp.get_app_id ());
+				} else {
+					Prefs.Launcher = WlApp.desktop_file;
+					load_from_launcher ();
+				}
+			} else if (App != null) {
 				unowned string? launcher = App.get_desktop_file ();
 				if (launcher == null || launcher == "") {
 					Text = App.get_name ();
@@ -65,6 +78,18 @@ namespace DudesDock
 				Source.remove (delayed_update_timer_id);
 				delayed_update_timer_id = 0U;
 			}
+		}
+		
+		/**
+		 * An icon named like an application id, as many Wayland applications have one.
+		 */
+		static string icon_for_app_id (string app_id)
+		{
+			if (app_id != "" && Gtk.IconTheme.get_default ().has_icon (app_id))
+				return app_id;
+			if (app_id != "" && Gtk.IconTheme.get_default ().has_icon (app_id.down ()))
+				return app_id.down ();
+			return "application-x-executable";
 		}
 		
 		void update_forced_pixbuf ()

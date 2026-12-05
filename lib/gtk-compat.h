@@ -21,6 +21,7 @@
 #define __DUDES_DOCK_GTK_COMPAT_H__
 
 #include <gtk/gtk.h>
+#include "wlr-toplevels.h"
 
 G_BEGIN_DECLS
 

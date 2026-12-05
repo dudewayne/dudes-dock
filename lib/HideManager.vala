@@ -147,8 +147,9 @@ namespace DudesDock
 			window.enter_notify_event.connect (handle_enter_notify_event);
 			window.leave_notify_event.connect (handle_leave_notify_event);
 			
-			// Natively on Wayland the dock sees no windows to hide from
+			// Natively on Wayland the dock only knows the windows' states, not where they are
 			if (wnck_screen == null) {
+				Toplevels.get_default ().active_window_changed.connect (schedule_update);
 				schedule_update ();
 				return;
 			}
@@ -171,6 +172,8 @@ namespace DudesDock
 			
 			window.enter_notify_event.disconnect (handle_enter_notify_event);
 			window.leave_notify_event.disconnect (handle_leave_notify_event);
+			
+			Toplevels.get_default ().active_window_changed.disconnect (schedule_update);
 			
 			if (wnck_screen != null) {
 				wnck_screen.window_opened.disconnect (schedule_update);
@@ -468,7 +471,15 @@ namespace DudesDock
 			var active_intersect = false;
 			var new_active_window_intersect = false;
 			var active_maximized_intersect = false;
-			// Natively on Wayland there are no windows to look at
+			// Natively on Wayland only a maximized or fullscreen active window is known to cover the dock
+			unowned Toplevel? active_toplevel = (environment_is_native_wayland () ? Toplevels.get_default ().get_active_window () : null);
+			if (active_toplevel != null && active_toplevel.is_maximized ()) {
+				intersect = true;
+				active_intersect = true;
+				new_active_window_intersect = true;
+				active_maximized_intersect = true;
+			}
+			
 			unowned Wnck.Screen? screen = WindowControl.get_wnck_screen ();
 			unowned Wnck.Window? active_window = (screen != null ? screen.get_active_window () : null);
 			unowned Wnck.Workspace? active_workspace = (screen != null ? screen.get_active_workspace () : null);

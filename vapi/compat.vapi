@@ -59,6 +59,42 @@ namespace DudesDockCompat
 	public bool wayland_has_layer_shell ();
 }
 
+// The windows of a Wayland session, from the wlr-foreign-toplevel-management protocol
+[CCode (cheader_filename = "wlr-toplevels.h", lower_case_cprefix = "dudes_dock_compat_")]
+namespace DudesDockCompat
+{
+	[CCode (cname = "DudesDockCompatToplevelEvent", cprefix = "DUDES_DOCK_COMPAT_TOPLEVEL_EVENT_", has_type_id = false)]
+	public enum ToplevelEvent
+	{
+		NEW,
+		TITLE,
+		APP_ID,
+		STATE,
+		DONE,
+		CLOSED,
+		PARENT
+	}
+
+	[Flags]
+	[CCode (cname = "DudesDockCompatToplevelState", cprefix = "DUDES_DOCK_COMPAT_TOPLEVEL_STATE_", has_type_id = false)]
+	public enum ToplevelState
+	{
+		MAXIMIZED,
+		MINIMIZED,
+		ACTIVATED,
+		FULLSCREEN
+	}
+
+	[CCode (cname = "DudesDockCompatToplevelFunc")]
+	public delegate void ToplevelFunc (void* handle, ToplevelEvent event, string? text, uint state, void* parent);
+
+	public bool toplevels_start (ToplevelFunc func);
+	public void toplevel_activate (void* handle);
+	public void toplevel_set_minimized (void* handle, bool minimized);
+	public void toplevel_close (void* handle);
+	public void toplevel_set_rectangle (void* handle, Gdk.Window? window, int x, int y, int width, int height);
+}
+
 [CCode (cheader_filename = "X11/Xlib.h")]
 namespace X
 {

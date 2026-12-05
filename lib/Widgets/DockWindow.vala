@@ -644,8 +644,23 @@ namespace DudesDock
 					continue;
 				
 				var region = controller.position_manager.get_icon_geometry (appitem, use_hidden_region);
-				WindowControl.update_icon_regions (appitem.App, region);
+				set_icon_region (appitem, region);
 			}
+		}
+		
+		void set_icon_region (ApplicationDockItem appitem, Gdk.Rectangle region)
+		{
+			// Natively on Wayland the region is relative to the dock window
+			if (appitem.WlApp != null) {
+				unowned Gdk.Window? window = get_window ();
+				if (window != null)
+					appitem.WlApp.set_icon_geometry (window, region.x - requested_x, region.y - requested_y,
+						int.max (region.width, 1), int.max (region.height, 1));
+				return;
+			}
+			
+			if (appitem.App != null)
+				WindowControl.update_icon_regions (appitem.App, region);
 		}
 		
 		/**
@@ -662,7 +677,7 @@ namespace DudesDock
 			
 			var use_hidden_region = (menu_is_visible () || controller.hide_manager.Hidden);
 			var region = controller.position_manager.get_icon_geometry (appitem, use_hidden_region);
-			WindowControl.update_icon_regions (appitem.App, region);
+			set_icon_region (appitem, region);
 		}
 		
 		/**

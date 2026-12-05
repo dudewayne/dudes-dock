@@ -113,6 +113,20 @@ namespace DudesDock
 			add (new_item);
 		}
 		
+		protected override void toplevel_app_opened (ToplevelApp app)
+		{
+			unowned ApplicationDockItem? found = item_for_toplevel_app (app);
+			if (found != null) {
+				found.WlApp = app;
+				return;
+			}
+			
+			if (Prefs.PinnedOnly)
+				return;
+			
+			add (new TransientDockItem.with_toplevel_app (app));
+		}
+		
 		void app_closed (DockItem item)
 		{
 			if (item is TransientDockItem
@@ -214,6 +228,16 @@ namespace DudesDock
 				transient_items.add (new TransientDockItem.with_application (app));
 			}
 			
+			foreach (var app in Toplevels.get_default ().get_applications ()) {
+				unowned ApplicationDockItem? found = item_for_toplevel_app (app);
+				if (found != null) {
+					found.WlApp = app;
+					continue;
+				}
+				
+				transient_items.add (new TransientDockItem.with_toplevel_app (app));
+			}
+			
 			add_all (transient_items);
 		}
 		
@@ -253,6 +277,18 @@ namespace DudesDock
 		
 		protected override void handle_item_deleted (DockItem item)
 		{
+			unowned ToplevelApp? toplevel_app = null;
+			if (item is ApplicationDockItem)
+				toplevel_app = ((ApplicationDockItem) item).WlApp;
+			
+			if (toplevel_app != null && toplevel_app.is_running () && !Prefs.PinnedOnly) {
+				var new_item = new TransientDockItem.with_toplevel_app (toplevel_app);
+				item.copy_values_to (new_item);
+				
+				replace (new_item, item);
+				return;
+			}
+			
 			unowned Bamf.Application? app = null;
 			if (item is ApplicationDockItem)
 				app = ((ApplicationDockItem) item).App;

@@ -7,7 +7,7 @@ Report problems and ideas at <https://github.com/dudewayne/dudes-dock/issues>.
 On Linux Mint 22 or Ubuntu 24.04, install the build dependencies:
 
 ```bash
-sudo apt install autoconf automake autopoint build-essential gettext libtool libxml2-utils valac libbamf3-dev libdbusmenu-glib-dev libdbusmenu-gtk3-dev libgee-0.8-dev libgnome-menu-3-dev libgtk-3-dev libgtk-layer-shell-dev libwnck-3-dev libxfixes-dev libxi-dev libpulse-dev
+sudo apt install autoconf automake autopoint build-essential gettext libtool libxml2-utils valac libbamf3-dev libdbusmenu-glib-dev libdbusmenu-gtk3-dev libgee-0.8-dev libgnome-menu-3-dev libgtk-3-dev libgtk-layer-shell-dev libwayland-dev libwnck-3-dev libxfixes-dev libxi-dev libpulse-dev
 ```
 
 The path of the checkout must not contain spaces; libtool breaks on them.

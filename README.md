@@ -62,10 +62,15 @@ On a Wayland session it depends on the compositor:
 - **Natively** on compositors with the layer-shell protocol: wlroots-based ones
   (sway, labwc, Wayfire, Hyprland, niri), KDE Plasma and COSMIC. The dock is
   placed on any edge and monitor and reserves its space, with launchers,
-  docklets, menus and tooltips. Wayland doesn't let it see other applications'
-  windows, so there are no running indicators, window lists or previews, the
-  hide modes that react to windows keep the dock shown, and the Workspaces and
-  Desktop docklets aren't offered.
+  docklets, menus and tooltips. Where the compositor also offers the
+  wlr-foreign-toplevel protocol (sway, labwc, Wayfire, Hyprland, niri), the
+  dock shows running apps with their indicators, focuses and minimizes them on
+  click, cycles their windows on scroll and lists them in the menu. Minimizing
+  needs a compositor that minimizes windows, which sway doesn't. The hide modes
+  that react to windows only know whether the active window is maximized or
+  fullscreen, not where windows are. On KDE Plasma and COSMIC the dock shows
+  no running apps and those hide modes keep it shown. Window previews and the
+  Workspaces and Desktop docklets aren't available natively.
 - **Through XWayland** on compositors without layer-shell, e.g. *Cinnamon on
   Wayland* and GNOME. The dock is placed and reserves its space as on X11, but
   it only sees X11 applications: apps that run natively on Wayland, which are

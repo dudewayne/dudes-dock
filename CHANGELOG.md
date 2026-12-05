@@ -23,6 +23,12 @@ called Dudes Plank.
   monitor, reserving its space, with menus, tooltips and drag and drop. Without
   access to other windows there it shows launchers and docklets only; see the
   README. Building needs gtk-layer-shell for this (optional).
+- Natively on Wayland the dock shows running apps on compositors with the
+  wlr-foreign-toplevel protocol, e.g. sway, labwc, Wayfire, Hyprland and niri:
+  running indicators, focus or minimize on click, scrolling through windows,
+  the window list and "Close All" in the menu, and apps without a launcher as
+  their own items. Intellihide and the dodge modes hide the dock for an active
+  maximized or fullscreen window there.
 
 ### Changed
 

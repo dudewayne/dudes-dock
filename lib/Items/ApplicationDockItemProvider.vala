@@ -50,6 +50,7 @@ namespace DudesDock
 			Paths.ensure_directory_exists (LaunchersDir);
 			
 			Matcher.get_default ().application_opened.connect (app_opened);
+			Toplevels.get_default ().application_opened.connect (toplevel_app_opened);
 			
 			try {
 				items_monitor = LaunchersDir.monitor_directory (0);
@@ -64,6 +65,7 @@ namespace DudesDock
 			queued_files = null;
 			
 			Matcher.get_default ().application_opened.disconnect (app_opened);
+			Toplevels.get_default ().application_opened.disconnect (toplevel_app_opened);
 			
 			if (items_monitor != null) {
 				items_monitor.changed.disconnect (handle_items_dir_changed);
@@ -89,6 +91,32 @@ namespace DudesDock
 				
 				unowned Bamf.Application? item_app = appitem.App;
 				if (item_app != null && item_app == app)
+					return appitem;
+				
+				unowned string launcher = appitem.Launcher;
+				if (launcher != "" && app_desktop_file != null && launcher == app_desktop_file)
+					return appitem;
+			}
+			
+			return null;
+		}
+		
+		protected unowned ApplicationDockItem? item_for_toplevel_app (ToplevelApp app)
+		{
+			string? app_desktop_file = null;
+			if (app.desktop_file != null)
+				try {
+					app_desktop_file = Filename.to_uri (app.desktop_file);
+				} catch (ConvertError e) {
+					warning (e.message);
+				}
+			
+			foreach (var item in internal_elements) {
+				unowned ApplicationDockItem? appitem = (item as ApplicationDockItem);
+				if (appitem == null)
+					continue;
+				
+				if (appitem.WlApp == app)
 					return appitem;
 				
 				unowned string launcher = appitem.Launcher;
@@ -170,6 +198,12 @@ namespace DudesDock
 				if (found != null)
 					found.App = app;
 			}
+			
+			foreach (var app in Toplevels.get_default ().get_applications ()) {
+				unowned ApplicationDockItem? found = item_for_toplevel_app (app);
+				if (found != null)
+					found.WlApp = app;
+			}
 		}
 		
 		/**
@@ -203,6 +237,13 @@ namespace DudesDock
 			unowned ApplicationDockItem? found = item_for_application (app);
 			if (found != null)
 				found.App = app;
+		}
+		
+		protected virtual void toplevel_app_opened (ToplevelApp app)
+		{
+			unowned ApplicationDockItem? found = item_for_toplevel_app (app);
+			if (found != null)
+				found.WlApp = app;
 		}
 		
 		protected void delay_items_monitor ()
@@ -320,7 +361,7 @@ namespace DudesDock
 				// Remove item which only exists because of the presence of
 				// this removed LauncherEntry interface
 				unowned TransientDockItem? transient_item = item as TransientDockItem;
-				if (transient_item != null && transient_item.App == null)
+				if (transient_item != null && !transient_item.has_app ())
 					remove (transient_item);
 				
 				break;
@@ -362,7 +403,7 @@ namespace DudesDock
 				// Remove item which progress-bar/badge is gone and only existed
 				// because of the presence of this LauncherEntry interface
 				unowned TransientDockItem? transient_item = current_item as TransientDockItem;
-				if (transient_item != null && transient_item.App == null
+				if (transient_item != null && !transient_item.has_app ()
 					&& !(transient_item.has_unity_info ()))
 					remove (transient_item);
 				

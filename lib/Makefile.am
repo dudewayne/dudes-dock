@@ -108,6 +108,7 @@ libdudesdock_la_VALASOURCES = \
 	Services/Preferences.vala \
 	Services/Settings.vala \
 	Services/System.vala \
+	Services/Toplevels.vala \
 	Services/Unity.vala \
 	Services/Worker.vala \
 	Widgets/CompositedWindow.vala \
@@ -182,10 +183,30 @@ libdudesdock_internal_la_VALASOURCES = \
 libdudesdock_internal_la_SOURCES = \
 	gtk-compat.c \
 	gtk-compat.h \
+	wlr-toplevels.c \
+	wlr-toplevels.h \
 	$(NULL)
+
+# The window list on wlroots-based Wayland compositors
+WLR_TOPLEVEL_PROTOCOL = $(srcdir)/protocol/wlr-foreign-toplevel-management-unstable-v1.xml
+if HAVE_LAYER_SHELL
+WLR_TOPLEVEL_SOURCES = \
+	wlr-foreign-toplevel-management-unstable-v1-client-protocol.h \
+	wlr-foreign-toplevel-management-unstable-v1-protocol.c \
+	$(NULL)
+endif
+
+wlr-foreign-toplevel-management-unstable-v1-client-protocol.h: $(WLR_TOPLEVEL_PROTOCOL)
+	$(AM_V_GEN) $(WAYLAND_SCANNER) client-header $< $@
+
+wlr-foreign-toplevel-management-unstable-v1-protocol.c: $(WLR_TOPLEVEL_PROTOCOL)
+	$(AM_V_GEN) $(WAYLAND_SCANNER) private-code $< $@
+
+$(libdudesdock_internal_la_OBJECTS): $(WLR_TOPLEVEL_SOURCES)
 
 nodist_libdudesdock_internal_la_SOURCES = \
 	$(libdudesdock_internal_la_VALASOURCES:.vala=.c) \
+	$(WLR_TOPLEVEL_SOURCES) \
 	$(NULL)
 
 dudesdock-internal.h dudesdock-internal.vapi: libdudesdock_internal_la_vala.stamp
@@ -208,6 +229,8 @@ CLEANFILES = \
 	libdudesdock_internal_la_vala.stamp \
 	$(nodist_libdudesdock_la_SOURCES) \
 	$(nodist_libdudesdock_internal_la_SOURCES) \
+	wlr-foreign-toplevel-management-unstable-v1-client-protocol.h \
+	wlr-foreign-toplevel-management-unstable-v1-protocol.c \
 	build-abi \
 	dudesdock.pc \
 	dudesdock.vapi \
@@ -222,6 +245,7 @@ EXTRA_DIST = \
 	$(libdudesdock_internal_la_VALASOURCES) \
 	abicheck.sh \
 	libdudesdock.symbols \
+	protocol/wlr-foreign-toplevel-management-unstable-v1.xml \
 	dudesdock.deps \
 	dudesdock.pc.in \
 	Version.vala.in \

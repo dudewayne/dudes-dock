@@ -250,6 +250,11 @@ if test "x$enable_layer_shell" = "xyes" ; then
     DUDES_DOCK_CORE_VALA_PKGS="$DUDES_DOCK_CORE_VALA_PKGS --pkg gtk-layer-shell-0"
     VALAFLAGS="$VALAFLAGS --define HAVE_LAYER_SHELL"
     AC_DEFINE([HAVE_LAYER_SHELL], [1], [Define to 1 to run natively on Wayland with layer-shell])
+    # Generates the code of the window-list protocol of wlroots-based compositors
+    AC_PATH_PROG([WAYLAND_SCANNER], [wayland-scanner])
+    if test "x$WAYLAND_SCANNER" = "x" ; then
+        AC_MSG_ERROR([wayland-scanner is needed to run natively on Wayland, or use --disable-layer-shell])
+    fi
 fi
 AM_CONDITIONAL([HAVE_LAYER_SHELL], [test "x$enable_layer_shell" = "xyes"])
 

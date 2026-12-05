@@ -101,6 +101,38 @@ namespace DudesDock
 			}
 		}
 		
+		ToplevelApp? toplevel_app = null;
+		/**
+		 * The application's windows when running natively on Wayland, instead of {@link App}.
+		 */
+		public ToplevelApp? WlApp {
+			internal get {
+				return toplevel_app;
+			}
+			internal construct set {
+				if (toplevel_app == value)
+					return;
+				
+				if (toplevel_app != null)
+					toplevel_app_signals_disconnect (toplevel_app);
+				
+				toplevel_app = value;
+				
+				if (toplevel_app != null) {
+					toplevel_app_signals_connect (toplevel_app);
+					handle_active_changed (toplevel_app.is_active ());
+					handle_urgent_changed (toplevel_app.is_urgent ());
+					update_indicator ();
+					if (toplevel_app.is_running ())
+						app_window_added ();
+				} else {
+					reset_application_status ();
+				}
+				
+				unity_update_application_uri ();
+			}
+		}
+		
 		Gee.ArrayList<string> supported_mime_types;
 		Gee.ArrayList<string> actions;
 		Gee.HashMap<string, string> actions_map;
@@ -140,6 +172,7 @@ namespace DudesDock
 			actions_map = null;
 			
 			App = null;
+			WlApp = null;
 #if HAVE_DBUSMENU
 			Quicklist = null;
 #endif
@@ -169,6 +202,58 @@ namespace DudesDock
 			app.closed.disconnect (handle_closed);
 		}
 		
+		void toplevel_app_signals_connect (ToplevelApp app)
+		{
+			app.active_changed.connect_after (handle_active_changed);
+			app.name_changed.connect_after (handle_name_changed);
+			app.window_added.connect_after (handle_toplevel_added);
+			app.window_removed.connect_after (handle_toplevel_removed);
+			app.closed.connect_after (handle_closed);
+		}
+		
+		void toplevel_app_signals_disconnect (ToplevelApp app)
+		{
+			app.active_changed.disconnect (handle_active_changed);
+			app.name_changed.disconnect (handle_name_changed);
+			app.window_added.disconnect (handle_toplevel_added);
+			app.window_removed.disconnect (handle_toplevel_removed);
+			app.closed.disconnect (handle_closed);
+		}
+		
+		void handle_toplevel_added (Toplevel window)
+		{
+			update_indicator ();
+			
+			app_window_added ();
+		}
+		
+		void handle_toplevel_removed (Toplevel window)
+		{
+			update_indicator ();
+			
+			app_window_removed ();
+		}
+		
+		/**
+		 * Whether a running application backs this item, natively on Wayland or through bamf.
+		 */
+		internal bool has_app ()
+		{
+			return (App != null || WlApp != null);
+		}
+		
+		/**
+		 * The number of the application's windows, without dialogs.
+		 */
+		uint get_window_count ()
+		{
+			if (WlApp != null)
+				return WlApp.get_windows ().size;
+			if (App != null)
+				return App.get_windows ().length ();
+			return 0U;
+		}
+		
 		void initialize_states ()
 			requires (App != null)
 		{
@@ -180,11 +265,14 @@ namespace DudesDock
 		
 		public bool is_running ()
 		{
-			return (App != null && App.is_running ());
+			return ((App != null && App.is_running ()) || (WlApp != null && WlApp.is_running ()));
 		}
 		
 		public bool is_window ()
 		{
+			if (WlApp != null)
+				return (WlApp.desktop_file == null);
+			
 			if (App == null)
 				return false;
 			
@@ -203,6 +291,7 @@ namespace DudesDock
 		void handle_closed ()
 		{
 			App = null;
+			WlApp = null;
 			
 			app_closed ();
 		}
@@ -289,7 +378,7 @@ namespace DudesDock
 				return;
 			}
 			
-			var window_count = App.get_windows ().length ();
+			var window_count = get_window_count ();
 			
 			if (window_count <= 1) {
 				if (Indicator != IndicatorState.SINGLE)
@@ -321,14 +410,17 @@ namespace DudesDock
 		{
 			if (!is_window ())
 				if (button == PopupButton.MIDDLE
-					|| (button == PopupButton.LEFT && (App == null || App.get_windows ().length () == 0
+					|| (button == PopupButton.LEFT && (get_window_count () == 0
 					|| (mod & Gdk.ModifierType.CONTROL_MASK) == Gdk.ModifierType.CONTROL_MASK))) {
 					launch ();
 					return AnimationType.BOUNCE;
 				}
 			
-			if (button == PopupButton.LEFT && App != null && App.get_windows ().length () > 0) {
-				WindowControl.smart_focus (App, event_time);
+			if (button == PopupButton.LEFT && get_window_count () > 0) {
+				if (WlApp != null)
+					WlApp.smart_focus ();
+				else
+					WindowControl.smart_focus (App, event_time);
 				return AnimationType.DARKEN;
 			}
 			
@@ -340,7 +432,7 @@ namespace DudesDock
 		 */
 		protected override AnimationType on_scrolled (Gdk.ScrollDirection direction, Gdk.ModifierType mod, uint32 event_time)
 		{
-			if (App == null || App.get_windows ().length () == 0)
+			if (get_window_count () == 0)
 				return AnimationType.NONE;
 			
 			if (GLib.get_monotonic_time () - LastScrolled < ITEM_SCROLL_DURATION * 1000)
@@ -348,7 +440,9 @@ namespace DudesDock
 			
 			LastScrolled = GLib.get_monotonic_time ();
 			
-			if (direction == Gdk.ScrollDirection.UP || direction == Gdk.ScrollDirection.LEFT)
+			if (WlApp != null)
+				WlApp.focus_next (direction == Gdk.ScrollDirection.UP || direction == Gdk.ScrollDirection.LEFT);
+			else if (direction == Gdk.ScrollDirection.UP || direction == Gdk.ScrollDirection.LEFT)
 				WindowControl.focus_previous (App, event_time);
 			else
 				WindowControl.focus_next (App, event_time);
@@ -401,9 +495,7 @@ namespace DudesDock
 			if (App != null)
 				windows = App.get_windows ();
 			
-			var window_count = 0U;
-			if (windows != null)
-				window_count = windows.length ();
+			var window_count = get_window_count ();
 			
 			unowned DefaultApplicationDockItemProvider? default_provider = (Container as DefaultApplicationDockItemProvider);
 			if (default_provider != null
@@ -418,7 +510,10 @@ namespace DudesDock
 			var event_time = Gtk.get_current_event_time ();
 			if (is_running () && window_count > 0) {
 				var item = create_menu_item ((window_count > 1 ? _("_Close All") : _("_Close")), "window-close-symbolic;;window-close");
-				item.activate.connect (() => WindowControl.close_all (App, event_time));
+				if (WlApp != null)
+					item.activate.connect (() => WlApp.close_all ());
+				else
+					item.activate.connect (() => WindowControl.close_all (App, event_time));
 				items.add (item);
 			}
 			
@@ -453,7 +548,21 @@ namespace DudesDock
 				}
 			}
 			
-			if (is_running () && window_count > 1) {
+			if (is_running () && window_count > 1 && WlApp != null) {
+				if (items.size > 0)
+					items.add (new Gtk.SeparatorMenuItem ());
+				
+				foreach (var window in WlApp.get_windows ()) {
+					var window_item = create_literal_menu_item (shorten_window_name (window.title), Icon);
+					
+					if (window.is_active ())
+						window_item.set_sensitive (false);
+					else
+						window_item.activate.connect (() => window.activate ());
+					
+					items.add (window_item);
+				}
+			} else if (is_running () && window_count > 1 && windows != null) {
 				if (items.size > 0)
 					items.add (new Gtk.SeparatorMenuItem ());
 				
@@ -703,7 +812,8 @@ namespace DudesDock
 		{
 			unity_application_uri = null;
 			
-			unowned string? desktop_file = (App != null ? App.get_desktop_file () : Launcher);
+			unowned string? desktop_file = (App != null ? App.get_desktop_file ()
+				: (WlApp != null && WlApp.desktop_file != null ? WlApp.desktop_file : Launcher));
 			if (desktop_file == null || desktop_file == "")
 				return;
 			

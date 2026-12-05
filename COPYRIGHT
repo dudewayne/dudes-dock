@@ -13,3 +13,7 @@ Michal Hruby
 
 The copyright notices in the individual source files remain valid.
 See COPYING and COPYING.LGPL2.1 for the license terms.
+
+lib/protocol/wlr-foreign-toplevel-management-unstable-v1.xml is the protocol
+description from wlr-protocols, Copyright (C) 2018 Ilia Bozhinov, under the
+MIT-style license in that file.
