@@ -84,13 +84,14 @@ jobs:
 
       - name: Install the package and start the dock from it
         run: |
-          pacman -U --noconfirm dist/*.pkg.tar.zst
+          pacman -U --noconfirm dist/dudes-dock-[0-9]*.pkg.tar.zst
           dudes-dock --version
 
       - uses: actions/upload-artifact@v7
         with:
           name: dudes-dock-arch
-          path: dist/*.pkg.tar.zst
+          # Not the debug package makepkg also writes
+          path: dist/dudes-dock-[0-9]*.pkg.tar.zst
           if-no-files-found: error
 
   attach:
