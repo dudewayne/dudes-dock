@@ -15,6 +15,8 @@ called Dudes Plank.
 
 ### Fixed
 
+- The close button of a window's preview closes the window instead of
+  switching to it.
 - A window that reserves more than half of the monitor, which no real panel
   does, no longer pushes the dock off the screen; it is left out.
 - An unexpected answer from sway's IPC socket can no longer crash the dock.

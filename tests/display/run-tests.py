@@ -581,6 +581,54 @@ def previews(session, enabled):
           lambda: "popups %s" % session.popups())
 
 
+def preview_close(session):
+    """A click on a window's thumbnail switches to the window, a click on its close button
+    closes it."""
+    session.allow_bamf()
+    session.set("window-previews", "true")
+    session.start_app()
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    # The window manager lists the dock's window too
+    windows = lambda: len(session.prop(session.root, "_NET_CLIENT_LIST") or [])
+    large = lambda: [p for p in session.popups() if p[3] > 80]
+    before = windows()
+
+    def click_in_preview(where):
+        """Shows the preview of the running application and clicks in it."""
+        columns, rows = session.drawn_columns()
+        dx, dy, _, _ = session.dock_geometry()
+        size = rows[-1] - rows[0]
+        icon_x, icon_y = dx + columns[-1] - size // 2, dy + rows[0] + size // 2
+        session.move_pointer(icon_x - 200, icon_y)
+        time.sleep(0.5)
+        session.move_pointer(icon_x, icon_y)
+        check(session, "window preview is shown", lambda: large(), lambda: "popups %s" % session.popups())
+        if session.failures:
+            return False
+        x, y, w, h = large()[0]
+        session.move_pointer(icon_x, y + h + 4)
+        session.move_pointer(x + w // 2, y + h // 2)
+        time.sleep(0.5)
+        session.move_pointer(*where(x, y, w, h))
+        time.sleep(0.5)
+        xtest.fake_input(session.display, X.ButtonPress, 1)
+        xtest.fake_input(session.display, X.ButtonRelease, 1)
+        session.display.sync()
+        return True
+
+    details = lambda: "%i windows of %i, popups %s\n%s" % (windows(), before, session.popups(), session.log("app"))
+    # The middle of the picture, then the close button in the top right corner of the only thumbnail
+    if not click_in_preview(lambda x, y, w, h: (x + w // 2, y + h * 2 // 3)):
+        return
+    check(session, "a click on the thumbnail hides the preview", lambda: not large(), details)
+    time.sleep(1)
+    check(session, "and keeps the window", lambda: windows() == before, details)
+    if session.failures or not click_in_preview(lambda x, y, w, h: (x + w - 28, y + 28)):
+        return
+    check(session, "a click on the close button closes the window", lambda: windows() == before - 1, details)
+
+
 def popup_brightness(session, popup):
     """The brightness (0-255) of a popup's background, next to its left edge in the middle."""
     x, y, w, h = popup
@@ -1600,6 +1648,7 @@ SCENARIOS += [("preferences window", preferences_window, (), "xephyr")]
 SCENARIOS += [("debug info", debug_info, (), "xephyr")]
 SCENARIOS += [("language", language, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
+SCENARIOS += [("preview close button", preview_close, (), "xephyr")]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
 SCENARIOS += [("panel grows later, " + p, panel_grows, (p,), "xephyr") for p in ("right", "left", "bottom")]

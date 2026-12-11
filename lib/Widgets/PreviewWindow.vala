@@ -41,8 +41,11 @@ namespace DudesDock
 
 		/**
 		 * One window in the preview: its title, a thumbnail and a close button.
+		 *
+		 * The close button lies over the thumbnail's button instead of inside it:
+		 * a button catches every click within it, so one inside would never get any.
 		 */
-		class Thumbnail : Gtk.Button
+		class Thumbnail : Gtk.Overlay
 		{
 			// One of them: an X11 window, or natively on Wayland a window of KWin
 			public Bamf.Window? window { get; construct; }
@@ -54,9 +57,16 @@ namespace DudesDock
 			 */
 			public signal void resized ();
 
+			/**
+			 * The thumbnail was clicked, outside of its close button.
+			 */
+			public signal void clicked ();
+
 			int thumb_width;
 			int thumb_height;
 			string icon_name = "";
+			Gtk.Button button;
+			Gtk.Widget close_place;
 			Gtk.Label title;
 			Gtk.DrawingArea area;
 			Cairo.ImageSurface? snapshot = null;
@@ -65,7 +75,7 @@ namespace DudesDock
 
 			public Thumbnail (Bamf.Window window, int thumb_width, int thumb_height)
 			{
-				GLib.Object (window: window, xid: window.get_xid (), relief: Gtk.ReliefStyle.NONE);
+				GLib.Object (window: window, xid: window.get_xid ());
 				this.thumb_width = thumb_width;
 				this.thumb_height = thumb_height;
 				title.max_width_chars = int.max (8, thumb_width / 8);
@@ -74,7 +84,7 @@ namespace DudesDock
 
 			public Thumbnail.for_toplevel (Toplevel toplevel, string icon_name, int thumb_width, int thumb_height)
 			{
-				GLib.Object (toplevel: toplevel, xid: 0U, relief: Gtk.ReliefStyle.NONE);
+				GLib.Object (toplevel: toplevel, xid: 0U);
 				this.icon_name = icon_name;
 				this.thumb_width = thumb_width;
 				this.thumb_height = thumb_height;
@@ -84,7 +94,10 @@ namespace DudesDock
 
 			construct
 			{
-				can_focus = false;
+				button = new Gtk.Button ();
+				button.relief = Gtk.ReliefStyle.NONE;
+				button.can_focus = false;
+				button.clicked.connect (() => clicked ());
 
 				var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 4);
 				var header = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 4);
@@ -108,17 +121,59 @@ namespace DudesDock
 					if (w != null)
 						w.close (Gtk.get_current_event_time ());
 				});
-				header.pack_end (close, false, false, 0);
+				// The thumbnail stays highlighted while the pointer is on its close button
+				close.enter_notify_event.connect (() => {
+					button.set_state_flags (Gtk.StateFlags.PRELIGHT, false);
+					return Gdk.EVENT_PROPAGATE;
+				});
+				close.leave_notify_event.connect (() => {
+					button.unset_state_flags (Gtk.StateFlags.PRELIGHT);
+					return Gdk.EVENT_PROPAGATE;
+				});
+
+				// An empty place in the title row, which the close button covers
+				close_place = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
+				var size_group = new Gtk.SizeGroup (Gtk.SizeGroupMode.BOTH);
+				size_group.add_widget (close);
+				size_group.add_widget (close_place);
+				header.pack_end (close_place, false, false, 0);
 
 				area = new Gtk.DrawingArea ();
 				area.draw.connect (draw_thumbnail);
 
 				box.pack_start (header, false, false, 0);
 				box.pack_start (area, false, false, 0);
-				add (box);
-				box.show_all ();
+				button.add (box);
+				add (button);
+				button.show_all ();
+
+				// Until its place is known, in the top right corner instead of over everything
+				close.halign = Gtk.Align.END;
+				close.valign = Gtk.Align.START;
+				add_overlay (close);
+				close.show ();
+				get_child_position.connect ((widget, out allocation) => {
+					allocation = Gtk.Allocation ();
+					int x, y;
+					if (widget != close || close_place.get_allocated_width () <= 1
+						|| !close_place.translate_coordinates (this, 0, 0, out x, out y))
+						return false;
+					allocation.x = x;
+					allocation.y = y;
+					allocation.width = close_place.get_allocated_width ();
+					allocation.height = close_place.get_allocated_height ();
+					return true;
+				});
 
 				destroy.connect (stop_capture);
+			}
+
+			/**
+			 * Shows the thumbnail as the one of the active window.
+			 */
+			public void mark_active ()
+			{
+				button.get_style_context ().add_class ("active");
 			}
 
 			void stop_capture ()
@@ -167,7 +222,7 @@ namespace DudesDock
 			{
 				if (toplevel != null) {
 					title.label = toplevel.title;
-					tooltip_text = title.label;
+					button.tooltip_text = title.label;
 					// No pictures of minimized windows
 					if (toplevel.is_minimized ()) {
 						stop_capture ();
@@ -179,7 +234,7 @@ namespace DudesDock
 				}
 
 				title.label = window.get_name () ?? "";
-				tooltip_text = title.label;
+				button.tooltip_text = title.label;
 				snapshot = take_snapshot ();
 
 				var height = (snapshot != null ? snapshot.get_height () : thumb_height);
@@ -518,7 +573,7 @@ namespace DudesDock
 				var thumbnail = new Thumbnail (window, thumb_width, thumb_height);
 				thumbnail.clicked.connect (thumbnail_clicked);
 				if (window.is_active ())
-					thumbnail.get_style_context ().add_class ("active");
+					thumbnail.mark_active ();
 				// thumbnails of different heights line up at the top
 				thumbnail.valign = Gtk.Align.START;
 				box.pack_start (thumbnail, false, false, 0);
@@ -530,7 +585,7 @@ namespace DudesDock
 				thumbnail.clicked.connect (thumbnail_clicked);
 				thumbnail.resized.connect (place);
 				if (toplevel.is_active ())
-					thumbnail.get_style_context ().add_class ("active");
+					thumbnail.mark_active ();
 				thumbnail.valign = Gtk.Align.START;
 				box.pack_start (thumbnail, false, false, 0);
 				thumbnail.show ();
@@ -592,9 +647,8 @@ namespace DudesDock
 			return same;
 		}
 
-		void thumbnail_clicked (Gtk.Button button)
+		void thumbnail_clicked (Thumbnail thumbnail)
 		{
-			unowned Thumbnail thumbnail = (Thumbnail) button;
 			var time = Gtk.get_current_event_time ();
 			var toplevel = thumbnail.toplevel;
 			Bamf.Window? window = thumbnail.window;
