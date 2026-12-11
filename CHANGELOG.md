@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-11
+
 ### Added
 
 - An `.rpm` for Fedora and a package for Arch Linux with each release.
@@ -290,7 +292,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/dudewayne/dudes-dock/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/dudewayne/dudes-dock/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/dudewayne/dudes-dock/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/dudewayne/dudes-dock/compare/v1.5.1...v1.6.0

@@ -4,7 +4,7 @@
 # with the source tarball of a release, rpmbuild -ba builds it as it is.
 
 Name:           dudes-dock
-Version:        1.8.0
+Version:        1.9.0
 Release:        1%{?dist}
 Summary:        Dock for the Linux desktop
 
@@ -89,5 +89,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Fri Dec 11 2026 Dudemeister <https://github.com/dudewayne/dudes-dock> - 1.9.0-1
+- Release 1.9.0, see CHANGELOG.md
+
 * Sat Dec 05 2026 Dudemeister <https://github.com/dudewayne/dudes-dock> - 1.8.0-1
 - First RPM package, see CHANGELOG.md for the changes of each release

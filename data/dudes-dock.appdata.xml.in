@@ -34,6 +34,7 @@
     <binary>dudes-dock</binary>
   </provides>
   <releases>
+    <release version="1.9.0" date="2026-12-11"/>
     <release version="1.8.0" date="2026-12-05"/>
     <release version="1.7.0" date="2026-12-04"/>
     <release version="1.6.0" date="2026-12-04"/>
