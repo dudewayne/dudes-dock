@@ -25,6 +25,7 @@ namespace DudesDockTests
 	{
 		Test.add_func ("/Items/DockItem/basics", items_dockitem);
 		Test.add_func ("/Items/FileDockItem/basics", items_filedockitem);
+		Test.add_func ("/Items/FileDockItem/trusted_launcher", items_filedockitem_trusted_launcher);
 		Test.add_func ("/Items/ApplicationDockItem/basics", items_applicationdockitem);
 		Test.add_func ("/Items/TransientDockItem/basics", items_transientdockitem);
 		
@@ -93,6 +94,36 @@ namespace DudesDockTests
 		assert (icon != null);
 		assert (icon.Width == 64);
 		assert (icon.Height == 64);
+	}
+	
+	void items_filedockitem_trusted_launcher ()
+	{
+		string dir;
+		try {
+			dir = DirUtils.make_tmp ("dudes-dock-test-XXXXXX");
+		} catch (Error e) {
+			assert_not_reached ();
+		}
+		var launcher = Path.build_filename (dir, "invoice.desktop");
+		var other = Path.build_filename (dir, "script.sh");
+		try {
+			FileUtils.set_contents (launcher, "[Desktop Entry]\nType=Application\nName=Invoice.pdf\nExec=true\n");
+			FileUtils.set_contents (other, "#!/bin/sh\n");
+		} catch (Error e) {
+			assert_not_reached ();
+		}
+		
+		// A downloaded .desktop file isn't executable: it must not run as a launcher
+		FileUtils.chmod (launcher, 0644);
+		assert (!FileDockItem.is_trusted_launcher (File.new_for_path (launcher)));
+		FileUtils.chmod (launcher, 0755);
+		assert (FileDockItem.is_trusted_launcher (File.new_for_path (launcher)));
+		FileUtils.chmod (other, 0755);
+		assert (!FileDockItem.is_trusted_launcher (File.new_for_path (other)));
+		
+		FileUtils.unlink (launcher);
+		FileUtils.unlink (other);
+		DirUtils.remove (dir);
 	}
 	
 	void items_applicationdockitem ()

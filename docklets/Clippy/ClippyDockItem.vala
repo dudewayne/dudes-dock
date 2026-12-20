@@ -23,6 +23,8 @@ namespace DudesDock
 {
 	public class ClippyDockItem : DockletItem
 	{
+		const int MAX_CHARS = 60;
+		
 		Gtk.Clipboard clipboard;
 		Gee.ArrayList<string> clips;
 		int cur_position = 0;
@@ -62,7 +64,13 @@ namespace DudesDock
 		[CCode (instance_pos = -1)]
 		void check_clipboard (Gtk.Clipboard clipboard, Gdk.Event event)
 		{
-			clipboard.request_text ((Gtk.ClipboardTextReceivedFunc) clipboard_text_received);
+			clipboard.request_targets ((clipboard, targets) => {
+				// Password managers mark what they copy as secret: leave it out
+				foreach (var target in targets)
+					if (target.name () == "x-kde-passwordManagerHint")
+						return;
+				clipboard.request_text ((Gtk.ClipboardTextReceivedFunc) clipboard_text_received);
+			});
 		}
 		
 		[CCode (instance_pos = -1)]
@@ -95,7 +103,19 @@ namespace DudesDock
 		
 		string get_entry_at (int pos)
 		{
-			return clips.get (pos - 1).replace ("\n", "").replace ("\t", "");
+			return short_text (clips.get (pos - 1));
+		}
+		
+		/**
+		 * One line of at most MAX_CHARS characters, so a long entry doesn't
+		 * turn into a huge label or menu item.
+		 */
+		static string short_text (string text)
+		{
+			var line = string.joinv (" ", text.strip ().split_set ("\n\r\t"));
+			if (line.char_count () <= MAX_CHARS)
+				return line;
+			return line.substring (0, line.index_of_nth_char (MAX_CHARS - 1)) + "…";
 		}
 		
 		void copy_entry_at (int pos)
@@ -162,7 +182,7 @@ namespace DudesDock
 			var items = new Gee.ArrayList<Gtk.MenuItem> ();
 			
 			for (var i = clips.size ; i > 0; i--) {
-				var item = create_literal_menu_item (clips.get (i - 1), "edit-cut");
+				var item = create_literal_menu_item (get_entry_at (i), "edit-cut");
 				var pos = i;
 				item.activate.connect (() => {
 					copy_entry_at (pos);

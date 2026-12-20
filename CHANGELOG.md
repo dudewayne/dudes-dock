@@ -7,6 +7,17 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Security
+
+- A folder in the dock runs a `.desktop` file in it only if the file is
+  executable and belongs to you, as file managers do. Others show with their
+  real file name and open like any other file, so a downloaded file can't pose
+  as a document and run a command.
+- The Clipboard docklet leaves out what password managers mark as secret, and
+  shows each entry as one short line.
+- The Media Player docklet loads album art only from files and web addresses,
+  up to 16 MB and 6000 × 6000 pixels.
+
 ## [1.9.0] - 2026-12-11
 
 ### Added

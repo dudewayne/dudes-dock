@@ -190,7 +190,7 @@ namespace DudesDock
 			get_files (OwnedFile).map_iterator ().foreach ((display_name, file) => {
 				string icon, text;
 				var uri = file.get_uri ();
-				if (uri.has_suffix (".desktop")) {
+				if (is_trusted_launcher (file)) {
 					ApplicationDockItem.parse_launcher (uri, out icon, out text);
 				} else {
 					icon = DrawingService.get_icon_from_file (file) ?? "";
@@ -276,7 +276,7 @@ namespace DudesDock
 				Gtk.MenuItem item;
 				string icon, text;
 				var uri = file.get_uri ();
-				if (uri.has_suffix (".desktop")) {
+				if (is_trusted_launcher (file)) {
 					ApplicationDockItem.parse_launcher (uri, out icon, out text);
 					item = create_menu_item (text, icon, true);
 					item.activate.connect (() => {
@@ -353,6 +353,26 @@ namespace DudesDock
 			items.add (item);
 			
 			return items;
+		}
+		
+		/**
+		 * Whether a .desktop file in the folder may run as a launcher: like a file
+		 * manager, only if it is executable and belongs to the user. Others show
+		 * with their real file name and open like any other file, so a downloaded
+		 * file can't pose as a document and run a command.
+		 */
+		public static bool is_trusted_launcher (File file)
+		{
+			if (!file.get_basename ().has_suffix (".desktop"))
+				return false;
+			
+			try {
+				var info = file.query_info (FileAttribute.ACCESS_CAN_EXECUTE + "," + FileAttribute.UNIX_UID, 0);
+				return info.get_attribute_boolean (FileAttribute.ACCESS_CAN_EXECUTE)
+					&& info.get_attribute_uint32 (FileAttribute.UNIX_UID) == (uint32) Posix.getuid ();
+			} catch (Error e) {
+				return false;
+			}
 		}
 		
 		static Gee.HashMap<string,File> get_files (File file)

@@ -218,6 +218,9 @@ namespace DudesDock
 	{
 		const int64 SKIP_DELAY = 400000;
 		const int ART_SIZE = 256;
+		// Limits for album art, which comes from whatever the player names
+		const size_t MAX_ART_BYTES = 16 * 1024 * 1024;
+		const int64 MAX_ART_PIXELS = 6000 * 6000;
 
 		DBusProxy? bus;
 		Gee.HashMap<string, MprisPlayer> players = new Gee.HashMap<string, MprisPlayer> ();
@@ -404,14 +407,49 @@ namespace DudesDock
 			var cancellable = new Cancellable ();
 			art_cancellable = cancellable;
 
+			var file = File.new_for_uri (url);
+			var scheme = file.get_uri_scheme ();
+			if (scheme != "file" && scheme != "http" && scheme != "https") {
+				debug ("Media Player: no album art from %s: not a file or web address", url);
+				return;
+			}
+
+			var loader = new Gdk.PixbufLoader ();
+			unowned Gdk.PixbufLoader unowned_loader = loader;
+			loader.size_prepared.connect ((width, height) => {
+				// A size of 0 stops the loader before it reserves memory for the picture
+				if ((int64) width * height > MAX_ART_PIXELS || width <= 0 || height <= 0) {
+					unowned_loader.set_size (0, 0);
+					return;
+				}
+				var scale = double.min ((double) ART_SIZE / width, (double) ART_SIZE / height);
+				unowned_loader.set_size (int.max (1, (int) (width * scale)), int.max (1, (int) (height * scale)));
+			});
+
 			try {
-				var stream = yield File.new_for_uri (url).read_async (Priority.DEFAULT, cancellable);
-				var pixbuf = yield new Gdk.Pixbuf.from_stream_at_scale_async (stream, ART_SIZE, ART_SIZE, true, cancellable);
+				var stream = yield file.read_async (Priority.DEFAULT, cancellable);
+				var buffer = new uint8[64 * 1024];
+				size_t total = 0;
+				ssize_t read;
+				while ((read = yield stream.read_async (buffer, Priority.DEFAULT, cancellable)) > 0) {
+					total += read;
+					if (total > MAX_ART_BYTES)
+						throw new IOError.FAILED ("bigger than %s", format_size (MAX_ART_BYTES));
+					loader.write (buffer[0:(int) read]);
+				}
+				loader.close ();
+				var pixbuf = loader.get_pixbuf ();
+				if (pixbuf == null)
+					throw new IOError.FAILED ("no picture");
 				if (cancellable.is_cancelled () || url != art_url)
 					return;
 				art = pixbuf;
 				reset_icon_buffer ();
 			} catch (Error e) {
+				try {
+					loader.close ();
+				} catch {
+				}
 				if (!(e is IOError.CANCELLED))
 					debug ("Media Player: no album art from %s: %s", url, e.message);
 			}
