@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-20
+
 ### Security
 
 - A folder in the dock runs a `.desktop` file in it only if the file is
@@ -303,7 +305,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/dudewayne/dudes-dock/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/dudewayne/dudes-dock/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/dudewayne/dudes-dock/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/dudewayne/dudes-dock/compare/v1.6.0...v1.7.0
