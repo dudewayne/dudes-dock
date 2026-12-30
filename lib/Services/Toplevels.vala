@@ -735,7 +735,13 @@ namespace DudesDock
 			return result;
 		}
 
-		static string? find_desktop_file (string app_id)
+		/**
+		 * Finds the desktop file for an application id or a window class.
+		 *
+		 * @param by_program whether the name of the program it starts is enough, which
+		 * isn't safe for a window class like "python3"
+		 */
+		internal static string? find_desktop_file (string app_id, bool by_program = true)
 		{
 			var lower = app_id.down ();
 
@@ -765,7 +771,7 @@ namespace DudesDock
 				var last_dot = id.last_index_of_char ('.');
 				if (last_dot >= 0 && id.substring (last_dot + 1) == lower)
 					fallback = info.get_filename ();
-				else if (Path.get_basename (info.get_executable () ?? "").down () == lower)
+				else if (by_program && Path.get_basename (info.get_executable () ?? "").down () == lower)
 					fallback = info.get_filename ();
 			}
 

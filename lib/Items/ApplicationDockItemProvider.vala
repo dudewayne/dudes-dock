@@ -76,7 +76,9 @@ namespace DudesDock
 		
 		protected unowned ApplicationDockItem? item_for_application (Bamf.Application app)
 		{
-			var app_desktop_file = app.get_desktop_file ();
+			var app_desktop_file = ApplicationDockItem.get_desktop_file (app);
+			unowned string? bamf_desktop_file = app.get_desktop_file ();
+			var is_guess = (bamf_desktop_file == null || bamf_desktop_file == "");
 			if (app_desktop_file != null && app_desktop_file.has_prefix ("/"))
 				try {
 					app_desktop_file = Filename.to_uri (app_desktop_file);
@@ -92,6 +94,10 @@ namespace DudesDock
 				unowned Bamf.Application? item_app = appitem.App;
 				if (item_app != null && item_app == app)
 					return appitem;
+				
+				// Without bamf's word for it, don't take the item from another running application
+				if (is_guess && item_app != null && item_app.is_running ())
+					continue;
 				
 				unowned string launcher = appitem.Launcher;
 				if (launcher != "" && app_desktop_file != null && launcher == app_desktop_file)

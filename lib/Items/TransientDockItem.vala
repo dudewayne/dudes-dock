@@ -57,7 +57,7 @@ namespace DudesDock
 					load_from_launcher ();
 				}
 			} else if (App != null) {
-				unowned string? launcher = App.get_desktop_file ();
+				var launcher = get_desktop_file (App);
 				if (launcher == null || launcher == "") {
 					Text = App.get_name ();
 					update_forced_pixbuf ();

@@ -65,6 +65,8 @@ namespace DudesDock
 		DbusmenuGtk.Client? Quicklist { get; set; default = null; }
 #endif
 		
+		const string DESKTOP_FILE_KEY = "dudes-dock-desktop-file";
+		
 		Bamf.Application? app = null;
 		public Bamf.Application? App {
 			internal get {
@@ -270,6 +272,44 @@ namespace DudesDock
 			return ((App != null && App.is_running ()) || (WlApp != null && WlApp.is_running ()));
 		}
 		
+		/**
+		 * The desktop file of an application. If bamf knows none, it is looked up by the
+		 * class of the application's windows: some desktop files name a wrong StartupWMClass,
+		 * and bamf then only knows applications started through their desktop file.
+		 *
+		 * @param app the application
+		 * @return the path of the desktop file, or null if there is none
+		 */
+		internal static string? get_desktop_file (Bamf.Application app)
+		{
+			unowned string? known = app.get_desktop_file ();
+			if (known != null && known != "")
+				return known;
+			
+			// Remembered, since the windows are gone once the application is closed
+			unowned string? found = app.get_data<string> (DESKTOP_FILE_KEY);
+			if (found != null)
+				return found;
+			
+			Array<uint32>? xids = app.get_xids ();
+			for (var i = 0; xids != null && i < xids.length; i++) {
+				string? instance_name, class_name;
+				WindowControl.get_window_class (xids.index (i), out instance_name, out class_name);
+				foreach (unowned string? name in new string?[] { class_name, instance_name }) {
+					if (name == null || name == "" || name.contains ("/"))
+						continue;
+					var desktop_file = Toplevels.find_desktop_file (name, false);
+					if (desktop_file == null)
+						continue;
+					debug ("Found '%s' for '%s' by its window class '%s'", desktop_file, app.get_name (), name);
+					app.set_data<string> (DESKTOP_FILE_KEY, desktop_file);
+					return desktop_file;
+				}
+			}
+			
+			return null;
+		}
+		
 		public bool is_window ()
 		{
 			if (WlApp != null)
@@ -278,7 +318,7 @@ namespace DudesDock
 			if (App == null)
 				return false;
 			
-			unowned string? desktop_file = App.get_desktop_file ();
+			var desktop_file = get_desktop_file (App);
 			return (desktop_file == null || desktop_file == "");
 		}
 		
@@ -814,7 +854,7 @@ namespace DudesDock
 		{
 			unity_application_uri = null;
 			
-			unowned string? desktop_file = (App != null ? App.get_desktop_file ()
+			string? desktop_file = (App != null ? get_desktop_file (App)
 				: (WlApp != null && WlApp.desktop_file != null ? WlApp.desktop_file : Launcher));
 			if (desktop_file == null || desktop_file == "")
 				return;

@@ -103,6 +103,43 @@ namespace DudesDock
 			}
 		}
 		
+		/**
+		 * Reads the two names in a window's WM_CLASS. Not through libwnck, which may not
+		 * know a window yet that bamf just announced.
+		 */
+		public static void get_window_class (uint32 xid, out string? instance_name, out string? class_name)
+		{
+			instance_name = null;
+			class_name = null;
+			
+			unowned Gdk.X11.Display? gdk_display = (Gdk.Display.get_default () as Gdk.X11.Display);
+			if (gdk_display == null)
+				return;
+			
+			unowned X.Display display = gdk_display.get_xdisplay ();
+			X.Atom actual_type;
+			int actual_format;
+			ulong count, bytes_after;
+			void* data = null;
+			
+			gdk_display.error_trap_push ();
+			var status = display.get_window_property ((X.Window) xid, X.XA_WM_CLASS, 0, 1024, false, X.XA_STRING,
+				out actual_type, out actual_format, out count, out bytes_after, out data);
+			gdk_display.error_trap_pop_ignored ();
+			
+			if (status != X.Success || data == null)
+				return;
+			
+			// Two strings which each end with a 0, Xlib adds another one after the data
+			if (actual_type == X.XA_STRING && actual_format == 8 && count > 0) {
+				unowned string first = (string) data;
+				instance_name = first.make_valid ();
+				if (first.length + 1 < (long) count)
+					class_name = ((string) ((char*) data + first.length + 1)).make_valid ();
+			}
+			X.free (data);
+		}
+		
 		public static unowned Gdk.Pixbuf? get_app_icon (Bamf.Application app)
 		{
 			unowned Gdk.Pixbuf? pbuf = null;

@@ -7,6 +7,12 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+### Fixed
+
+- "Keep in Dock" is there for applications whose `.desktop` file names a wrong
+  window class, such as Proton Mail, also when they weren't started from the
+  dock or the menu.
+
 ## [1.9.1] - 2026-12-20
 
 ### Security

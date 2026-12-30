@@ -207,12 +207,12 @@ class Session:
         if not wait_for(lambda: self.workarea()[3] == self.size()[1] - PANEL):
             raise RuntimeError("the panel did not reserve its space:\n" + self.log("panel"))
 
-    def start_app(self):
+    def start_app(self, name="testapp"):
         self.spawn([sys.executable, "-c", "import gi; gi.require_version('Gtk', '3.0')\n"
-                    "from gi.repository import Gtk, GLib\nGLib.set_prgname('testapp')\n"
-                    "w = Gtk.Window(title='testapp'); w.resize(200, 100); w.show_all(); Gtk.main()"], "app")
+                    "from gi.repository import Gtk, GLib\nGLib.set_prgname('%s')\n"
+                    "w = Gtk.Window(title='testapp'); w.resize(200, 100); w.show_all(); Gtk.main()" % name], name)
         if not wait_for(lambda: len(self.prop(self.root, "_NET_CLIENT_LIST") or []) > 0):
-            raise RuntimeError("the test application did not start:\n" + self.log("app"))
+            raise RuntimeError("the test application did not start:\n" + self.log(name))
 
     def prop(self, window, name):
         value = window.get_full_property(self.display.intern_atom(name), X.AnyPropertyType)
@@ -617,7 +617,7 @@ def preview_close(session):
         session.display.sync()
         return True
 
-    details = lambda: "%i windows of %i, popups %s\n%s" % (windows(), before, session.popups(), session.log("app"))
+    details = lambda: "%i windows of %i, popups %s\n%s" % (windows(), before, session.popups(), session.log("testapp"))
     # The middle of the picture, then the close button in the top right corner of the only thumbnail
     if not click_in_preview(lambda x, y, w, h: (x + w // 2, y + h * 2 // 3)):
         return
@@ -627,6 +627,51 @@ def preview_close(session):
     if session.failures or not click_in_preview(lambda x, y, w, h: (x + w - 28, y + 28)):
         return
     check(session, "a click on the close button closes the window", lambda: windows() == before - 1, details)
+
+
+def wrong_window_class(session):
+    """An application whose .desktop file names a wrong StartupWMClass is found by the class of
+    its window, so it can be kept in the dock. One that only shares the program's name with a
+    .desktop file is not."""
+    folder = os.path.join(session.home, ".local/share/applications")
+    os.makedirs(folder)
+    launcher = os.path.join(folder, "wrong-class.desktop")
+    for name, wm_class, program in (("wrong-class", "Wrong Class", "true"),
+                                    ("some-script", "Some Script", "sh /some/script")):
+        with open(os.path.join(folder, name + ".desktop"), "w") as f:
+            f.write("[Desktop Entry]\nType=Application\nName=%s\nExec=%s\nStartupWMClass=%s\n"
+                    % (wm_class, program, wm_class))
+    uri = "file://" + launcher
+
+    def items(method, *arguments):
+        """Calls a method of the dock's item interface."""
+        return subprocess.run(["gdbus", "call", "--session", "--dest", "io.github.dudewayne.dudesdock",
+                               "--object-path", "/io/github/dudewayne/dudesdock/dock1", "--method",
+                               "io.github.dudewayne.dudesdock.Items." + method, *arguments],
+                              env=session.env, capture_output=True, text=True, timeout=10)
+    transient = lambda: items("GetTransientApplications").stdout
+    persistent = lambda: items("GetPersistentApplications").stdout
+    details = lambda: "transient %s, pinned %s, %s" % (transient(), persistent(), items("GetCount"))
+
+    session.allow_bamf()
+    session.start_dock()
+    check(session, "dock is drawn", lambda: session.drawn_width() > 0, lambda: "nothing visible")
+    count = items("GetCount").stdout
+    session.start_app("sh")
+    check(session, "a second item is shown", lambda: items("GetCount").stdout not in ("", count), details)
+    check(session, "which has no launcher", lambda: transient().startswith("(@as [],)"), details)
+    session.start_app("wrong-class")
+    check(session, "the launcher is found by the window class", lambda: uri in transient(), details)
+    count = items("GetCount").stdout
+    items("Add", uri)
+    check(session, "the application can be kept in the dock",
+          lambda: uri in persistent() and uri not in transient() and items("GetCount").stdout == count, details)
+
+    session.dock.terminate()
+    session.dock.wait(10)
+    session.start_dock()
+    check(session, "a new dock shows it running in the same item",
+          lambda: uri in persistent() and uri not in transient() and items("GetCount").stdout == count, details)
 
 
 def popup_brightness(session, popup):
@@ -1649,6 +1694,7 @@ SCENARIOS += [("debug info", debug_info, (), "xephyr")]
 SCENARIOS += [("language", language, (), "xephyr")]
 SCENARIOS += [("previews " + ("on" if e else "off"), previews, (e,), "xephyr") for e in (True, False)]
 SCENARIOS += [("preview close button", preview_close, (), "xephyr")]
+SCENARIOS += [("wrong window class", wrong_window_class, (), "xephyr")]
 SCENARIOS += [("resolution %s/%s" % (p, h), resolution, (p, h), "xephyr")
               for h in ("intelligent", "none") for p in ("bottom", "top", "left", "right")]
 SCENARIOS += [("panel grows later, " + p, panel_grows, (p,), "xephyr") for p in ("right", "left", "bottom")]
