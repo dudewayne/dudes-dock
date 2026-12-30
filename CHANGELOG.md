@@ -7,6 +7,8 @@ called Dudes Plank.
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-30
+
 ### Fixed
 
 - "Keep in Dock" is there for applications whose `.desktop` file names a wrong
@@ -311,7 +313,8 @@ called Dudes Plank.
 - New logo and the new default theme "DudesStyle".
 - The dock keeps its place on display and DPI changes.
 
-[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.9.1...HEAD
+[Unreleased]: https://github.com/dudewayne/dudes-dock/compare/v1.9.2...HEAD
+[1.9.2]: https://github.com/dudewayne/dudes-dock/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/dudewayne/dudes-dock/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/dudewayne/dudes-dock/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/dudewayne/dudes-dock/compare/v1.7.0...v1.8.0
